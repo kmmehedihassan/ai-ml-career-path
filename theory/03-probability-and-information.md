@@ -2,6 +2,8 @@
 
 > **In one line:** probability measures how unsure we are, and information theory measures how surprised we are.
 
+**Level:** medium. **Time:** 7 minutes.
+
 These ideas explain where the famous loss functions come from. They weren't invented at random.
 
 ## Common shapes of randomness
@@ -75,6 +77,8 @@ Your friend says "the sun rose today". No surprise, no information. "It snowed i
 >>> entropy(0.25, 0.25, 0.25, 0.25)    # four equal options
 2.0
 ```
+
+![Left: seven heads in ten flips is best explained by a coin with a 0.7 chance of heads. Right: entropy is highest for a fair coin](../figures/likelihood-and-entropy.svg)
 
 Think of it as the average number of yes/no questions you need. Four equal options need two questions. Decision trees can use this: a good split is one that lowers entropy most, called **information gain**.
 
