@@ -2,6 +2,8 @@
 
 > **In one line:** older models read one word at a time and forgot the beginning. Attention fixed the forgetting.
 
+**Level:** medium. **Time:** 6 minutes.
+
 You may never build an RNN. Interviewers still ask, because the story explains **why** transformers look the way they do.
 
 ## Order matters
@@ -22,6 +24,8 @@ The same function is used at every step, so it can read text of any length.
 >>> [round(0.9 ** steps, 5) for steps in (5, 20, 100)]
 [0.59049, 0.12158, 3e-05]
 ```
+
+![A signal that keeps 90% at each step is almost gone after 40 steps. Attention reaches any distance in one step](../figures/rnn-memory.svg)
 
 **Problem 2: it is slow.** Word 50 must wait for words 1 to 49, so a GPU, which loves doing thousands of things at once, sits idle.
 
