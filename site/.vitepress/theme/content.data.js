@@ -19,20 +19,46 @@ const CARD = /^### (.+?)\n+<details>\s*<summary>.*?<\/summary>\n([\s\S]*?)<\/det
 const CHECK = /^## Check yourself\n([\s\S]*?)<details>\s*<summary>Answers<\/summary>([\s\S]*?)<\/details>/m
 const numbered = (s) => [...s.matchAll(/^\d+\. (.+)$/gm)].map((m) => m[1])
 
-function weeks(md) {
-  const phases = []
-  for (const part of text('roadmap/index.md').split(/^## (?=Phase \d)/m).slice(1)) {
-    const name = part.split('\n')[0].match(/^Phase \d+: (.+?) \(/)[1]
-    const rows = [...part.matchAll(/^\| (\d+)(?:–(\d+))? \| (.+?) \| (.+?) \| (.+?) \|$/gm)]
-    const list = rows.map(([, from, to, learn, build, done]) => ({ from: +from, to: +(to || from), learn: md(learn), build: md(build), done: md(done) }))
-    phases.push({ name, weeks: list })
-  }
-  // Phase 6 is a pair of bullet points in the roadmap, not a table.
-  phases.at(-1).weeks = [
-    { from: 31, to: 33, learn: md('Go deeper in one track: AI engineer or ML engineer'), build: md('[Your capstone](/roadmap/projects#project-6-your-capstone), for a real user'), done: md('One real person has used it three times') },
-    { from: 34, to: 36, learn: md('[The four-week interview plan](/interview/)'), build: md('Applications, [mock interviews](/interview/11-mock-interviews) and [your CV](/templates/cv)'), done: md('You have answered every quiz topic out loud') },
-  ]
-  return phases
+const slug = (s) => s.trim().toLowerCase().replace(/[^\p{L}\p{N}\- _]/gu, '').replace(/ /g, '-')
+const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim()
+
+// One entry for each week, read from the step-by-step phase guides.
+function phases(md) {
+  return fs.readdirSync(path.join(pages, 'roadmap')).filter((f) => /^phase-/.test(f)).sort().map((file) => {
+    const page = text(`roadmap/${file}`)
+    return {
+      name: page.match(/^# Phase \d+: (.+?), step by step$/m)[1],
+      weeks: page.split(/^## (?=Week \d)/m).slice(1).map((part) => {
+        const [, n, title] = part.match(/^Week (\d+): (.+)$/m)
+        const heading = slug(part.split('\n')[0])
+        return {
+          n: +n,
+          title,
+          page: `roadmap/${file}`,
+          heading,
+          link: `/roadmap/${file.slice(0, -3)}#${heading}`,
+          idea: md(part.match(/\*\*The idea:\*\* (.+)/)[1].replace(/^./, (c) => c.toUpperCase())),
+          done: md(part.match(/\*\*Move on when:\*\* (.+)/)[1]),
+          steps: [...part.matchAll(/^- \[ \] (.+)$/gm)].map((m) => ({ html: md(m[1]), key: `${heading}|${plain(md(m[1]))}` })),
+        }
+      }),
+    }
+  })
+}
+
+function cards(folder) {
+  return fs.readdirSync(path.join(pages, folder)).filter((f) => /^\d/.test(f)).sort().map((file) => {
+    const page = text(`${folder}/${file}`)
+    const [, level, minutes] = page.match(/\*\*Level:\*\* (\w+)\. \*\*Time:\*\* (\d+) minutes/)
+    const line = page.match(/^> \*\*In one line:\*\* (.+)$/m)[1]
+    const [, figure, ratio] = page.match(/<Fig name="([\w-]+)" ratio="([\d.]+)"/)
+    return {
+      title: page.match(/^# (.+)$/m)[1].replace(/^Lesson \d+: /, ''),
+      link: `/${folder}/${file.slice(0, -3)}`,
+      level, minutes, figure, ratio,
+      line: line[0].toUpperCase() + line.slice(1).replace(/\*\*/g, ''),
+    }
+  })
 }
 
 export default {
@@ -58,6 +84,6 @@ export default {
       }
       topics.push({ name, cards })
     }
-    return { phases: weeks(inline), topics }
+    return { phases: phases(inline), topics, cards: { lessons: cards('lessons'), theory: cards('theory') } }
   },
 }

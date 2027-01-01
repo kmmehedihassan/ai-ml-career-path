@@ -7,9 +7,19 @@ import '@fontsource/baloo-da-2/600.css'
 import '@fontsource/baloo-da-2/700.css'
 import './style.css'
 import Diagram from './Diagram.vue'
+import Fig from './Fig.vue'
+import Finder from './Finder.vue'
+import Gallery from './Gallery.vue'
 import Home from './Home.vue'
+import Play from './Play.vue'
 import Quiz from './Quiz.vue'
 import { read, write } from './store.js'
+
+function headingBefore(element) {
+  const before = [...document.querySelectorAll('.vp-doc h2[id]')].filter(
+    (h) => h.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING)
+  return before.at(-1)?.id || ''
+}
 
 // Checklists on any page can be ticked, and are remembered in this browser.
 function restoreChecklists(path) {
@@ -18,7 +28,8 @@ function restoreChecklists(path) {
   const key = `checks:${path}`
   const done = new Set(read(key, []))
   for (const box of boxes) {
-    const name = box.parentElement.textContent.trim()
+    // The same step can appear in two weeks, so remember its heading too.
+    const name = `${headingBefore(box)}|${box.parentElement.textContent.trim()}`
     box.checked = done.has(name)
     box.onchange = () => {
       box.checked ? done.add(name) : done.delete(name)
@@ -30,7 +41,7 @@ function restoreChecklists(path) {
 export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
-    app.component('Diagram', Diagram).component('Home', Home).component('Quiz', Quiz)
+    for (const [name, component] of Object.entries({ Diagram, Fig, Finder, Gallery, Home, Play, Quiz })) app.component(name, component)
   },
   setup() {
     const route = useRoute()

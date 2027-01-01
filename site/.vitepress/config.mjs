@@ -10,7 +10,7 @@ const URL = 'https://kmmehedihassan.github.io/ai-ml-career-path/'
 const DESCRIPTION = 'A free, simple path from your first Python script to an AI or ML engineering job: roadmap, lessons, theory, exercises and interview questions.'
 
 const titleOf = (file) =>
-  fs.readFileSync(path.join(pages, file), 'utf8').match(/^# (.+)$/m)[1].replace(/^Lesson \d+: /, '')
+  fs.readFileSync(path.join(pages, file), 'utf8').match(/^# (.+)$/m)[1].replace(/^Lesson \d+: /, '').replace(/, step by step$/, '')
 
 // Numbered pages in order, then the named extras.
 function section(text, folder, extras = []) {
@@ -27,10 +27,13 @@ function section(text, folder, extras = []) {
 }
 
 const sidebar = [
-  section('Roadmap', 'roadmap', ['first-week', 'fast-track', 'study-habits', 'projects', 'resources']),
+  { text: 'Start here', link: '/start' },
+  section('Roadmap', 'roadmap', ['first-week', 'phase-1-foundations', 'phase-2-machine-learning', 'phase-3-deep-learning',
+    'phase-4-llms-rag-agents', 'phase-5-ship-it', 'phase-6-get-hired', 'fast-track', 'study-habits', 'projects', 'resources']),
   section('Lessons', 'lessons'),
   section('Theory', 'theory', ['memory-tricks']),
   { text: 'Practice', collapsed: true, items: [
+    { text: 'Ideas you can move', link: '/play' },
     { text: 'Quiz', link: '/quiz' },
     { text: 'Coding exercises', link: '/exercises/' },
     { text: 'Runnable examples', link: '/examples/' },
@@ -45,8 +48,8 @@ const sidebar = [
   { text: 'বাংলা', link: '/bangla' },
 ]
 // The career folder has no overview page; templates sit with the reference.
-sidebar[5].items.shift()
-sidebar[6].items.push({ text: 'Templates', link: '/templates/' })
+sidebar[6].items.shift()
+sidebar[7].items.push({ text: 'Templates', link: '/templates/' })
 
 // Make the same heading anchors as GitHub, so shared links work in both places.
 const slugify = (s) =>
@@ -86,9 +89,11 @@ export default defineConfig({
   themeConfig: {
     logo: '/icon.svg',
     nav: [
+      { text: 'Start here', link: '/start' },
       { text: 'Roadmap', link: '/roadmap/', activeMatch: '/roadmap/' },
       { text: 'Theory', link: '/theory/', activeMatch: '/theory/' },
       { text: 'Interviews', link: '/interview/', activeMatch: '/interview/' },
+      { text: 'Play', link: '/play' },
       { text: 'Quiz', link: '/quiz' },
       { text: 'বাংলা', link: '/bangla' },
     ],
