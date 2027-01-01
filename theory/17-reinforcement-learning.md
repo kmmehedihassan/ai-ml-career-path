@@ -2,6 +2,8 @@
 
 > **In one line:** try things, collect rewards, and do more of what worked.
 
+**Level:** medium. **Time:** 8 minutes.
+
 ## Training a puppy
 
 Nobody hands a puppy a list of correct answers. It tries something, sometimes gets a treat, and slowly learns. The treat may come late, so it must work out *which* action earned it.
@@ -42,6 +44,8 @@ You have a favourite restaurant. Go again (**exploit**), or try a new one that c
 ```
 
 Never exploring got stuck on a bad button. Always exploring wastes effort. A little exploration wins.
+
+![Average reward over 2,000 tries. Exploring 10% of the time nears the best possible 70%. Never exploring stays near 20%](../figures/bandit.svg)
 
 This one-step version is called a **multi-armed bandit**. Companies use it to choose headlines and offers, because it sends more people to the better option *while* it learns, unlike a fixed A/B test.
 
