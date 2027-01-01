@@ -440,6 +440,51 @@ def latency(ax):
     ax.set_title("A few very slow requests drag the average away from everybody")
 
 
+@figure(7.6, 3.1)
+def async_timeline(ax):
+    for row, (start, y) in enumerate([(0, 5.2), (0.1, 4.5), (0.2, 3.8), (0, 2.2), (0, 1.5), (0, 0.8)]):
+        ax.barh(y, 0.097, left=start, height=0.46, color=C["red" if row < 3 else "blue"])
+    note(ax, 0, 5.78, "One by one: 0.3 seconds", weight=600)
+    note(ax, 0, 2.78, "Together with gather: 0.1 seconds", weight=600)
+    ax.set(xlim=(0, 0.32), ylim=(0.3, 6.4), yticks=[], xlabel="Seconds")
+    ax.set_xticks([0, 0.1, 0.2, 0.3])
+    ax.grid(False)
+    ax.spines["left"].set_visible(False)
+    ax.set_title("Three calls that each take 0.1 seconds")
+
+
+@figure(7.8, 2.9)
+def streaming(ax):
+    ax.barh(1, 8, height=0.42, color=C["rule"])
+    ax.barh(0, 0.6, height=0.42, color=C["rule"])
+    for i in range(24):
+        ax.barh(0, 0.26, left=0.65 + i * 0.307, height=0.42, color=C["blue"])
+    ax.scatter([8.16], [1], s=80, color=C["blue"], marker="s")
+    note(ax, 8.35, 1, "all at once", va="center")
+    note(ax, 0.14, 1, "the user sees nothing", "soft", va="center")
+    ax.plot([0.63, 0.63], [-0.24, 0.42], color=C["red"], lw=1.6)
+    note(ax, 0.72, 0.38, "first words after 0.6 s", va="center", weight=600)
+    ax.set_yticks([1, 0], ["Without streaming", "With streaming"], color=C["text"])
+    ax.set(xlim=(0, 9.9), ylim=(-0.45, 1.4), xticks=[0, 2, 4, 6, 8], xlabel="Seconds (example numbers)")
+    ax.grid(False)
+    ax.set_title("The same total time, and a very different wait")
+
+
+@figure(8.2, 3.5)
+def trace_waterfall(ax):
+    spans = [("answer question", 0, 4000, "soft", ""), ("model: choose a tool", 0, 700, "blue", ""), ("tool: search_docs", 700, 150, "red", "found 0"),
+             ("model: choose a tool", 850, 800, "blue", ""), ("tool: search_docs", 1650, 150, "red", "found 0"), ("model: write the answer", 1800, 2200, "blue", "")]
+    for i, (name, start, ms, c, extra) in enumerate(spans):
+        ax.barh(-i, ms, left=start, height=0.5, color=C[c])
+        end = start + ms
+        ax.text(end + 50, -i, f"{ms:,} ms" + (f", {extra}" if extra else ""), va="center", weight=600 if extra else 400)
+    ax.set_yticks([-i for i in range(6)], [s[0] for s in spans], color=C["text"])
+    ax.set(xlim=(0, 4700), xlabel="Milliseconds since the question")
+    ax.set_xticks([0, 1000, 2000, 3000, 4000], ["0", "1,000", "2,000", "3,000", "4,000"])
+    ax.grid(False)
+    ax.set_title("One trace: both searches found nothing, and it answered anyway")
+
+
 # ---------------------------------------------------------------------- theory
 
 @figure(9.0, 3.3, 3, sharey=True)
