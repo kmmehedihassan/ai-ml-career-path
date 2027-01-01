@@ -1,6 +1,8 @@
 # Lesson 12: From notebook to product
 
-**Time:** 60 minutes. **You need:** basic Python. The terms are explained as they appear.
+> **In one line:** what it takes before strangers can use your model.
+
+**Level:** easy. **Time:** 60 minutes. **You need:** basic Python. The terms are explained as they appear.
 
 A model in a notebook helps one person: you. This lesson covers the pieces that turn it into something other people can use.
 
@@ -63,6 +65,8 @@ Ten response times in milliseconds:
 >>> sorted(times)[len(times) // 2]
 105
 ```
+
+![5,000 simulated response times. The median is 108 ms, the average is 172 ms, and the slowest few take 700 ms or more](../figures/latency.svg)
 
 The average (394) describes nobody. The median says most users are happy, and one waited 3 seconds. Watch **p95 and p99**, the times that 95% and 99% of requests stay under.
 
