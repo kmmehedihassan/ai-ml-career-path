@@ -84,6 +84,10 @@ A study session of 75 minutes:
 
 That is enough for today.
 
+## Coming back tomorrow
+
+Starting is easy. Coming back is the skill. Open the [Today page](https://kmmehedihassan.github.io/ai-ml-career-path/today) once a day and do **one** small thing. A bird named Doel will be pleased, and your mango tree grows a leaf. More in [study habits](roadmap/study-habits.md).
+
 ## What to ignore for now
 
 - **Which laptop to buy.** Any computer from the last eight years or so is fine. Heavy work runs free in the cloud. No computer today? You can do the [coding exercises](exercises/README.md) in a phone browser.

@@ -2,7 +2,7 @@
 
 **English** | [বাংলা](README.bn.md)
 
-**Read it on the website:** [kmmehedihassan.github.io/ai-ml-career-path](https://kmmehedihassan.github.io/ai-ml-career-path/), with search, a quiz and a week-by-week tracker.
+**Read it on the website:** [kmmehedihassan.github.io/ai-ml-career-path](https://kmmehedihassan.github.io/ai-ml-career-path/), with search, a quiz and a week-by-week tracker. The [Today page](https://kmmehedihassan.github.io/ai-ml-career-path/today) gives you three small things a day, and a mango tree that grows when you practise.
 
 A free path from "I can use a computer" to "I can pass an AI or ML engineering interview". It has a 36-week roadmap, 15 short lessons, 18 simple theory pages, 20 auto-graded coding exercises, 4 runnable example projects, a career guide and 124 interview questions with answers.
 
@@ -63,6 +63,7 @@ You don't need a paid course, a GPU or a maths degree to start. You do need abou
    python quiz.py                   # 5 random questions
    python quiz.py --topic llm -n 10
    python quiz.py --topic theory
+   python quiz.py --topic starter   # new to programming? begin here
    ```
 
 5. Commit as you go. By week 36, your fork is also evidence that you finished something hard.
