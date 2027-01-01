@@ -2,6 +2,8 @@
 
 > **In one line:** read a library, learn to follow instructions, then practise with feedback.
 
+**Level:** easy. **Time:** 6 minutes.
+
 Think of training a doctor: years of reading, then supervised cases, then feedback from real practice.
 
 ## Stage 1: Pretraining, the library
@@ -62,6 +64,8 @@ Under 1% of the numbers to train. Notes are also easy to swap: one set for legal
 >>> {bits: 7e9 * bits / 8 / 1e9 for bits in (32, 16, 8, 4)}      # gigabytes
 {32: 28.0, 16: 14.0, 8: 7.0, 4: 3.5}
 ```
+
+![Memory for 7 billion parameters: 28 GB at 32 bits, 14 at 16, 7 at 8, and 3.5 at 4](../figures/quantisation.svg)
 
 At 4 bits it fits on many laptops. Quality usually drops a little, and more at 3 bits and below.
 
