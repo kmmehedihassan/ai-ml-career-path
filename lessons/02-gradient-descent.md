@@ -1,6 +1,8 @@
 # Lesson 2: Gradient descent by hand
 
-**Time:** 45 minutes. **You need:** [Lesson 1](01-maths-you-need.md).
+> **In one line:** measure the error, feel the slope, take a small step, repeat.
+
+**Level:** easy. **Time:** 45 minutes. **You need:** [Lesson 1](01-maths-you-need.md).
 
 Almost every modern model, from linear regression to an LLM, is trained with this one idea. Do it once on paper and it stops being mysterious.
 
@@ -53,6 +55,8 @@ Negative slope: raising `w` lowers the loss. So go up.
 
 It closes half of the remaining gap each step. Nobody told it the answer was 2.
 
+![A bowl-shaped loss curve. Five steps move from w = 0 down towards the best value, w = 2](../figures/descent-path.svg)
+
 ## The learning rate decides everything
 
 ```python
@@ -68,6 +72,10 @@ It closes half of the remaining gap each step. Nobody told it the answer was 2.
 >>> train(0.5)       # too large: flies away
 -6648.51
 ```
+
+![Three loss curves. A rate of 0.01 falls slowly, 0.1 falls quickly, and 0.42 climbs away](../figures/learning-rates.svg)
+
+**Play with it:** [Move the learning rate yourself](https://kmmehedihassan.github.io/ai-ml-career-path/play#learning-rate)
 
 **Too small** wastes time. **Too large** jumps over the valley and lands higher on the other side each time. If your loss becomes huge or NaN, lower the learning rate first.
 
