@@ -11,7 +11,9 @@ const problems = []
 
 if (!fs.readFileSync(path.join(theme, 'python.worker.js'), 'utf8').includes(`/v${version}/`)) problems.push(`python.worker.js should use Pyodide ${version}`)
 
-const python = await loadPyodide({ packageBaseUrl: `https://cdn.jsdelivr.net/pyodide/v${version}/full/`, stdout: () => {} })
+const packageCacheDir = path.join(site, 'node_modules/.cache/pyodide')
+fs.mkdirSync(packageCacheDir, { recursive: true })
+const python = await loadPyodide({ packageCacheDir, packageBaseUrl: `https://cdn.jsdelivr.net/pyodide/v${version}/full/`, stdout: () => {} })
 python.runPython(fs.readFileSync(path.join(theme, 'sandbox.py'), 'utf8'))
 
 async function run(code, earlier = '', answers = []) {
