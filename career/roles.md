@@ -41,6 +41,8 @@ One analysis of 3,449 AI engineer postings on a single job board (May 2026) foun
 | SQL | 19% |
 | Docker | 18% |
 
+![Bar chart of the skills in the table above](../figures/skills-in-job-posts.svg)
+
 Source: [InterviewStack.io posting analysis](https://dev.to/gnana_6392e836fd500a957dc/ai-engineer-skills-companies-want-in-2026-3449-posting-analysis-5f9l). It covers one board, so treat it as a hint and not the whole market.
 
 **The uncomfortable part:** only 6% of those postings were entry level. So don't search for "junior AI engineer" alone. See the side doors below.
