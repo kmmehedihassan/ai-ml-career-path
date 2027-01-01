@@ -1,0 +1,110 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { defineConfig } from 'vitepress'
+import taskLists from 'markdown-it-task-lists'
+
+const pages = path.resolve(import.meta.dirname, '../pages')
+const sources = JSON.parse(fs.readFileSync(path.join(pages, 'sources.json'), 'utf8'))
+const GITHUB = 'https://github.com/kmmehedihassan/ai-ml-career-path'
+const URL = 'https://kmmehedihassan.github.io/ai-ml-career-path/'
+const DESCRIPTION = 'A free, simple path from your first Python script to an AI or ML engineering job: roadmap, lessons, theory, exercises and interview questions.'
+
+const titleOf = (file) =>
+  fs.readFileSync(path.join(pages, file), 'utf8').match(/^# (.+)$/m)[1].replace(/^Lesson \d+: /, '')
+
+// Numbered pages in order, then the named extras.
+function section(text, folder, extras = []) {
+  const numbered = fs.readdirSync(path.join(pages, folder)).filter((f) => /^\d/.test(f)).sort()
+  return {
+    text,
+    collapsed: true,
+    items: [
+      { text: 'Overview', link: `/${folder}/` },
+      ...numbered.map((f) => ({ text: `${parseInt(f)}. ${titleOf(`${folder}/${f}`)}`, link: `/${folder}/${f.slice(0, -3)}` })),
+      ...extras.map((f) => ({ text: titleOf(`${folder}/${f}.md`), link: `/${folder}/${f.replace(/index$/, '')}` })),
+    ],
+  }
+}
+
+const sidebar = [
+  section('Roadmap', 'roadmap', ['first-week', 'fast-track', 'study-habits', 'projects', 'resources']),
+  section('Lessons', 'lessons'),
+  section('Theory', 'theory', ['memory-tricks']),
+  { text: 'Practice', collapsed: true, items: [
+    { text: 'Quiz', link: '/quiz' },
+    { text: 'Coding exercises', link: '/exercises/' },
+    { text: 'Runnable examples', link: '/examples/' },
+    { text: 'Tabular ML', link: '/examples/tabular_ml/' },
+    { text: 'Mini RAG', link: '/examples/mini_rag/' },
+    { text: 'Model API', link: '/examples/model_api/' },
+  ] },
+  section('Interviews', 'interview'),
+  section('Career', 'career', ['roles', 'getting-hired']),
+  section('Reference and templates', 'reference', ['glossary', 'cheatsheet']),
+  { text: 'My progress', link: '/progress' },
+  { text: 'বাংলা', link: '/bangla' },
+]
+// The career folder has no overview page; templates sit with the reference.
+sidebar[5].items.shift()
+sidebar[6].items.push({ text: 'Templates', link: '/templates/' })
+
+// Make the same heading anchors as GitHub, so shared links work in both places.
+const slugify = (s) =>
+  s.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}\- _]/gu, '').replace(/ /g, '-')
+
+export default defineConfig({
+  title: 'AI/ML career path',
+  description: DESCRIPTION,
+  lang: 'en',
+  base: '/ai-ml-career-path/',
+  srcDir: 'pages',
+  cleanUrls: true,
+  sitemap: { hostname: URL },
+  ignoreDeadLinks: [/^http:\/\/127\.0\.0\.1/],
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/ai-ml-career-path/icon.svg' }],
+    ['meta', { name: 'theme-color', content: '#1d3fa8' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:image', content: URL + 'share.png' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+  ],
+  transformHead: ({ pageData }) => [
+    ['meta', { property: 'og:title', content: pageData.title || 'AI/ML career path' }],
+    ['meta', { property: 'og:description', content: pageData.description || DESCRIPTION }],
+  ],
+  markdown: {
+    anchor: { slugify },
+    config(md) {
+      md.use(taskLists, { enabled: true, label: true })
+      const fence = md.renderer.rules.fence
+      md.renderer.rules.fence = (tokens, i, ...rest) =>
+        tokens[i].info.trim() === 'mermaid'
+          ? `<Diagram code="${encodeURIComponent(tokens[i].content)}" />`
+          : fence(tokens, i, ...rest)
+    },
+  },
+  themeConfig: {
+    logo: '/icon.svg',
+    nav: [
+      { text: 'Roadmap', link: '/roadmap/', activeMatch: '/roadmap/' },
+      { text: 'Theory', link: '/theory/', activeMatch: '/theory/' },
+      { text: 'Interviews', link: '/interview/', activeMatch: '/interview/' },
+      { text: 'Quiz', link: '/quiz' },
+      { text: 'বাংলা', link: '/bangla' },
+    ],
+    sidebar,
+    outline: { level: [2, 3] },
+    search: { provider: 'local' },
+    socialLinks: [{ icon: 'github', link: GITHUB }],
+    editLink: {
+      // Set for each page in transformPageData below.
+      pattern: ({ frontmatter }) => frontmatter.source,
+      text: 'Fix a mistake on this page',
+    },
+    footer: { message: `Free to use and copy under the <a href="${GITHUB}/blob/main/LICENSE">MIT License</a>.` },
+  },
+  transformPageData(page) {
+    page.frontmatter.source = `${GITHUB}/edit/main/${sources[page.relativePath] || `site/custom/${page.relativePath}`}`
+  },
+  vite: { build: { chunkSizeWarningLimit: 2000 } },
+})
