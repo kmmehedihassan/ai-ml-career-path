@@ -2,9 +2,13 @@
 
 > **In one line:** turn things into lists of numbers so that similar things land close together.
 
+**Level:** medium. **Time:** 6 minutes.
+
 ## The map idea
 
 On a map, two numbers describe a city, and close numbers mean close cities. An embedding does this for **meaning**, with hundreds of numbers instead of two. "Doctor" lands near "nurse" and far from "banana".
+
+![A toy map. Medical, food and computer words form three groups, and a question about a medic lands near hospital](../figures/embedding-map.svg)
 
 Once meaning is a location, hard questions become distance questions:
 
