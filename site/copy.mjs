@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 const site = path.dirname(fileURLToPath(import.meta.url))
 const repo = path.dirname(site)
 const out = path.join(site, 'pages')
+const SITE = 'https://kmmehedihassan.github.io/ai-ml-career-path'
 const GITHUB = 'https://github.com/kmmehedihassan/ai-ml-career-path'
 
 // Repo folders that become site sections, in reading order.
@@ -64,6 +65,7 @@ source: ${GITHUB}/blob/main/exercises/starter/${e.name}.py
 
 function rewrite(href, from) {
   if (href.startsWith('site:')) return href.slice(5)
+  if (from !== 'PROGRESS.md' && href === `${SITE}/today`) return '/today'
   if (/^(https?:|mailto:|#)/.test(href)) return href
   const [target, hash] = href.split('#')
   const file = path.posix.normalize(path.posix.join(path.posix.dirname(from), target))

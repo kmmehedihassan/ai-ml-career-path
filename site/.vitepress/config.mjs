@@ -27,6 +27,7 @@ function section(text, folder, extras = []) {
 }
 
 const sidebar = [
+  { text: 'Today', link: '/today' },
   { text: 'Start here', link: '/start' },
   section('Roadmap', 'roadmap', ['first-week', 'phase-1-foundations', 'phase-2-machine-learning', 'phase-3-deep-learning',
     'phase-4-llms-rag-agents', 'phase-5-ship-it', 'phase-6-get-hired', 'fast-track', 'study-habits', 'projects', 'resources']),
@@ -54,8 +55,8 @@ const sidebar = [
   ] },
 ]
 // The career folder has no overview page; templates sit with the reference.
-sidebar[8].items.shift()
-sidebar[9].items.push({ text: 'Templates', link: '/templates/' })
+sidebar[9].items.shift()
+sidebar[10].items.push({ text: 'Templates', link: '/templates/' })
 
 // Make the same heading anchors as GitHub, so shared links work in both places.
 const slugify = (s) =>
@@ -95,9 +96,13 @@ export default defineConfig({
   themeConfig: {
     logo: '/icon.svg',
     nav: [
+      { text: 'Today', link: '/today' },
       { text: 'Start here', link: '/start' },
-      { text: 'Roadmap', link: '/roadmap/', activeMatch: '/roadmap/' },
-      { text: 'Theory', link: '/theory/', activeMatch: '/theory/' },
+      { text: 'Learn', activeMatch: '/(roadmap|lessons|theory)/', items: [
+        { text: 'Roadmap', link: '/roadmap/' },
+        { text: 'Lessons', link: '/lessons/' },
+        { text: 'Theory', link: '/theory/' },
+      ] },
       { text: 'Practice', activeMatch: '/(exercises|play|quiz)', items: [
         { text: 'Coding exercises', link: '/exercises/' },
         { text: 'Ideas you can move', link: '/play' },
