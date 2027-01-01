@@ -1,0 +1,18 @@
+# Runnable examples
+
+Small, complete projects you can read in one sitting. Use them to see how the pieces fit, then build your own version from the [project briefs](../roadmap/projects.md).
+
+| Example | Shows | Needs |
+| --- | --- | --- |
+| [Tabular ML](tabular_ml/README.md) | Baselines, pipelines, a leak caught, thresholds based on cost | scikit-learn, pandas |
+| [Mini RAG](mini_rag/README.md) | Chunking, search, citations, refusing, a golden set | Nothing extra |
+| [Model API](model_api/README.md) | Validation, logging, tests, Docker | FastAPI |
+
+To install everything and run all the example tests, from the top folder of the repo:
+
+```bash
+pip install -r examples/requirements.txt
+pytest examples -q
+```
+
+**Please don't put these in your portfolio as they are.** Reviewers can search GitHub too. Change the data, the problem and the decisions, and explain why.
