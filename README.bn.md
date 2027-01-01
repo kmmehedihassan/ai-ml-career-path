@@ -55,6 +55,8 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+**নিজের মতো কোড লিখতে চান?** [Sandbox](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox)-এ Python আর SQL লিখে সঙ্গে সঙ্গে চালাতে পারেন, ফোনেও। ভুল হলে কোন লাইনে ভুল, সেটিও দেখিয়ে দেয়।
+
 **কিছু ইনস্টল করতে চান না?** [ওয়েবসাইটে](https://kmmehedihassan.github.io/ai-ml-career-path/exercises/) ব্রাউজারেই সব এক্সারসাইজ করা যায়, এমনকি ফোন থেকেও। ধাপ ১ থেকে ৩ বাদ দিন।
 
 ৩. প্রথম এক্সারসাইজ [`ex01_text_tools.py`](exercises/starter/ex01_text_tools.py) খুলে নিজে কোড লিখুন। তারপর পরীক্ষা করুন:

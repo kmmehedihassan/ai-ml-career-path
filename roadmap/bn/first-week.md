@@ -16,6 +16,8 @@
 
 [CS50P কোর্সটি এখানে](https://cs50.harvard.edu/python/)। এটি Harvard-এর কোর্স, ফ্রি করা যায়। ভিডিওগুলো ইংরেজিতে। বুঝতে কষ্ট হলে subtitle চালু করুন আর গতি কমিয়ে দেখুন।
 
+**আজ কিছু ইনস্টল করতে পারছেন না?** এই সাইটের [sandbox](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox)-এ কোড লিখুন। Python আপনার ব্রাউজারেই চলবে, ফোনেও। ২য় দিনে [say hello](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox#example=hello) আর ৪র্থ দিনে [নামতা](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox#example=table) দিয়ে শুরু করতে পারেন। তবে সম্ভব হলে এই সপ্তাহেই Python ইনস্টল করুন, কারণ ৬ষ্ঠ দিনে কম্পিউটারে ফাইল লাগবে।
+
 ## সংখ্যা অনুমানের খেলা
 
 কম্পিউটার ১ থেকে ১০০-এর মধ্যে একটি সংখ্যা মনে মনে ধরবে। আপনি অনুমান করবেন, আর সে বলবে "আরও বড়" বা "আরও ছোট"।
