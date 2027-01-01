@@ -1,6 +1,8 @@
 # Lesson 8: Attention by hand
 
-**Time:** 60 minutes. **You need:** [Lesson 7](07-tokens-and-sampling.md), NumPy.
+> **In one line:** how each word decides which earlier words matter.
+
+**Level:** medium. **Time:** 60 minutes. **You need:** [Lesson 7](07-tokens-and-sampling.md), NumPy.
 
 "Explain attention" is one of the most common deep learning interview questions. After this page you can do it with three words and some small numbers.
 
@@ -87,6 +89,10 @@ A text generator must not see the future while training. So we set the score of 
 ```
 
 Row 1 (`cat`) sees only itself. Row 3 (`it`) sees everything up to itself.
+
+![A grid showing how much each word looks at each earlier word. The word it gives 93% to cat. Later words are hidden](../figures/attention-heatmap.svg)
+
+**Play with it:** [Choose a word and see what it looks at](https://kmmehedihassan.github.io/ai-ml-career-path/play#attention)
 
 ## Building a transformer from here
 
