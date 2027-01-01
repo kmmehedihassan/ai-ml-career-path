@@ -2,6 +2,8 @@
 
 > **In one line:** three older methods, three different ways to think about a decision.
 
+**Level:** medium. **Time:** 7 minutes.
+
 You won't use these every day, but interviewers like them because each shows one idea very clearly. Trees have their own page: [lesson 5](../lessons/05-trees-and-boosting.md).
 
 ## k-nearest neighbours: ask the people next door
@@ -27,6 +29,8 @@ With many features, everything becomes about equally far away, so "nearest" lose
 >>> [nearest_over_farthest(d) for d in (2, 10, 100, 1000)]
 [0.01, 0.33, 0.72, 0.89]
 ```
+
+![With more features, the nearest point is almost as far away as the farthest](../figures/distance-collapse.svg)
 
 In 2 dimensions the nearest point is much closer than the farthest. In 1,000 it is hardly closer at all.
 
@@ -62,6 +66,8 @@ Many lines can separate two groups. An SVM picks the one with the **widest empty
 - **Margin:** the width of the street
 - **Support vectors:** the points standing on the kerb. Only they decide where the street goes. Move any other point a little and nothing changes
 - **C:** how strictly mistakes are punished. Small C gives a wider street and allows some errors. Large C gives a narrow street and risks overfitting
+
+![Two groups of points with a wide empty street between them. Only the circled points touch the kerb](../figures/svm-street.svg)
 
 ### The kernel trick
 
