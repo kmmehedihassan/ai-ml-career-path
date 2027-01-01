@@ -2,6 +2,8 @@
 
 > **In one line:** a model can only use what you show it, so show it the useful thing directly.
 
+**Level:** easy. **Time:** 7 minutes.
+
 On tables of data, better features often beat a better algorithm.
 
 ## The idea
@@ -45,6 +47,8 @@ That last pattern, **compared with their own normal**, is very strong in fraud a
 >>> round(math.dist(clock(23), clock(0)), 2), round(math.dist(clock(12), clock(0)), 2)
 (0.26, 2.0)
 ```
+
+![The 24 hours placed on a circle, where 23:00 sits next to 0:00](../figures/hour-clock.svg)
 
 Now 23:00 is close to midnight, and noon is as far as possible.
 
