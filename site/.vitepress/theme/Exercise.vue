@@ -8,7 +8,10 @@ import { indentUnit, syntaxHighlighting } from '@codemirror/language'
 import { EditorState, Prec } from '@codemirror/state'
 import { EditorView, keymap } from '@codemirror/view'
 import { classHighlighter } from '@lezer/highlight'
+import { confetti } from './confetti.js'
+import { practised } from './habit.js'
 import { read, write } from './store.js'
+import Doel from './Doel.vue'
 
 const props = defineProps({ name: String })
 const LIMIT = 20000          // a run longer than this is almost always an endless loop
@@ -46,9 +49,11 @@ function makeWorker() {
       clearTimeout(timer)
       state.value = 'idle'
       result.value = data
+      if (data.tests.some((t) => t.passed)) practised('')
       if (allPassed.value) {
         solved.value = true
         write(`solved:${props.name}`, true)
+        confetti()
       }
     }
   }
@@ -134,8 +139,8 @@ onBeforeUnmount(() => { clearTimeout(timer); worker?.terminate(); editor?.destro
           <p><strong>Python could not read your code.</strong> The last line says what went wrong.</p>
           <pre>{{ result.error }}</pre>
         </template>
-        <p v-else-if="allPassed"><strong>All {{ total }} tests pass.</strong> Now explain in one sentence how it works, as if to a friend.</p>
-        <p v-else><strong>{{ passed }} of {{ total }} tests pass.</strong> {{ unfinished ? 'Write one function at a time, then run again.' : 'Read the first failing test, and work out its answer by hand.' }}</p>
+        <p v-else-if="allPassed" class="with-doel"><Doel quiet mood="cheer" :size="72" /><span><strong>All {{ total }} tests pass.</strong> Now explain in one sentence how it works, as if to a friend.</span></p>
+        <p v-else class="with-doel"><Doel quiet :mood="passed ? 'happy' : 'think'" :size="72" /><span><strong>{{ passed }} of {{ total }} tests pass.</strong> {{ unfinished ? 'Write one function at a time, then run again.' : 'Read the first failing test, and work out its answer by hand.' }}</span></p>
         <ul>
           <li v-for="t in result.tests" :key="t.name" :class="t.passed ? 'pass' : t.message === TODO ? 'todo' : 'fail'">
             <span class="mark">{{ t.passed ? 'Pass' : t.message === TODO ? 'To do' : 'Fail' }}</span>
