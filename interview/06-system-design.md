@@ -114,9 +114,36 @@ flowchart LR
 
 **What breaks.** Duplicate uploads (hash the file), one bad file blocking the queue (retry, then set it aside), private data in logs (mask it).
 
+## Design 5: Search over 10 million documents
+
+*"Design semantic search for 10 million support articles and tickets."*
+
+**Clarify.** 50 searches a second at peak, results within 300 ms, new documents searchable within 5 minutes, and users may only see their own company's documents.
+
+**Do the sums early.** One 768-number embedding at 4 bytes per number is about 3 KB. For 10 million documents with one vector each:
+
+- 10,000,000 × 768 × 4 bytes ≈ **31 GB** of vectors, plus the index
+- With 3 chunks per document it is ≈ 92 GB
+- Storing 1 byte per number cuts that by 4, for a small loss of accuracy
+
+This sum tells you that the choice of chunking and precision decides your hardware bill.
+
+**Baseline.** Keyword search in a standard search engine. It scales well and may be good enough.
+
+**Design.** Writes: document → queue → chunk → embed in batches → index. Reads: query → embed → vector and keyword search in parallel, filtered by company → merge → rerank the top 50 → return 10.
+
+**Go deep.**
+
+- *Approximate search:* comparing with every vector is too slow. An index such as HNSW checks a small part and may miss a few true neighbours. Measure that miss rate against exact search on a sample.
+- *Filters:* if a company owns 0.01% of documents, searching first and filtering later may return nothing. Filter inside the index or split it by company.
+- *Time budget:* embed the query 30 ms, search 50 ms, rerank 120 ms, network 50 ms. That leaves 50 ms to spare.
+- *Changing the embedding model:* old and new vectors can't be compared. Build a second index, test it, then switch.
+
+**What breaks.** The embedding service goes down (fall back to keyword search). Deleted documents still appear (delete from the index too, and test it). One customer uploads a million files (limit each customer's share of the queue).
+
 ## Practise these
 
-1. Semantic search over 10 million documents
+1. Duplicate-photo detection for a marketplace
 2. Spam detection for a messaging app
 3. Delivery-time prediction
 4. A coding assistant for a private codebase
