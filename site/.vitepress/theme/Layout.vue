@@ -1,13 +1,14 @@
 <script setup>
 import DefaultTheme from 'vitepress/theme-without-fonts'
 import { withBase } from 'vitepress'
+import CodeDrawer from './CodeDrawer.vue'
 import Doel from './Doel.vue'
 import Focus from './Focus.vue'
 </script>
 
 <template>
   <DefaultTheme.Layout>
-    <template #layout-bottom><Focus /></template>
+    <template #layout-bottom><CodeDrawer /><Focus /></template>
     <template #not-found>
       <div class="home lost">
         <Doel mood="think" :size="150" />
