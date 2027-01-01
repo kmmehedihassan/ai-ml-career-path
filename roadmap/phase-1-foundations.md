@@ -2,7 +2,7 @@
 
 **English** | [বাংলা](bn/phase-1-foundations.md)
 
-**Weeks 1 to 8.** At the end you can write Python, use Git and SQL, and answer a question with data.
+**Weeks 1 to 8.** At the end you can write Python, use Git and SQL, answer a question with data and build a small API.
 
 Tick the steps as you go. Times add up to about 10 hours a week. Everything here is free.
 
@@ -81,26 +81,31 @@ Tick the steps as you go. Times add up to about 10 hours a week. Everything here
 
 ## Week 7: NumPy and pandas
 
-**The idea:** work on whole columns at once, not row by row.
+**The idea:** work on whole columns at once, not row by row. Then use them to answer one real question.
 
-- [ ] **4 h:** The pandas course on [Kaggle Learn](https://www.kaggle.com/learn)
+- [ ] **3 h:** The pandas course on [Kaggle Learn](https://www.kaggle.com/learn)
 - [ ] **1 h:** Read sections 1 to 3 of [lesson 1](../lessons/01-maths-you-need.md)
-- [ ] **4 h:** Load a dataset you like. Find five facts, and make two charts
-- [ ] **1 h:** Write down how you know those facts are right
+- [ ] **5 h:** Do [project 1](projects.md#project-1-answer-a-question-with-data)
+- [ ] **1 h:** Show it to a friend. Write down the first question they ask
 
-**Move on when:** you know what shape `X @ w` has.
+**Move on when:** you answered one question with data, and know what shape `X @ w` has.
 
-## Week 8: Just enough maths, and project 1
+## Week 8: Just enough maths, and your first API
 
-**The idea:** a slope tells you which way to go, and probability tells you how sure to be.
+**The idea:** a slope tells you which way to go. An API lets other people use what you made.
 
 - [ ] **2 h:** Finish [lesson 1](../lessons/01-maths-you-need.md)
 - [ ] **1 h:** Watch the first three videos of [3Blue1Brown's linear algebra](https://www.3blue1brown.com/topics/linear-algebra)
-- [ ] **6 h:** Do [project 1](projects.md#project-1-answer-a-question-with-data)
-- [ ] **1 h:** Show it to a friend. Write down the first question they ask
+- [ ] **2 h:** Work through [lesson 13](../lessons/13-python-for-backends.md), and run the [first API example](../examples/first_api/README.md)
+- [ ] **4 h:** Put your week 4 expense tracker behind an API of your own, with five tests
+- [ ] **1 h:** Explain a slope, and then an API, to a friend
 
-**Move on when:** you can explain a slope to a friend.
+**Move on when:** bad input to your API returns a clear error, and you can explain a slope.
 
-**You can now:** write real scripts, share code, query a database and answer a question with data. That is already useful at work.
+**Why an API so early, with no model?** Because most AI engineering is a good backend with a model inside. This is also your first project that strangers can use.
+
+**Too much for one week?** Take two. The API is worth it.
+
+**You can now:** write real scripts, share code, query a database, answer a question with data and build a small API. That is already useful at work.
 
 **Next:** [Phase 2: machine learning](phase-2-machine-learning.md)

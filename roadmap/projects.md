@@ -4,7 +4,7 @@ Each brief says what "done" means. Plan with the [one-page design template](../t
 
 ## Project 1: Answer a question with data
 
-**Weeks 7–8. Skills:** pandas, SQL, charts, writing.
+**Week 7. Skills:** pandas, SQL, charts, writing.
 
 Choose a question you care about, such as "does rain change bus delays in my city?". Find public data and answer it.
 
