@@ -1,6 +1,6 @@
 # Project briefs
 
-Each brief says what "done" means. Don't add features until the "done" list is complete.
+Each brief says what "done" means. Plan with the [one-page design template](../templates/design-doc.md), and look at the [runnable examples](../examples/README.md) to see the standard. Don't add features until the "done" list is complete.
 
 ## Project 1: Answer a question with data
 
@@ -40,7 +40,7 @@ Build a question-answering tool over documents you know well, such as your unive
 
 **Done when:**
 
-- [ ] You wrote 50 test questions with the correct source page **before** tuning
+- [ ] You wrote 50 test questions ([sheet](../templates/golden-set.csv)) with the correct source page **before** tuning
 - [ ] At least 10 of them have no answer in the documents
 - [ ] You report recall@5 for retrieval **separately** from answer correctness
 - [ ] Every answer cites its source
