@@ -2,6 +2,8 @@
 
 > **In one line:** tokens talk to each other (attention), then each thinks alone (feed-forward), and this repeats many times.
 
+**Level:** hard. **Time:** 6 minutes.
+
 Read [lesson 8](../lessons/08-attention.md) first. This page puts attention in its place and shows where the billions of parameters live.
 
 ## The journey of a sentence
@@ -52,6 +54,8 @@ Try it for the smallest GPT-2, with d = 768, 12 layers, and 50,257 tokens:
 ```
 
 About 124 million, which matches the real model. You just estimated a famous network with one multiplication.
+
+![GPT-2 small: 57 million parameters in feed-forward layers, 39 million in the embedding, 28 million in attention](../figures/gpt2-parameters.svg)
 
 ## Three families
 
