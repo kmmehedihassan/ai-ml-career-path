@@ -17,6 +17,8 @@ Short and regular beats long and rare. On a bad day, do 10 minutes. The goal is 
 
 1. **Recall, don't re-read.** Close the page and write what you remember. Then check. It feels harder because it is working.
 2. **Space it out.** Review after 1 day, 1 week and 1 month. `python quiz.py` is good for this.
+   ![Memory fades quickly after one reading. Reviews on days 1, 7 and 21 keep it high](../figures/forgetting-curve.svg)
+
 3. **Mix topics.** Don't do ten joins in a row. Mix SQL, Python and metrics.
 4. **Explain it simply.** If you can't explain it to a friend, you have found the gap.
 5. **Predict first.** Before running code, say what it will print.
