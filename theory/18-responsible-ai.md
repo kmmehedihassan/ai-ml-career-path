@@ -2,6 +2,8 @@
 
 > **In one line:** ask who could be hurt, measure it, explain it, and leave a person able to say no.
 
+**Level:** easy. **Time:** 7 minutes.
+
 This isn't a soft topic. A biased or leaky model costs real people money, jobs or health, and more interviews include it.
 
 ## Where unfairness comes from
@@ -31,6 +33,8 @@ An average hides problems. Two groups, and a model that decides who gets a loan:
 A approved 0.45 good customers approved 0.8
 B approved 0.3 good customers approved 0.5
 ```
+
+![Good customers approved: 80% in group A and 50% in group B](../figures/fairness-groups.svg)
 
 In group A, 80% of the people who would repay get a loan. In group B, 50% do. Same model, unequal chances.
 
