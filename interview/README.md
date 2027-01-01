@@ -37,7 +37,7 @@ About 10 hours a week.
 | Week | Focus | Do |
 | --- | --- | --- |
 | 1 | Coding and SQL | 10 easy or medium problems; redo exercises 01–04 and 13 from memory |
-| 2 | Knowledge | `python quiz.py -n 15` each day; study what you miss |
+| 2 | Knowledge | `python quiz.py -n 15` each day; study what you miss with the [theory pages](../theory/README.md) and [memory tricks](../theory/memory-tricks.md) |
 | 3 | Design and projects | One design walkthrough every other day, out loud, with a 40-minute timer |
 | 4 | Mock interviews | Three full [mocks](11-mock-interviews.md) with a real person; prepare five stories |
 

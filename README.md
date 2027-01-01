@@ -2,7 +2,7 @@
 
 **English** | [বাংলা](README.bn.md)
 
-A free path from "I can use a computer" to "I can pass an AI or ML engineering interview". It has a 36-week roadmap, 12 short lessons, 20 auto-graded coding exercises, 3 runnable example projects, a career guide and 119 interview questions with answers.
+A free path from "I can use a computer" to "I can pass an AI or ML engineering interview". It has a 36-week roadmap, 12 short lessons, 18 simple theory pages, 20 auto-graded coding exercises, 3 runnable example projects, a career guide and 119 interview questions with answers.
 
 You don't need a paid course, a GPU or a maths degree to start. You do need about 10 hours a week and the patience to get stuck often.
 
@@ -24,6 +24,7 @@ You don't need a paid course, a GPU or a maths degree to start. You do need abou
 | [`roadmap/`](roadmap/README.md) | The week-by-week plan, [project briefs](roadmap/projects.md), [free resources](roadmap/resources.md) and [study habits](roadmap/study-habits.md) |
 | [`lessons/`](lessons/README.md) | Gradient descent, attention, RAG and more, worked by hand with small numbers |
 | [`career/`](career/roles.md) | Roles explained, how careers grow, and how to get a first job |
+| [`theory/`](theory/README.md) | The ideas behind ML and AI in plain words: one everyday picture and one worked example each |
 | [`exercises/`](exercises/README.md) | 20 exercises, from text chunking to autograd and an agent loop, with tests that mark your work |
 | [`examples/`](examples/README.md) | An honest ML project, a RAG system with evaluation, and a model API |
 | [`interview/`](interview/README.md) | Questions with hidden answers, five system designs, a [mock interview kit](interview/11-mock-interviews.md) and behavioural prep |
@@ -55,6 +56,7 @@ You don't need a paid course, a GPU or a maths degree to start. You do need abou
    ```bash
    python quiz.py                   # 5 random questions
    python quiz.py --topic llm -n 10
+   python quiz.py --topic theory
    ```
 
 5. Commit as you go. By week 36, your fork is also evidence that you finished something hard.

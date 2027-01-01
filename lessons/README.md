@@ -17,6 +17,8 @@ Twelve short lessons on the ideas that matter most, with small numbers you can c
 | 11 | [Agents that don't run away](11-agents.md) | 25–26 |
 | 12 | [From notebook to product](12-shipping.md) | 27–30 |
 
+Want more ideas explained simply? See the [theory pages](../theory/README.md).
+
 ## How to study one
 
 1. Read it with a pencil. Do the sums before you look at the output.
