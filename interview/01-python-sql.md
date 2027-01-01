@@ -129,6 +129,17 @@ Comparing every pair needs no extra memory but is O(n²). Sorting first is O(n l
 
 </details>
 
+### What do type hints do, and what don't they do?
+
+<details>
+<summary>Answer</summary>
+
+They tell readers, editors and checkers such as mypy what a function expects and returns. Python itself doesn't enforce them when it runs, so `def double(n: int)` happily accepts a string.
+
+At the edges of a system, where data comes from users, files or an LLM, use something that really checks, such as Pydantic. FastAPI uses your hints this way: it validates input and writes the documentation from them. Practise in [lesson 13](../lessons/13-python-for-backends.md).
+
+</details>
+
 ## SQL
 
 ### What is the difference between INNER JOIN and LEFT JOIN?
