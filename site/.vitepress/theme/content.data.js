@@ -7,6 +7,7 @@ const pages = path.resolve(import.meta.dirname, '../../pages')
 const text = (file) => fs.readFileSync(path.join(pages, file), 'utf8')
 
 const BANKS = [
+  ['Starter', 'interview/00-starter.md'],
   ['ML basics', 'interview/02-machine-learning.md'],
   ['Deep learning', 'interview/03-deep-learning.md'],
   ['LLMs, RAG and agents', 'interview/04-llm-rag-agents.md'],

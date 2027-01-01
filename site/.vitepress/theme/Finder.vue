@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { data } from './content.data.js'
+import { habit } from './habit.js'
 import { read, write } from './store.js'
 
 const weeks = data.phases.flatMap((p) => p.weeks)
@@ -44,6 +45,7 @@ const plan = computed(() => {
 })
 
 function save() {
+  habit.finder = { code: code.value, goal: goal.value, hours: hours.value }
   write('finder', { code: code.value, goal: goal.value, hours: hours.value })
 }
 onMounted(() => {

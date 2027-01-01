@@ -3,6 +3,8 @@ import { computed, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { data } from './content.data.js'
 import { read, write } from './store.js'
+import { currentWeek, habit, load, practised } from './habit.js'
+import Doel from './Doel.vue'
 import Finder from './Finder.vue'
 import Gallery from './Gallery.vue'
 import Journey from './Journey.vue'
@@ -30,17 +32,25 @@ function tickStep(step) {
   const list = checked.value[page] || []
   checked.value = { ...checked.value, [page]: has(week.value, step) ? list.filter((k) => k !== step.key) : [...list, step.key] }
   write(`checks:${page}`, checked.value[page])
+  if (has(week.value, step)) practised('step')
   if (!left.value && !isDone.value) tickWeek()
 }
+
+const poked = ref('')
+const speech = computed(() => poked.value || (habit.days.length
+  ? 'Welcome back! Three small things today?'
+  : 'Hi, I’m Doel. Answer three questions, and I’ll find your first step.'))
 
 onMounted(() => {
   checked.value = Object.fromEntries(data.phases.map((p) => [p.weeks[0].page, read(`checks:${p.weeks[0].page}`, [])]))
   const finished = all.filter((w) => w.steps.every((s) => has(w, s))).map((w) => w.n)
   done.value = [...new Set([...read('weeks', []), ...finished])]
-  open.value = all.find((w) => !done.value.includes(w.n))?.n || 36
+  load()
+  open.value = currentWeek.value.n
 })
 
 const shelves = [
+  ['Today', '/today', 'Three small things a day, a mango tree that grows, and a bird with opinions.'],
   ['Lessons', '/lessons/', '15 ideas worked out by hand, with numbers small enough to check on paper.'],
   ['Theory', '/theory/', '18 topics in plain words, each with an everyday picture and a curve.'],
   ['Coding exercises', '/exercises/', '20 exercises you write and test right here in the browser, from easy to hard.'],
@@ -58,6 +68,10 @@ const shelves = [
         <h1>From your first Python script to your first AI job</h1>
         <p>A free 36-week plan for beginners, in simple English, with a page in <a :href="withBase('/bangla')">বাংলা</a>. Every week has small steps, so you always know what to do next.</p>
         <p>New here? <a :href="withBase('/start')">Read how it works</a>. It takes ten minutes.</p>
+        <div class="today-hello">
+          <Doel :size="118" @talk="poked = $event" />
+          <div><p class="bubble" aria-live="polite">{{ speech }}</p><a v-if="habit.days.length" class="solid" :href="withBase('/today')">Open today’s practice</a></div>
+        </div>
       </div>
       <Finder />
     </header>
