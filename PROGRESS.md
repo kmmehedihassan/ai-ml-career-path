@@ -13,6 +13,21 @@ Tick these off in your own fork by changing `[ ]` to `[x]`.
 - [ ] Phase 5: Ship it (weeks 27–30)
 - [ ] Phase 6: Specialise and get hired (weeks 31–36)
 
+## Lessons
+
+- [ ] 1 The maths you need
+- [ ] 2 Gradient descent
+- [ ] 3 Metrics
+- [ ] 4 Honest evaluation
+- [ ] 5 Trees and boosting
+- [ ] 6 Neural networks
+- [ ] 7 Tokens and sampling
+- [ ] 8 Attention
+- [ ] 9 RAG
+- [ ] 10 LLM evaluation
+- [ ] 11 Agents
+- [ ] 12 Shipping
+
 ## Exercises
 
 - [ ] 01 Text tools
@@ -27,6 +42,14 @@ Tick these off in your own fork by changing `[ ]` to `[x]`.
 - [ ] 10 Attention
 - [ ] 11 Retrieval
 - [ ] 12 Agent loop
+- [ ] 13 Coding patterns
+- [ ] 14 Autograd
+- [ ] 15 BPE tokenizer
+- [ ] 16 BM25
+- [ ] 17 Drift
+- [ ] 18 A/B testing
+- [ ] 19 Reliability
+- [ ] 20 Structured output
 
 ## Projects
 
