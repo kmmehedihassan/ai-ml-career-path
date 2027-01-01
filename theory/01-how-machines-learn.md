@@ -2,6 +2,8 @@
 
 > **In one line:** learning means finding a pattern in old examples that still works on new ones.
 
+**Level:** easy. **Time:** 6 minutes.
+
 ## Rules or examples?
 
 To spot spam the old way, you write rules: "if it says *free money*, block it". Spammers change a letter and you write another rule, forever.
@@ -53,6 +55,10 @@ Here are six points that follow a gentle curve with a little noise. We fit a str
 2 0.26 48.9
 5 0.0 -48.1
 ```
+
+![The same six points with a straight line, a gentle curve and a very bendy curve. Only the gentle curve reaches the true next point](../figures/three-fits.svg)
+
+**Play with it:** [Bend the curve yourself](https://kmmehedihassan.github.io/ai-ml-career-path/play#overfitting)
 
 The columns are: bendiness, average training error, and the guess for `x = 7`, where the truth is about 49.
 
