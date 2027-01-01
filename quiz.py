@@ -17,6 +17,8 @@ TOPICS = {
     "dl": "03-deep-learning.md",
     "llm": "04-llm-rag-agents.md",
     "mlops": "05-mlops.md",
+    "stats": "08-statistics.md",
+    "scenarios": "09-scenarios.md",
 }
 CARD = re.compile(
     r"^### (?P<q>.+?)\n+<details>\s*<summary>.*?</summary>\n(?P<a>.*?)</details>",
@@ -39,7 +41,7 @@ def main():
 
     if args.list:
         for topic in TOPICS:
-            print(f"{topic:8} {len(load(topic))} questions")
+            print(f"{topic:10} {len(load(topic))} questions")
         return
 
     cards = [c for t in ([args.topic] if args.topic else TOPICS) for c in load(t)]

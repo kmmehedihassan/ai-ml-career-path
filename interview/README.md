@@ -7,8 +7,9 @@ Companies differ, so ask the recruiter for the list of rounds. A common set is:
 | Round | What it tests | Prepare with |
 | --- | --- | --- |
 | Recruiter call | Motivation, communication, logistics | [Behavioural](07-behavioural.md) |
-| Coding | Python, data structures, sometimes SQL | [Python and SQL](01-python-sql.md), [exercises](../exercises/README.md) |
-| ML or LLM knowledge | Whether you understand your tools | [ML](02-machine-learning.md), [deep learning](03-deep-learning.md), [LLMs](04-llm-rag-agents.md) |
+| Coding | Python, data structures, sometimes SQL | [Patterns](10-coding-patterns.md), [Python and SQL](01-python-sql.md), [exercises](../exercises/README.md) |
+| ML or LLM knowledge | Whether you understand your tools | [ML](02-machine-learning.md), [deep learning](03-deep-learning.md), [LLMs](04-llm-rag-agents.md), [statistics](08-statistics.md) |
+| Scenarios | Judgment when something goes wrong | [Scenario questions](09-scenarios.md) |
 | Take-home or live build | Building **and measuring** something small | [Projects](../roadmap/projects.md) |
 | System design | Trade-offs, production thinking | [MLOps](05-mlops.md), [system design](06-system-design.md) |
 | Project deep dive | Whether you really did it | Your own projects |
@@ -23,6 +24,7 @@ For applied AI roles, [one guide to 2026 interviews](https://www.techinterview.o
 | Python and coding | High | High |
 | SQL | Medium | High |
 | Classic ML | Medium | High |
+| Statistics | Low to medium | Medium to high |
 | Deep learning | Medium | High |
 | LLMs, RAG, agents | High | Medium |
 | MLOps | Medium | High |
@@ -37,7 +39,7 @@ About 10 hours a week.
 | 1 | Coding and SQL | 10 easy or medium problems; redo exercises 01–04 from memory |
 | 2 | Knowledge | `python quiz.py -n 15` each day; study what you miss |
 | 3 | Design and projects | One design walkthrough every other day, out loud, with a 40-minute timer |
-| 4 | Mock interviews | Three full mocks with a real person; prepare five stories |
+| 4 | Mock interviews | Three full [mocks](11-mock-interviews.md) with a real person; prepare five stories |
 
 **Only two days left?** Re-read the job post and match each duty to something you have done. Practise your introduction and your best project. Then run the quiz on your weakest topic, and sleep.
 
