@@ -27,6 +27,9 @@ CHECK = re.compile(
     r"^## Check yourself\n(?P<q>.*?)<details>\s*<summary>Answers</summary>(?P<a>.*?)</details>",
     re.M | re.S,
 )
+# Short job prep: each page names twelve questions from the topics above.
+ROLES = {"ai-engineer": "ai-engineer-prep.md", "ml-engineer": "ml-engineer-prep.md"}
+CHOSEN = re.compile(r"^\d+\. \[(.+)\]\([\w-]+\.md\)$", re.M)
 NUMBERED = re.compile(r"^\d+\. (.+)$", re.M)
 CARD = re.compile(
     r"^### (?P<q>.+?)\n+<details>\s*<summary>.*?</summary>\n(?P<a>.*?)</details>",
@@ -44,6 +47,10 @@ def load_page(path):
 
 def load(topic):
     """Return a list of (question, answer) pairs for one topic."""
+    if topic in ROLES:
+        answers = dict(card for t in TOPICS for card in load(t))
+        chosen = CHOSEN.findall((FOLDER / ROLES[topic]).read_text(encoding="utf-8"))
+        return [(q, answers[q]) for q in chosen]
     if topic in PAGE_TOPICS:
         cards = []
         for path in sorted((ROOT / topic).glob("[0-9]*.md")):
@@ -56,15 +63,15 @@ def load(topic):
 
 def main():
     parser = argparse.ArgumentParser(description="Interview question practice")
-    topics = [*TOPICS, *PAGE_TOPICS]
-    parser.add_argument("--topic", choices=topics, help="default: all topics")
+    topics = [*TOPICS, *PAGE_TOPICS]  # the roles reuse these questions
+    parser.add_argument("--topic", choices=[*topics, *ROLES], help="default: all topics")
     parser.add_argument("-n", type=int, default=5, help="number of questions")
     parser.add_argument("--list", action="store_true", help="show topics")
     args = parser.parse_args()
 
     if args.list:
-        for topic in topics:
-            print(f"{topic:10} {len(load(topic))} questions")
+        for topic in [*topics, *ROLES]:
+            print(f"{topic:12} {len(load(topic))} questions")
         return
 
     cards = [c for t in ([args.topic] if args.topic else topics) for c in load(t)]

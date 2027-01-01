@@ -59,6 +59,13 @@ def main():
         if headings != cards:
             errors.append(f"{filename}: {headings} questions but {cards} readable")
 
+    for role in quiz.ROLES:
+        try:
+            if len(quiz.load(role)) != 12:
+                errors.append(f"{role}: expected 12 practice questions")
+        except KeyError as question:
+            errors.append(f"{role}: no such question {question}")
+
     for topic in quiz.PAGE_TOPICS:
         for page in sorted((ROOT / topic).glob("[0-9]*.md")):
             questions, answers = quiz.load_page(page)
