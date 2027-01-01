@@ -1,6 +1,8 @@
 # Lesson 6: A neural network by hand
 
-**Time:** 60 minutes. **You need:** [Lesson 2](02-gradient-descent.md).
+> **In one line:** push numbers forward, then send the blame back.
+
+**Level:** medium. **Time:** 60 minutes. **You need:** [Lesson 2](02-gradient-descent.md).
 
 We will push numbers through a tiny network, then send the error back. Every framework does this, only with more numbers.
 
@@ -20,6 +22,8 @@ The bend (**activation**) matters. Without it, stacked layers collapse into a si
 >>> relu(-3.0), relu(2.5)
 (0.0, 2.5)
 ```
+
+![Three curves: ReLU is flat then straight, GELU is a smooth version, and sigmoid is an S between 0 and 1](../figures/activations.svg)
 
 ## Forward: make a prediction
 
