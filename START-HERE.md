@@ -90,7 +90,7 @@ Starting is easy. Coming back is the skill. Open the [Today page](https://kmmehe
 
 ## What to ignore for now
 
-- **Which laptop to buy.** Any computer from the last eight years or so is fine. Heavy work runs free in the cloud. No computer today? You can do the [coding exercises](exercises/README.md) in a phone browser.
+- **Which laptop to buy.** Any computer from the last eight years or so is fine. Heavy work runs free in the cloud. No computer today? The [sandbox](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox) and the [coding exercises](exercises/README.md) work in a phone browser.
 - **Which framework is best.** Learn the idea once, and the next framework takes a weekend.
 - **Finishing all the maths first.** Learn it when a week asks for it.
 - **Today's AI news.** A new model every week changes very little in what you need to learn.

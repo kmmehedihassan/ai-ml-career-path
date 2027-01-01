@@ -51,6 +51,7 @@ onMounted(() => {
 
 const shelves = [
   ['Today', '/today', 'Three small things a day, a mango tree that grows, and a bird with opinions.'],
+  ['Sandbox', '/sandbox', 'Write and run any Python or SQL. Nothing to install, and it works on a phone.'],
   ['Lessons', '/lessons/', '15 ideas worked out by hand, with numbers small enough to check on paper.'],
   ['Theory', '/theory/', '18 topics in plain words, each with an everyday picture and a curve.'],
   ['Coding exercises', '/exercises/', '20 exercises you write and test right here in the browser, from easy to hard.'],
@@ -67,7 +68,7 @@ const shelves = [
       <div>
         <h1>From your first Python script to your first AI job</h1>
         <p>A free 36-week plan for beginners, in simple English, with a page in <a :href="withBase('/bangla')">বাংলা</a>. Every week has small steps, so you always know what to do next.</p>
-        <p>New here? <a :href="withBase('/start')">Read how it works</a>. It takes ten minutes.</p>
+        <p>New here? <a :href="withBase('/start')">Read how it works</a> in ten minutes, or <a :href="withBase('/sandbox')">write your first program now</a>. Nothing to install.</p>
         <div class="today-hello">
           <Doel :size="118" @talk="poked = $event" />
           <div><p class="bubble" aria-live="polite">{{ speech }}</p><a v-if="habit.days.length" class="solid" :href="withBase('/today')">Open today’s practice</a></div>

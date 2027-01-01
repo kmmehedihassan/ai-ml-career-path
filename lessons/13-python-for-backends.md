@@ -6,7 +6,7 @@
 
 Most AI engineering is ordinary backend work with a model in the middle. Learn this part first, with no model at all. An API you have shipped makes every later project easier.
 
-To run the examples: `pip install "fastapi[standard]" httpx`
+To run the examples on your computer: `pip install "fastapi[standard]" httpx`. On the [website](https://kmmehedihassan.github.io/ai-ml-career-path/lessons/13-python-for-backends), press **Try it** under any example. Nothing to install.
 
 ## 1. Type hints: labels on the boxes
 
