@@ -2,6 +2,8 @@
 
 > **In one line:** to guess tomorrow, separate the trend, the season and the noise, and never let the model peek at the future.
 
+**Level:** easy. **Time:** 7 minutes.
+
 Shops, power companies, hospitals and farms all need forecasts. It is one of the most useful and least glamorous skills in ML.
 
 ## What makes it different
@@ -16,6 +18,8 @@ Ice cream sales are made of:
 - **Seasonality:** a pattern that repeats, high in summer and at weekends
 - **Events:** a festival, a strike
 - **Noise:** what nobody can predict
+
+![Twelve weeks of simulated sales, split into a rising trend, a repeating weekly pattern and noise](../figures/sales-parts.svg)
 
 If the summer peak grows along with the trend, the parts **multiply** instead of adding. Taking logs turns that back into adding.
 
