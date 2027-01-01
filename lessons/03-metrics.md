@@ -1,6 +1,8 @@
 # Lesson 3: Metrics without confusion
 
-**Time:** 45 minutes. **You need:** [Lesson 1](01-maths-you-need.md).
+> **In one line:** choose the number that matches what each mistake costs.
+
+**Level:** easy. **Time:** 45 minutes. **You need:** [Lesson 1](01-maths-you-need.md).
 
 Choosing the wrong metric is worse than choosing the wrong model. You can spend a month improving a number nobody cares about.
 
@@ -63,6 +65,10 @@ Models output a probability. You choose where to cut. Here are ten emails, with 
 ```
 
 Same model, three different products. If losing a real email is terrible, be strict. If you are screening for cancer and a follow-up test is cheap, be relaxed.
+
+![Scores of normal mail and spam overlap. As the threshold rises, recall falls and precision rises](../figures/threshold-tradeoff.svg)
+
+**Play with it:** [Drag the threshold](https://kmmehedihassan.github.io/ai-ml-career-path/play#threshold)
 
 **Put a price on mistakes** to decide properly. If a missed fraud costs 100 and a false alarm costs 5, try every threshold and choose the cheapest one on validation data.
 
