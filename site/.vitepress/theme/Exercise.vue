@@ -1,20 +1,15 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { withBase } from 'vitepress'
-import { basicSetup } from 'codemirror'
-import { indentWithTab } from '@codemirror/commands'
-import { python } from '@codemirror/lang-python'
-import { indentUnit, syntaxHighlighting } from '@codemirror/language'
-import { EditorState, Prec } from '@codemirror/state'
-import { EditorView, keymap } from '@codemirror/view'
-import { classHighlighter } from '@lezer/highlight'
 import { confetti } from './confetti.js'
+import { createEditor } from './editor.js'
 import { practised } from './habit.js'
+import { run as runPython, stop } from './python.js'
 import { read, write } from './store.js'
 import Doel from './Doel.vue'
+import Keys from './Keys.vue'
 
 const props = defineProps({ name: String })
-const LIMIT = 20000          // a run longer than this is almost always an endless loop
 const TODO = 'Not written yet.'   // the message from runner.py
 const key = `code:${props.name}`
 
@@ -25,7 +20,7 @@ const result = ref(null)
 const problem = ref('')
 const solved = ref(false)
 const solution = ref(false)
-let editor, worker, timer
+let editor
 
 const passed = computed(() => result.value?.tests.filter((t) => t.passed).length || 0)
 const total = computed(() => result.value?.tests.length || 0)
@@ -37,50 +32,27 @@ const readable = (name) => {
   return text[0].toUpperCase() + text.slice(1) + (example ? ` (${example})` : '')
 }
 
-function makeWorker() {
-  worker = new Worker(new URL('./python.worker.js', import.meta.url), { type: 'module' })
-  worker.onmessage = ({ data }) => {
-    if (data.type === 'started') {
-      state.value = 'running'
-      timer = setTimeout(() => stop('Stopped after 20 seconds. Is there a loop that never ends? Check what makes your while loop finish.'), LIMIT)
-    } else if (data.type === 'failed') {
-      stop('Python could not be downloaded. Check your connection and try again.')
-    } else if (data.type === 'result') {
-      clearTimeout(timer)
-      state.value = 'idle'
-      result.value = data
-      if (data.tests.some((t) => t.passed)) practised('')
-      if (allPassed.value) {
-        solved.value = true
-        write(`solved:${props.name}`, true)
-        confetti()
-      }
-    }
-  }
-  worker.onerror = () => stop('Python could not start in this browser. Try a newer browser, or run the exercise on a computer.')
-}
-
-function run() {
+async function run() {
   if (state.value !== 'idle' || !files.value) return
   problem.value = ''
   result.value = null
   state.value = 'loading'
-  if (!worker) makeWorker()
   const { test, helper } = files.value
-  worker.postMessage({ name: props.name, code: editor.state.doc.toString(), test, helper })
-}
-
-function stop(message = 'Stopped.') {
-  clearTimeout(timer)
-  worker?.terminate()
-  worker = null
+  const answer = await runPython({ kind: 'tests', name: props.name, code: editor.text(), test, helper }, { onStarted: () => { state.value = 'running' } })
   state.value = 'idle'
-  problem.value = message
+  if (answer.stopped) { problem.value = answer.stopped; return }
+  result.value = answer
+  if (answer.tests.some((t) => t.passed)) practised('')
+  if (allPassed.value) {
+    solved.value = true
+    write(`solved:${props.name}`, true)
+    confetti()
+  }
 }
 
 function reset() {
   if (!confirmReset.value) { confirmReset.value = true; return }
-  editor.dispatch({ changes: { from: 0, to: editor.state.doc.length, insert: files.value.starter } })
+  editor.replace(files.value.starter)
   confirmReset.value = false
   result.value = null
 }
@@ -95,35 +67,24 @@ onMounted(async () => {
     problem.value = 'The exercise could not be loaded. Check your connection and reload the page.'
     return
   }
-  editor = new EditorView({
-    parent: host.value,
-    state: EditorState.create({
-      doc: read(key, null) ?? files.value.starter,
-      extensions: [
-        Prec.highest(keymap.of([{ key: 'Mod-Enter', run: () => { run(); return true } }])),
-        basicSetup,
-        keymap.of([indentWithTab]),
-        indentUnit.of('    '),
-        python(),
-        innerWidth < 700 ? EditorView.lineWrapping : [],
-        syntaxHighlighting(classHighlighter),
-        EditorView.contentAttributes.of({ 'aria-label': 'Your Python code', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false' }),
-        EditorView.updateListener.of((u) => {
-          if (!u.docChanged) return
-          confirmReset.value = false
-          write(key, u.state.doc.toString())
-        }),
-      ],
-    }),
+  editor = createEditor(host.value, {
+    doc: read(key, null) ?? files.value.starter,
+    label: 'Your Python code',
+    onRun: run,
+    onChange(code) {
+      confirmReset.value = false
+      write(key, code)
+    },
   })
 })
-onBeforeUnmount(() => { clearTimeout(timer); worker?.terminate(); editor?.destroy() })
+onBeforeUnmount(() => { if (state.value !== 'idle') stop(); editor?.destroy() })
 </script>
 
 <template>
   <div class="exercise">
     <p v-if="solved" class="solved">You have solved this one.</p>
     <div ref="host" class="editor" />
+    <Keys @type="editor?.type($event)" />
     <div class="demo-buttons">
       <button v-if="state === 'idle'" type="button" class="solid" :disabled="!files" @click="run">Run the tests</button>
       <button v-else type="button" class="solid" @click="stop()">Stop</button>
