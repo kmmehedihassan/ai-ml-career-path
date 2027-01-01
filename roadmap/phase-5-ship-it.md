@@ -4,14 +4,14 @@
 
 ## Week 27: A model behind an API
 
-**The idea:** an API is a shop counter. Customers never enter the kitchen.
+**The idea:** in week 8 you built the counter. Now a model works in the kitchen.
 
 - [ ] **1 h:** Read [lesson 12](../lessons/12-shipping.md)
 - [ ] **2 h:** Run the [model API example](../examples/model_api/README.md) and break it with bad input
-- [ ] **2 h:** [FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/), up to "Request Body"
+- [ ] **2 h:** [FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/): response models, handling errors and dependencies
 - [ ] **5 h:** Put project 2 or 3 behind your own API
 
-**Move on when:** bad input returns a clear error.
+**Move on when:** bad input returns a clear error, and each answer names the model version.
 
 ## Week 28: The same everywhere
 

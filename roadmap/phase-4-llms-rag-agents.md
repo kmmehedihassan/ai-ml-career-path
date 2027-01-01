@@ -10,10 +10,11 @@ You need access to a model. A small open model on your own computer costs nothin
 
 - [ ] **2 h:** Work through [lesson 7](../lessons/07-tokens-and-sampling.md)
 - [ ] **1 h:** Read [how an LLM is made](../theory/12-how-an-llm-is-made.md)
-- [ ] **4 h:** Do [exercises 15 and 20](../exercises/README.md)
-- [ ] **3 h:** Write a script that turns messy text into checked JSON, using a real model
+- [ ] **1 h:** Work through [lesson 14](../lessons/14-calling-an-llm-api.md)
+- [ ] **3 h:** Do [exercises 15 and 20](../exercises/README.md)
+- [ ] **3 h:** Write a script that turns messy text into checked JSON, using a real model, with a timeout and retries
 
-**Move on when:** your code validates every model output.
+**Move on when:** your code validates every model output, and survives a timeout.
 
 ## Week 22: Search by meaning
 
@@ -57,7 +58,8 @@ You need access to a model. A small open model on your own computer costs nothin
 - [ ] **2 h:** Read [lesson 11](../lessons/11-agents.md)
 - [ ] **3 h:** Do [exercise 12](../exercises/README.md)
 - [ ] **1 h:** Read [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
-- [ ] **4 h:** Start [project 4](projects.md#project-4-an-agent-that-fails-safely) with two tools and a step limit
+- [ ] **1 h:** Work through [lesson 15](../lessons/15-planning-and-tracing.md)
+- [ ] **3 h:** Start [project 4](projects.md#project-4-an-agent-that-fails-safely) with two tools, a step limit and a trace
 
 **Move on when:** your agent cannot loop forever.
 
