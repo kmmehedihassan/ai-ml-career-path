@@ -2,6 +2,8 @@
 
 > **In one line:** the basic loop is easy. Everything here keeps it stable, fast and honest.
 
+**Level:** medium. **Time:** 8 minutes.
+
 Read [lesson 6](../lessons/06-neural-networks.md) first for how backpropagation works.
 
 ## Optimisers: walking down a foggy valley
@@ -27,6 +29,8 @@ Here is a narrow valley, 50 times steeper in one direction than the other. Lower
 >>> train(momentum=0.0), train(momentum=0.7)
 (1.293, 0.0)
 ```
+
+![Plain steps bounce between the walls of a narrow valley. With momentum, the path reaches the middle](../figures/momentum-paths.svg)
 
 Same learning rate and same number of steps. Momentum ends up far lower.
 
@@ -97,6 +101,8 @@ Be careful with augmentation: flip a 6 and you may get a 9, and flipping text in
 Out of memory? Use **gradient accumulation**: add up the gradients of 4 batches of 8, then take one step, which acts like a batch of 32. **Mixed precision** uses 16-bit numbers for most of the work, which saves memory and is faster on modern GPUs.
 
 ## Reading the loss curve
+
+![Three pairs of loss curves. Healthy: both fall together. Overfitting: validation rises again. Underfitting: both stay high](../figures/loss-curves.svg)
 
 | You see | It means | Do |
 | --- | --- | --- |
