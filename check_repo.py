@@ -1,5 +1,6 @@
-"""Check that internal links work and every interview question can be read."""
+"""Check links, interview questions and that starters match their solutions."""
 
+import ast
 import re
 import sys
 from pathlib import Path
@@ -18,9 +19,27 @@ def anchors(path):
     return found
 
 
+def outline(path):
+    """Return the name, arguments and docstring of everything in an exercise."""
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    found = [ast.get_docstring(tree)]
+
+    def walk(parent, prefix):
+        for node in parent.body:
+            if isinstance(node, ast.ClassDef):
+                found.append((prefix + node.name, ast.get_docstring(node)))
+                walk(node, node.name + ".")
+            elif isinstance(node, ast.FunctionDef):
+                found.append((prefix + node.name, ast.unparse(node.args), ast.get_docstring(node)))
+
+    walk(tree, "")
+    return found
+
+
 def main():
     errors = []
-    pages = [p for p in ROOT.rglob("*.md") if ".venv" not in p.parts]
+    pages = [p for p in ROOT.rglob("*.md") if not any(
+        part in (".venv", ".pytest_cache", "node_modules") for part in p.parts)]
     for page in pages:
         for link in LINK.findall(page.read_text(encoding="utf-8")):
             name, _, anchor = link.partition("#")
@@ -37,7 +56,13 @@ def main():
         if headings != cards:
             errors.append(f"{filename}: {headings} questions but {cards} readable")
 
-    print("\n".join(errors) or f"OK: {len(pages)} pages checked")
+    solutions = sorted((ROOT / "exercises" / "solutions").glob("ex*.py"))
+    for solution in solutions:
+        starter = ROOT / "exercises" / "starter" / solution.name
+        if not starter.exists() or outline(starter) != outline(solution):
+            errors.append(f"{solution.name}: starter and solution do not match")
+
+    print("\n".join(errors) or f"OK: {len(pages)} pages and {len(solutions)} exercises checked")
     sys.exit(bool(errors))
 
 
