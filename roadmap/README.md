@@ -14,7 +14,7 @@ Links and prices are in [resources.md](resources.md). Project briefs are in [pro
 
 | Week | Learn | Build | You can move on when |
 | --- | --- | --- | --- |
-| 1 | Variables, conditions, loops (CS50P 0–2) | A number-guessing game | You can write a loop without looking it up |
+| 1 | Variables, conditions, loops ([CS50P, Harvard's free Python course](https://cs50.harvard.edu/python/), weeks 0–2) | A number-guessing game | You can write a loop without looking it up |
 | 2 | Exceptions, libraries, tests (CS50P 3–5) | [Exercise 01](../exercises/README.md) | You know why tests exist |
 | 3 | Files, regular expressions (CS50P 6–7) | A script that tidies a messy folder | You can read and write CSV and JSON |
 | 4 | Classes (CS50P 8) | A command-line expense tracker | You can explain `self` |
