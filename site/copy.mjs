@@ -101,6 +101,8 @@ function toExercise(line) {
 function decorate(file, text) {
   const folder = { 'lessons/README.md': 'lessons', 'theory/README.md': 'theory' }[file]
   if (folder) return text.replace(/(\n\|.*)+\n/, `\n<Gallery folder="${folder}" />\n`)
+  const role = { 'interview/ai-engineer-prep.md': 'AI engineer', 'interview/ml-engineer-prep.md': 'ML engineer' }[file]
+  if (role) return text.replace('## Can you explain these?', `**Quicker:** [the job prep tool](site:/prep) finds your weakest topics and runs the questions for you.\n\n## Can you explain these?`)
   if (file === 'exercises/README.md') return text.replace(/(\n\|.*)+\n/, '\n<ExerciseList />\n')
   if (file === 'START-HERE.md') return text.replace('## Where do I begin?\n', '## Where do I begin?\n\nAnswer three questions, or use the table below.\n\n<Finder />\n')
   return text

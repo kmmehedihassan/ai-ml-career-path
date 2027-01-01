@@ -41,7 +41,8 @@ const sidebar = [
     { text: 'Model API', link: '/examples/model_api/' },
   ] },
   section('Coding exercises', 'exercises'),
-  section('Interviews', 'interview'),
+  { text: 'Short job prep', link: '/prep' },
+  section('Interviews', 'interview', ['ai-engineer-prep', 'ml-engineer-prep']),
   section('Career', 'career', ['roles', 'getting-hired']),
   section('Reference and templates', 'reference', ['glossary', 'cheatsheet']),
   { text: 'My progress', link: '/progress' },
@@ -52,8 +53,8 @@ const sidebar = [
   ] },
 ]
 // The career folder has no overview page; templates sit with the reference.
-sidebar[7].items.shift()
-sidebar[8].items.push({ text: 'Templates', link: '/templates/' })
+sidebar[8].items.shift()
+sidebar[9].items.push({ text: 'Templates', link: '/templates/' })
 
 // Make the same heading anchors as GitHub, so shared links work in both places.
 const slugify = (s) =>
@@ -96,10 +97,13 @@ export default defineConfig({
       { text: 'Start here', link: '/start' },
       { text: 'Roadmap', link: '/roadmap/', activeMatch: '/roadmap/' },
       { text: 'Theory', link: '/theory/', activeMatch: '/theory/' },
+      { text: 'Practice', activeMatch: '/(exercises|play|quiz)', items: [
+        { text: 'Coding exercises', link: '/exercises/' },
+        { text: 'Ideas you can move', link: '/play' },
+        { text: 'Quiz', link: '/quiz' },
+      ] },
+      { text: 'Job prep', link: '/prep' },
       { text: 'Interviews', link: '/interview/', activeMatch: '/interview/' },
-      { text: 'Exercises', link: '/exercises/', activeMatch: '/exercises/' },
-      { text: 'Play', link: '/play' },
-      { text: 'Quiz', link: '/quiz' },
       { text: 'বাংলা', link: '/bangla' },
     ],
     sidebar,
