@@ -31,7 +31,7 @@ You don't need a paid course, a GPU or a maths degree to start. You do need abou
 | [`lessons/`](lessons/README.md) | Gradient descent, attention, RAG and more, worked by hand with small numbers |
 | [`career/`](career/roles.md) | Roles explained, how careers grow, and how to get a first job |
 | [`theory/`](theory/README.md) | The ideas behind ML and AI in plain words: one everyday picture and one worked example each |
-| [`exercises/`](exercises/README.md) | 20 exercises, from text chunking to autograd and an agent loop, with tests that mark your work |
+| [`exercises/`](exercises/README.md) | 20 exercises with tests that mark your work. [Do them in your browser](https://kmmehedihassan.github.io/ai-ml-career-path/exercises/), or on your computer |
 | [`examples/`](examples/README.md) | An honest ML project, a RAG system with evaluation, and a model API |
 | [`interview/`](interview/README.md) | Questions with hidden answers, five system designs, a [mock interview kit](interview/11-mock-interviews.md) and behavioural prep |
 | [`templates/`](templates/README.md) | CV, project README, design page and trackers |

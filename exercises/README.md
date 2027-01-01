@@ -27,7 +27,9 @@ Twenty small exercises that build the pieces behind ML and AI systems. They use 
 
 ## How it works
 
-Run these from the top folder of the repo.
+**In your browser, with nothing to install:** open an exercise on the [website](https://kmmehedihassan.github.io/ai-ml-career-path/exercises/), write your code and press "Run the tests". It works on a phone too. Your code is saved in that browser.
+
+**On your own computer,** which is closer to real work, from the top folder of the repo:
 
 ```bash
 # 1. Edit exercises/starter/ex05_linear_regression.py
