@@ -2,6 +2,8 @@
 
 > **In one line:** give each input a weight, add everything up, and you have a prediction.
 
+**Level:** medium. **Time:** 7 minutes.
+
 They are old, fast and easy to explain. They are also inside every neural network, so time spent here pays off twice.
 
 ## Linear regression: a fair price list
@@ -40,6 +42,8 @@ To predict yes or no, a plain sum isn't enough, because it can give 250 or −7.
 [0.02, 0.27, 0.5, 0.73, 0.98]
 ```
 
+![An S-shaped curve from 0% to 100%, crossing 50% at a score of 0](../figures/sigmoid.svg)
+
 A score of 0 means "no idea", 50%. Bigger scores mean more sure.
 
 ### What the weights mean: odds
@@ -77,6 +81,8 @@ Why does L1 reach zero? For a single weight, compare the shrinking step each rul
 >>> w1, round(w2, 2)
 (0, 0.12)
 ```
+
+![L1 falls in a straight line and reaches zero at step 10. L2 bends and is still at 0.12 after 20 steps](../figures/l1-and-l2.svg)
 
 L1 takes off a fixed amount and arrives at zero. L2 takes a share of what remains, so it gets close and never quite arrives.
 
