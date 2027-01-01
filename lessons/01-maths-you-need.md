@@ -1,6 +1,8 @@
 # Lesson 1: The maths you need
 
-**Time:** 60 minutes. **You need:** basic Python.
+> **In one line:** vectors, slopes, averages and chance, and nothing else for now.
+
+**Level:** easy. **Time:** 60 minutes. **You need:** basic Python.
 
 You can start ML with four ideas: vectors, slopes, averages and probability. That's it. Everything else can wait until a topic asks for it.
 
@@ -37,6 +39,8 @@ Arrows pointing the same way have a large dot product. Arrows at a right angle g
 >>> cosine([1, 0], [-1, 0])     # opposite
 -1.0
 ```
+
+![Three pairs of arrows: same direction gives 1, a right angle gives 0, opposite directions give minus 1](../figures/cosine-arrows.svg)
 
 Search engines, recommenders and RAG systems all use this.
 
@@ -100,6 +104,10 @@ Most people say about 90%. Count 1,000 people instead:
 >>> round(true_alarms / (true_alarms + false_alarms), 2)
 0.09
 ```
+
+![1,000 dots for 1,000 people. 9 sick people test positive, and 89 healthy people also test positive](../figures/bayes-people.svg)
+
+**Play with it:** [Change how rare the disease is](https://kmmehedihassan.github.io/ai-ml-career-path/play#rare-disease)
 
 Only about 9%, because there are so many more healthy people to flag by mistake. This is **Bayes' theorem**, and it is also why precision is so hard when the thing you look for is rare.
 
