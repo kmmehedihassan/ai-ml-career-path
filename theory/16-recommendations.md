@@ -2,6 +2,8 @@
 
 > **In one line:** guess what you will like from people like you, or from things like those you liked.
 
+**Level:** easy. **Time:** 6 minutes.
+
 ## Three ways to recommend a film
 
 1. **Popular:** everybody is watching it. No personal data needed, and a strong baseline.
@@ -67,6 +69,8 @@ Not clicking doesn't mean dislike. Perhaps you never saw it. And items at the to
 >>> ndcg([3, 2, 0]), ndcg([2, 3, 0]), ndcg([0, 2, 3])
 (1.0, 0.91, 0.65)
 ```
+
+![A good result counts 100% in position 1, 63% in position 2, 39% in position 5 and 29% in position 10](../figures/rank-discount.svg)
 
 Same three items each time. Only the order changed the score.
 
