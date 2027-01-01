@@ -1,8 +1,10 @@
 <script setup>
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { data } from './content.data.js'
 import { read, write } from './store.js'
 
+// With a list of questions, the quiz runs those, in order, and hides the topic menu.
+const props = defineProps({ questions: Array })
 const ROUND = 10
 const all = data.topics.flatMap((t) => t.cards.map((c) => ({ ...c, topic: t.name })))
 const topic = ref('Everything')
@@ -28,6 +30,13 @@ function shuffle(list) {
 }
 
 function start(from) {
+  if (props.questions && !from) {
+    cards.value = props.questions.map((q) => all.find((c) => c.text === q))
+    at.value = 0
+    shown.value = false
+    missed.value = []
+    return
+  }
   const pool = from || (topic.value === 'Everything' ? all : all.filter((c) => c.topic === topic.value))
   cards.value = shuffle(pool).slice(0, ROUND)
   at.value = 0
@@ -53,6 +62,7 @@ async function mark(knew) {
   question.value?.focus()
 }
 
+watch(() => props.questions, () => start())
 onMounted(() => {
   review.value = read('quiz:review', [])
   start()
@@ -61,7 +71,7 @@ onMounted(() => {
 
 <template>
   <div class="quiz">
-    <div class="quiz-bar">
+    <div v-if="!questions" class="quiz-bar">
       <label>
         Topic
         <select v-model="topic" @change="start()">
@@ -94,7 +104,8 @@ onMounted(() => {
         <ul><li v-for="c in missed" :key="c.q" v-html="c.q" /></ul>
       </template>
       <p v-else>Nothing missed. Try a harder topic.</p>
-      <button type="button" class="solid" @click="start()">Start a new round</button>
+      <button type="button" class="solid" @click="start()">{{ questions ? 'Start again' : 'Start a new round' }}</button>
+      <button v-if="questions && missed.length" type="button" class="quiet" @click="start([...missed])">Only the ones I missed</button>
     </div>
   </div>
 </template>
