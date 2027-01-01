@@ -1,6 +1,6 @@
 # Mini RAG, with evaluation
 
-A complete retrieval system over a made-up library's rules. It is about 130 lines, needs no API key and has no dependencies. Read [Lesson 9](../../lessons/09-rag.md) first.
+A complete retrieval system over a made-up library's rules. `rag.py` is about 100 lines, needs no API key and has no dependencies. Read [Lesson 9](../../lessons/09-rag.md) first.
 
 ```bash
 cd examples/mini_rag
