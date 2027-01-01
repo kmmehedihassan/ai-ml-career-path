@@ -2,6 +2,8 @@
 
 > **In one line:** reading your prompt is quick, writing the answer is slow, and memory decides how many people you can serve.
 
+**Level:** medium. **Time:** 7 minutes.
+
 AI engineers get asked about this because it decides cost and speed.
 
 ## Two phases
@@ -24,6 +26,8 @@ So a long prompt delays the **start**, and a long answer delays the **end**. Wit
 >>> seconds(prompt=500, answer=1000)
 20.1
 ```
+
+![A long question with a short answer takes 3 seconds. A short question with a long answer takes 20](../figures/prefill-and-decode.svg)
 
 Asking for a shorter answer is often the best speed-up there is.
 
