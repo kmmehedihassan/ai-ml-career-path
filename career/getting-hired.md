@@ -1,5 +1,7 @@
 # Getting hired
 
+**Interview within two weeks?** Go straight to the short prep for [AI engineers](../interview/ai-engineer-prep.md) or [ML engineers](../interview/ml-engineer-prep.md).
+
 This starts around week 27 of the [roadmap](../roadmap/README.md), but read it earlier so you know what you are collecting evidence for.
 
 ## What an employer is really asking

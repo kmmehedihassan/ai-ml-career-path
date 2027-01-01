@@ -26,7 +26,7 @@
 | আগে থেকেই ডেভেলপার হিসেবে কাজ করেন | [১২ সপ্তাহের ফাস্ট ট্র্যাক](roadmap/fast-track.md) |
 | কোন চাকরিটি আপনার জন্য, তা নিয়ে দ্বিধায় থাকেন | [কোন রোল আপনার জন্য](career/roles.md) |
 | চাকরিতে আবেদন করতে প্রস্তুত হন | [চাকরি পাওয়ার গাইড](career/getting-hired.md) |
-| সামনে ইন্টারভিউ থাকে | [ইন্টারভিউ প্রস্তুতি](interview/README.md) |
+| সামনে ইন্টারভিউ থাকে | অল্প সময়ের প্রস্তুতি: [AI engineer](interview/ai-engineer-prep.md) বা [ML engineer](interview/ml-engineer-prep.md) |
 
 ## পুরো পথ এক নজরে
 

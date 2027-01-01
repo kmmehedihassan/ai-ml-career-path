@@ -21,7 +21,7 @@ You don't need a paid course, a GPU or a maths degree to start. You do need abou
 | Already a developer | [12-week fast track](roadmap/fast-track.md) |
 | Unsure which job to aim for | [Which role fits you](career/roles.md) |
 | Ready to apply | [Getting hired](career/getting-hired.md) |
-| Facing an interview soon | [Interview plan](interview/README.md) |
+| Facing an interview soon | Short prep: [AI engineer](interview/ai-engineer-prep.md) or [ML engineer](interview/ml-engineer-prep.md) |
 
 ## What's inside
 

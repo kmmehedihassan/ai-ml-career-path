@@ -1,5 +1,7 @@
 # Interview preparation
 
+**Interview soon?** Use the short prep for your role: [AI engineer](ai-engineer-prep.md) or [ML engineer](ml-engineer-prep.md). Each has a self-check, twelve questions, and plans for 3, 7 or 14 days.
+
 ## What the rounds look like
 
 Companies differ, so ask the recruiter for the list of rounds. A common set is:
@@ -41,7 +43,7 @@ About 10 hours a week.
 | 3 | Design and projects | One design walkthrough every other day, out loud, with a 40-minute timer |
 | 4 | Mock interviews | Three full [mocks](11-mock-interviews.md) with a real person; prepare five stories |
 
-**Only two days left?** Re-read the job post and match each duty to something you have done. Practise your introduction and your best project. Then run the quiz on your weakest topic, and sleep.
+**Only two days left?** Take the three-day plan for [AI engineers](ai-engineer-prep.md#three-day-plan) or [ML engineers](ml-engineer-prep.md#three-day-plan). Re-read the job post and match each duty to something you have done. Practise your introduction and your best project. Then run the quiz on your weakest topic, and sleep.
 
 ## How to answer a technical question
 
