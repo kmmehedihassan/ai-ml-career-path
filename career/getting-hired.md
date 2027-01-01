@@ -14,7 +14,7 @@ Certificates answer none of these well. Projects, clear writing and a good conve
 
 Three projects are enough if each one is finished. Choose from the [project briefs](../roadmap/projects.md): one classic ML, one LLM system, and one capstone that solves a real person's problem.
 
-Each project's README should answer, in this order:
+Each project's README should answer these, in this order ([template](../templates/project-readme.md)):
 
 1. What problem does it solve, and for whom?
 2. A link or screenshot, so the reader sees it within ten seconds
@@ -29,7 +29,7 @@ Point 5 is rare, and it is the best evidence that you did the work yourself.
 
 ## Your CV
 
-One page, one column, no photo unless it is normal where you are applying, saved as a PDF.
+Start from the [CV template](../templates/cv.md). One page, one column, no photo unless it is normal where you are applying, saved as a PDF.
 
 Write bullets as **what you built + how + what changed**:
 
@@ -79,7 +79,7 @@ It works because it is short, specific, shows evidence and asks one easy questio
 | Interview practice | 4 hours |
 | Improving one project | 2 hours |
 
-Track everything in a sheet: company, role, date, contact, stage, next step.
+Track everything in the [application tracker](../templates/application-tracker.csv), and keep an [interview log](../templates/interview-log.md).
 
 ## Reading your results
 
