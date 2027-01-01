@@ -2,6 +2,8 @@
 
 > **In one line:** most image generators learn to remove noise, then start from pure noise and clean it until a picture appears.
 
+**Level:** medium. **Time:** 7 minutes.
+
 ## Two kinds of model
 
 - **Discriminative:** tells things apart. *Is this a cat?*
@@ -59,6 +61,8 @@ The mix of image and noise at each stage follows a simple recipe. `keep` is how 
 >>> [round(float(noisy(keep)), 2) for keep in (1.0, 0.9, 0.5, 0.0)]
 [1.0, 0.79, 0.35, -0.5]
 ```
+
+![A smiling face fades into noise in five pictures: 100%, 90%, 50%, 15% and 0% of the image kept](../figures/noising.svg)
 
 If the network guesses the noise correctly, you can solve for the clean pixel:
 
