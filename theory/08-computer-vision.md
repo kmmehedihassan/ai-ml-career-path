@@ -2,6 +2,8 @@
 
 > **In one line:** slide small pattern detectors over the image, then build big patterns from small ones.
 
+**Level:** easy. **Time:** 8 minutes.
+
 ## A picture is a grid of numbers
 
 A small grey photo is a table of brightness values from 0 to 255. Colour adds three tables: red, green and blue.
@@ -31,6 +33,8 @@ This filter looks for an edge where dark turns into bright. The image is dark on
 >>> [[int((image[r:r+3, c:c+3] * edge).sum()) for c in range(cols - 2)] for r in range(rows - 2)]
 [[0, 27, 27, 0], [0, 27, 27, 0]]
 ```
+
+![An image that is dark on the left and bright on the right, a filter, and a result that is high only at the edge](../figures/convolution.svg)
 
 Zero where nothing changes and high where the edge is. Nobody designs these filters today. The network **learns** them.
 
