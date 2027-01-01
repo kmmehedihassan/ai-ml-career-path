@@ -3,6 +3,7 @@
 import ast
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 import quiz
@@ -15,7 +16,9 @@ def anchors(path):
     """Return the heading anchors GitHub creates for a Markdown file."""
     found = set()
     for heading in re.findall(r"^#+ (.+)$", path.read_text(encoding="utf-8"), re.M):
-        found.add(re.sub(r"[^\w\- ]", "", heading.lower()).strip().replace(" ", "-"))
+        # Keep letters, marks and digits of any language. Bangla vowel signs are marks.
+        kept = [c for c in heading.lower() if c in "-_ " or unicodedata.category(c)[0] in "LMN"]
+        found.add("".join(kept).strip().replace(" ", "-"))
     return found
 
 
