@@ -1,6 +1,8 @@
 # AI/ML career path
 
-A free path from "I can use a computer" to "I can pass an AI or ML engineering interview". It has a 36-week roadmap, a career guide, six portfolio projects, 12 auto-graded coding exercises and an interview question bank with answers.
+**English** | [বাংলা](README.bn.md)
+
+A free path from "I can use a computer" to "I can pass an AI or ML engineering interview". It has a 36-week roadmap, 12 short lessons, 20 auto-graded coding exercises, 3 runnable example projects, a career guide and 119 interview questions with answers.
 
 You don't need a paid course, a GPU or a maths degree to start. You do need about 10 hours a week and the patience to get stuck often.
 
@@ -8,8 +10,9 @@ You don't need a paid course, a GPU or a maths degree to start. You do need abou
 
 | You are | Go to |
 | --- | --- |
-| New to programming | [Roadmap, week 1](roadmap/README.md) |
+| New to programming | [Your first seven days](roadmap/first-week.md) |
 | Able to write Python, new to ML | [Roadmap, week 7](roadmap/README.md#phase-1-foundations-weeks-18) |
+| Already a developer | [12-week fast track](roadmap/fast-track.md) |
 | Unsure which job to aim for | [Which role fits you](career/roles.md) |
 | Ready to apply | [Getting hired](career/getting-hired.md) |
 | Facing an interview soon | [Interview plan](interview/README.md) |
@@ -18,10 +21,14 @@ You don't need a paid course, a GPU or a maths degree to start. You do need abou
 
 | Folder | What it gives you |
 | --- | --- |
-| [`roadmap/`](roadmap/README.md) | The week-by-week plan, [project briefs](roadmap/projects.md) and [checked free resources](roadmap/resources.md) |
+| [`roadmap/`](roadmap/README.md) | The week-by-week plan, [project briefs](roadmap/projects.md), [free resources](roadmap/resources.md) and [study habits](roadmap/study-habits.md) |
+| [`lessons/`](lessons/README.md) | Gradient descent, attention, RAG and more, worked by hand with small numbers |
 | [`career/`](career/roles.md) | Roles explained, how careers grow, and how to get a first job |
-| [`exercises/`](exercises/README.md) | 12 exercises, from text chunking to an agent loop, with tests that mark your work |
-| [`interview/`](interview/README.md) | Questions with hidden answers, system design walkthroughs and behavioural prep |
+| [`exercises/`](exercises/README.md) | 20 exercises, from text chunking to autograd and an agent loop, with tests that mark your work |
+| [`examples/`](examples/README.md) | An honest ML project, a RAG system with evaluation, and a model API |
+| [`interview/`](interview/README.md) | Questions with hidden answers, five system designs, a [mock interview kit](interview/11-mock-interviews.md) and behavioural prep |
+| [`templates/`](templates/README.md) | CV, project README, design page and trackers |
+| [`reference/`](reference/README.md) | A plain-language glossary and a one-page cheat sheet |
 | [`PROGRESS.md`](PROGRESS.md) | A checklist to tick off in your own fork |
 
 ## How to use it
