@@ -44,14 +44,15 @@ function restoreChecklists(path) {
   }
 }
 
-// The editor is large, so only exercise pages load it, and only in a browser.
+// The editor is large, so only pages that need it load it, and only in a browser.
 const Exercise = defineClientComponent(() => import('./Exercise.vue'))
+const Sandbox = defineClientComponent(() => import('./Sandbox.vue'))
 
 export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app }) {
-    for (const [name, component] of Object.entries({ Diagram, Exercise, ExerciseList, Fig, Finder, Gallery, Home, Play, Prep, Quiz, Today })) app.component(name, component)
+    for (const [name, component] of Object.entries({ Diagram, Exercise, ExerciseList, Fig, Finder, Gallery, Home, Play, Prep, Quiz, Sandbox, Today })) app.component(name, component)
   },
   setup() {
     const route = useRoute()
