@@ -328,3 +328,10 @@ button:disabled { opacity: .45; cursor: default; }
 @media (max-width: 700px) {
   .skills li { grid-template-columns: 1fr; }
 }
+
+/* Keep the whole menu visible on tablets */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .VPNavBarMenuLink, .VPNavBarMenuGroup .button { padding: 0 8px !important; }
+  .VPNavBarSearch .DocSearch-Button-Placeholder, .VPNavBarSearch .DocSearch-Button-Keys { display: none !important; }
+  .VPNavBarSearch { padding-left: 12px !important; }
+}

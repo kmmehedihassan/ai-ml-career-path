@@ -102,8 +102,11 @@ export default defineConfig({
         { text: 'Ideas you can move', link: '/play' },
         { text: 'Quiz', link: '/quiz' },
       ] },
-      { text: 'Job prep', link: '/prep' },
-      { text: 'Interviews', link: '/interview/', activeMatch: '/interview/' },
+      { text: 'Job prep', activeMatch: '/(prep|interview|career)', items: [
+        { text: 'Short prep: 3 to 14 days', link: '/prep' },
+        { text: 'Interview questions', link: '/interview/' },
+        { text: 'Getting hired', link: '/career/getting-hired' },
+      ] },
       { text: 'বাংলা', link: '/bangla' },
     ],
     sidebar,
