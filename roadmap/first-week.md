@@ -1,5 +1,7 @@
 # Your first seven days
 
+**English** | [বাংলা](bn/first-week.md)
+
 The hardest part is starting. This plan needs about an hour and a half a day and ends with your own code on GitHub.
 
 | Day | Do | Finished when |
