@@ -47,6 +47,10 @@ One 4096 × 4096 layer, with LoRA rank 8:
 
 Under 1% of the numbers to train. Notes are also easy to swap: one set for legal style, another for support.
 
+**QLoRA** goes further: it loads the frozen textbook in 4-bit and trains only the notes at higher precision. That fits a much larger model on one ordinary GPU. It is often a little slower to train, and results are usually close.
+
+**SFT or DPO?** Use SFT when you can **show** the right answer ("write it like this"). Use DPO when it is easier to **compare** ("this one is better than that one"). Teams often do SFT first, then DPO.
+
 | You want | Try first |
 | --- | --- |
 | Facts from your documents | RAG |
