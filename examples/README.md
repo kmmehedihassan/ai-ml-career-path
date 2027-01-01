@@ -4,6 +4,7 @@ Small, complete projects you can read in one sitting. Use them to see how the pi
 
 | Example | Shows | Needs |
 | --- | --- | --- |
+| [First API](first_api/README.md) | Type hints, validation, clear errors, tests. No model yet | FastAPI |
 | [Tabular ML](tabular_ml/README.md) | Baselines, pipelines, a leak caught, thresholds based on cost | scikit-learn, pandas |
 | [Mini RAG](mini_rag/README.md) | Chunking, search, citations, refusing, a golden set | Nothing extra |
 | [Model API](model_api/README.md) | Validation, logging, tests, Docker | FastAPI |
