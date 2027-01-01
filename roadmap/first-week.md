@@ -16,9 +16,11 @@ The hardest part is starting. This plan needs about an hour and a half a day and
 
 CS50P is [here](https://cs50.harvard.edu/python/), and free to take.
 
+**Can't install anything today?** Write your code in the [sandbox](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox) on this site. It runs Python in your browser, even on a phone. Start with [say hello](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox#example=hello) on day 2 and [a times table](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox#example=table) on day 4. Still install Python this week if you can, because day 6 needs files on a computer.
+
 ## The number-guessing game
 
-Try it alone for an hour first. Then, if you need them, open the hints one at a time.
+Try it alone for an hour first, from an empty file or from [this half-finished version](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox#example=guess). Then, if you need them, open the hints one at a time.
 
 <details>
 <summary>Hint 1</summary>
