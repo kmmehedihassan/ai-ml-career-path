@@ -10,7 +10,7 @@ const URL = 'https://kmmehedihassan.github.io/ai-ml-career-path/'
 const DESCRIPTION = 'A free, simple path from your first Python script to an AI or ML engineering job: roadmap, lessons, theory, exercises and interview questions.'
 
 const titleOf = (file) =>
-  fs.readFileSync(path.join(pages, file), 'utf8').match(/^# (.+)$/m)[1].replace(/^Lesson \d+: /, '').replace(/, step by step$/, '')
+  fs.readFileSync(path.join(pages, file), 'utf8').match(/^# (.+)$/m)[1].replace(/^(Lesson|Exercise) \d+: /, '').replace(/, step by step$/, '')
 
 // Numbered pages in order, then the named extras.
 function section(text, folder, extras = []) {
@@ -35,21 +35,25 @@ const sidebar = [
   { text: 'Practice', collapsed: true, items: [
     { text: 'Ideas you can move', link: '/play' },
     { text: 'Quiz', link: '/quiz' },
-    { text: 'Coding exercises', link: '/exercises/' },
     { text: 'Runnable examples', link: '/examples/' },
     { text: 'Tabular ML', link: '/examples/tabular_ml/' },
     { text: 'Mini RAG', link: '/examples/mini_rag/' },
     { text: 'Model API', link: '/examples/model_api/' },
   ] },
+  section('Coding exercises', 'exercises'),
   section('Interviews', 'interview'),
   section('Career', 'career', ['roles', 'getting-hired']),
   section('Reference and templates', 'reference', ['glossary', 'cheatsheet']),
   { text: 'My progress', link: '/progress' },
-  { text: 'বাংলা', link: '/bangla' },
+  { text: 'বাংলা', collapsed: true, items: [
+    { text: 'শুরু', link: '/bangla' },
+    { text: 'প্রথম সাত দিন', link: '/roadmap/bn/first-week' },
+    { text: 'সপ্তাহ ১ থেকে ৮', link: '/roadmap/bn/phase-1-foundations' },
+  ] },
 ]
 // The career folder has no overview page; templates sit with the reference.
-sidebar[6].items.shift()
-sidebar[7].items.push({ text: 'Templates', link: '/templates/' })
+sidebar[7].items.shift()
+sidebar[8].items.push({ text: 'Templates', link: '/templates/' })
 
 // Make the same heading anchors as GitHub, so shared links work in both places.
 const slugify = (s) =>
@@ -93,6 +97,7 @@ export default defineConfig({
       { text: 'Roadmap', link: '/roadmap/', activeMatch: '/roadmap/' },
       { text: 'Theory', link: '/theory/', activeMatch: '/theory/' },
       { text: 'Interviews', link: '/interview/', activeMatch: '/interview/' },
+      { text: 'Exercises', link: '/exercises/', activeMatch: '/exercises/' },
       { text: 'Play', link: '/play' },
       { text: 'Quiz', link: '/quiz' },
       { text: 'বাংলা', link: '/bangla' },
@@ -109,7 +114,10 @@ export default defineConfig({
     footer: { message: `Free to use and copy under the <a href="${GITHUB}/blob/main/LICENSE">MIT License</a>.` },
   },
   transformPageData(page) {
-    page.frontmatter.source = `${GITHUB}/edit/main/${sources[page.relativePath] || `site/custom/${page.relativePath}`}`
+    page.frontmatter.source ||= `${GITHUB}/edit/main/${sources[page.relativePath] || `site/custom/${page.relativePath}`}`
   },
-  vite: { build: { chunkSizeWarningLimit: 2000 } },
+  // Tell search engines and screen readers which pages are in Bangla.
+  transformHtml: (html, id, { pageData }) =>
+    pageData.frontmatter.lang === 'bn' ? html.replace('<html lang="en"', '<html lang="bn"') : html,
+  vite: { worker: { format: 'es' }, build: { chunkSizeWarningLimit: 2000 } },
 })
