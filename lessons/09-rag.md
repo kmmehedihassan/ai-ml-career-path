@@ -1,6 +1,8 @@
 # Lesson 9: RAG from first principles
 
-**Time:** 60 minutes. **You need:** [Lesson 1](01-maths-you-need.md), [Lesson 7](07-tokens-and-sampling.md).
+> **In one line:** find the right page first, then answer from it.
+
+**Level:** easy. **Time:** 60 minutes. **You need:** [Lesson 1](01-maths-you-need.md), [Lesson 7](07-tokens-and-sampling.md).
 
 RAG means **retrieval-augmented generation**: find the right pages, then let the model answer with the pages open in front of it. It is one of the skills employers ask for most.
 
@@ -95,6 +97,8 @@ If the right page never reaches the model, no prompt can help. Test ten question
 >>> round(sum(1 / r for r in ranks if r) / len(ranks), 2)       # MRR
 0.55
 ```
+
+![Recall rises from 40% with one result to 70% with three, and stops at 80%, because two pages are never found](../figures/recall-at-k.svg)
 
 Recall@5 of 0.7 means 3 answers in 10 are lost **before the LLM runs**. Fix that first.
 
