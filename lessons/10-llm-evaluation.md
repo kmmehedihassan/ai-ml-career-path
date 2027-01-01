@@ -1,6 +1,8 @@
 # Lesson 10: Evaluating LLM systems
 
-**Time:** 60 minutes. **You need:** [Lesson 3](03-metrics.md), [Lesson 9](09-rag.md).
+> **In one line:** how to prove that an LLM system works.
+
+**Level:** medium. **Time:** 60 minutes. **You need:** [Lesson 3](03-metrics.md), [Lesson 9](09-rag.md).
 
 Many people can build an LLM demo. Far fewer can prove it works. If you learn one thing from this repo for AI engineering interviews, make it this.
 
@@ -76,6 +78,8 @@ Version A passed 38 of 50 and version B passed 41 of 50. Is B better? Estimate t
 >>> 41 / 50, margin(41, 50)
 (0.82, 0.11)
 ```
+
+![An 82% score is uncertain by 11 points with 50 questions, 5 points with 200, and 2 points with 1,000](../figures/margin-of-error.svg)
 
 0.82 ± 0.11. Three extra passes out of 50 could easily be luck. Either test on more examples, or compare the two versions **question by question**: if B fixed 5 and broke 2, read those 7.
 
