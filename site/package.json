@@ -1,0 +1,19 @@
+{
+  "name": "ai-ml-career-path-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "copy": "node copy.mjs",
+    "dev": "npm run copy && vitepress dev",
+    "build": "npm run copy && vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "@fontsource/baloo-da-2": "5.3.1",
+    "@fontsource/hind-siliguri": "5.3.1",
+    "markdown-it-task-lists": "2.1.1",
+    "mermaid": "11.17.2",
+    "vitepress": "1.6.4",
+    "vue": "3.5.49"
+  }
+}
