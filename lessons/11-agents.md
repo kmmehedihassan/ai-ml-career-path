@@ -1,6 +1,8 @@
 # Lesson 11: Agents that don't run away
 
-**Time:** 60 minutes. **You need:** [Lesson 10](10-llm-evaluation.md).
+> **In one line:** a model in a loop with tools, and the limits that keep it safe.
+
+**Level:** medium. **Time:** 60 minutes. **You need:** [Lesson 10](10-llm-evaluation.md).
 
 An agent is a model, in a loop, with tools. The idea takes ten minutes to learn. Making it reliable is the job.
 
@@ -34,6 +36,8 @@ Suppose each step works 95% of the time and nothing corrects mistakes:
 >>> [round(0.95 ** steps, 2) for steps in (1, 5, 10, 20)]
 [0.95, 0.77, 0.6, 0.36]
 ```
+
+![The chance that a whole task succeeds falls with each step: slowly at 99% per step, very fast at 85%](../figures/agent-steps.svg)
 
 Twenty good steps give a poor agent. Three ways out: **fewer steps** (better tools), **better steps** (clearer instructions), and **recovery** (useful errors and checks, so a mistake isn't final).
 
