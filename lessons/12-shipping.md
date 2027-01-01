@@ -127,4 +127,6 @@ Practise the way back **before** you need it.
 
 **Practise:** run the [model API example](../examples/model_api/README.md), then [exercise 17](../exercises/starter/ex17_drift.py), [18](../exercises/starter/ex18_ab_testing.py) and [19](../exercises/starter/ex19_reliability.py).
 
-**Next:** build [Project 5](../roadmap/projects.md#project-5-ship-and-monitor-a-service).
+**Then:** build [Project 5](../roadmap/projects.md#project-5-ship-and-monitor-a-service).
+
+**Next:** [Lesson 13: Python for backends](13-python-for-backends.md). You can read it as early as week 8.

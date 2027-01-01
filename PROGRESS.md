@@ -29,6 +29,9 @@
 - [ ] 10 LLM evaluation
 - [ ] 11 Agents
 - [ ] 12 Shipping
+- [ ] 13 Python for backends (week 8)
+- [ ] 14 Calling an LLM API (week 21)
+- [ ] 15 Planning loops and traces (week 25)
 
 ## Theory
 

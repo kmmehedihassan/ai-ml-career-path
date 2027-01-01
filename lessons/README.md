@@ -1,6 +1,6 @@
 # Lessons
 
-Twelve short lessons on the ideas that matter most, with small numbers you can check by hand. They don't replace a course. They are what you read when the course version didn't click.
+Fifteen short lessons on the ideas that matter most, with small numbers you can check by hand. They don't replace a course. They are what you read when the course version didn't click.
 
 | # | Lesson | Roadmap week |
 | --- | --- | --- |
@@ -16,6 +16,11 @@ Twelve short lessons on the ideas that matter most, with small numbers you can c
 | 10 | [Evaluating LLM systems](10-llm-evaluation.md) | 24 |
 | 11 | [Agents that don't run away](11-agents.md) | 25–26 |
 | 12 | [From notebook to product](12-shipping.md) | 27–30 |
+| 13 | [Python for backends](13-python-for-backends.md) | 8 |
+| 14 | [Calling an LLM API](14-calling-an-llm-api.md) | 21 |
+| 15 | [Planning loops and traces](15-planning-and-tracing.md) | 25 |
+
+The numbers aren't the order. The **week** is: lesson 13 comes early, because a small API needs no model.
 
 Want more ideas explained simply? See the [theory pages](../theory/README.md).
 
@@ -30,5 +35,6 @@ Want more ideas explained simply? See the [theory pages](../theory/README.md).
 In the code, lines starting with `>>>` are what you type, and the line below is what Python prints. Every example is run automatically, so if one is wrong, the build fails. You can run the check yourself:
 
 ```bash
+pip install -r examples/requirements.txt
 python check_lessons.py
 ```

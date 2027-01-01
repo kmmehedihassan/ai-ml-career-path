@@ -4,7 +4,7 @@
 
 **Read it on the website:** [kmmehedihassan.github.io/ai-ml-career-path](https://kmmehedihassan.github.io/ai-ml-career-path/), with search, a quiz and a week-by-week tracker.
 
-A free path from "I can use a computer" to "I can pass an AI or ML engineering interview". It has a 36-week roadmap, 12 short lessons, 18 simple theory pages, 20 auto-graded coding exercises, 3 runnable example projects, a career guide and 119 interview questions with answers.
+A free path from "I can use a computer" to "I can pass an AI or ML engineering interview". It has a 36-week roadmap, 15 short lessons, 18 simple theory pages, 20 auto-graded coding exercises, 4 runnable example projects, a career guide and 124 interview questions with answers.
 
 You don't need a paid course, a GPU or a maths degree to start. You do need about 10 hours a week and the patience to get stuck often.
 
@@ -32,7 +32,7 @@ You don't need a paid course, a GPU or a maths degree to start. You do need abou
 | [`career/`](career/roles.md) | Roles explained, how careers grow, and how to get a first job |
 | [`theory/`](theory/README.md) | The ideas behind ML and AI in plain words: one everyday picture and one worked example each |
 | [`exercises/`](exercises/README.md) | 20 exercises with tests that mark your work. [Do them in your browser](https://kmmehedihassan.github.io/ai-ml-career-path/exercises/), or on your computer |
-| [`examples/`](examples/README.md) | An honest ML project, a RAG system with evaluation, and a model API |
+| [`examples/`](examples/README.md) | A first API, an honest ML project, a RAG system with evaluation, and a model API |
 | [`interview/`](interview/README.md) | Questions with hidden answers, five system designs, a [mock interview kit](interview/11-mock-interviews.md) and behavioural prep |
 | [`templates/`](templates/README.md) | CV, project README, design page and trackers |
 | [`reference/`](reference/README.md) | A plain-language glossary and a one-page cheat sheet |
