@@ -1,6 +1,8 @@
 # My progress
 
-Tick these off in your own fork by changing `[ ]` to `[x]`.
+**On the [website](https://kmmehedihassan.github.io/ai-ml-career-path/progress):** click a box. Your ticks are saved in that browser only.
+
+**In your own fork:** change `[ ]` to `[x]`.
 
 **Started:** ____  **Target role:** ____  **Hours a week:** ____
 
