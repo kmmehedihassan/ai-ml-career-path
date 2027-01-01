@@ -1,0 +1,48 @@
+# Coding exercises
+
+Twelve small exercises that build the pieces behind ML and AI systems. They use Python and NumPy only, so there are no API keys and no GPU.
+
+| # | Exercise | You will understand | Week |
+| --- | --- | --- | --- |
+| 01 | [Text tools](starter/ex01_text_tools.py) | Dictionaries, chunking for RAG | 2 |
+| 02 | [SQL](starter/ex02_sql.py) | Joins, window functions | 6 |
+| 03 | [Metrics](starter/ex03_metrics.py) | Precision, recall, F1, ROC AUC | 12 |
+| 04 | [Data prep](starter/ex04_data_prep.py) | Splitting and scaling without leakage | 9 |
+| 05 | [Linear regression](starter/ex05_linear_regression.py) | Gradient descent | 10 |
+| 06 | [Logistic regression](starter/ex06_logistic_regression.py) | Log loss, L2, thresholds | 11 |
+| 07 | [Tree split](starter/ex07_tree_split.py) | Gini impurity | 13 |
+| 08 | [k-means](starter/ex08_kmeans.py) | Clustering, empty clusters | 14 |
+| 09 | [Softmax](starter/ex09_softmax.py) | Temperature, cross-entropy, stability | 20 |
+| 10 | [Attention](starter/ex10_attention.py) | The core of a transformer | 20 |
+| 11 | [Retrieval](starter/ex11_retrieval.py) | Cosine search, rank fusion, recall@k | 22 |
+| 12 | [Agent loop](starter/ex12_agent_loop.py) | Tool calling, error handling, step limits | 25 |
+
+## How it works
+
+Run these from the top folder of the repo.
+
+```bash
+# 1. Edit exercises/starter/ex05_linear_regression.py
+# 2. Mark your work
+pytest exercises/tests/test_ex05.py
+
+# See everything you have left
+pytest exercises -q
+```
+
+Every test fails until you write the code. That is expected.
+
+## Rules worth following
+
+1. Read the docstring twice. The edge cases are in there.
+2. Write down the expected answer for a tiny input before you code.
+3. Try for at least 45 minutes before you open [`solutions/`](solutions).
+4. If you read a solution, close it, wait a day and write it again from memory.
+
+To check that the reference solutions pass:
+
+```bash
+EX_TARGET=solutions pytest exercises -q
+```
+
+On Windows PowerShell, use `$env:EX_TARGET="solutions"; pytest exercises -q`, then `Remove-Item Env:EX_TARGET` to go back.
