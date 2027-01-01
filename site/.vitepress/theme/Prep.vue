@@ -95,5 +95,6 @@ onMounted(() => {
       </li>
     </ul>
     <p>On the full page you also get a two-minute project script and tips for the day: <a :href="withBase(job.link)">{{ job.name }} prep</a>.</p>
+    <p v-if="role === 'ai'">More than two weeks? Follow <a :href="withBase(`${job.link}#more-than-two-weeks-the-ten-steps-in-order`)">the ten steps, in order</a>.</p>
   </div>
 </template>

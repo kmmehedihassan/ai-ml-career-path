@@ -16,8 +16,9 @@ Be honest. Tick only what you could say out loud, without notes, in two minutes.
 - [ ] **Evaluation:** golden sets, failure groups, checking an LLM judge ([lesson 10](../lessons/10-llm-evaluation.md))
 - [ ] **Agents and tools:** the loop, limits, and when not to use one ([lesson 11](../lessons/11-agents.md))
 - [ ] **Prompt injection:** why no prompt fixes it, and what does ([lesson 11](../lessons/11-agents.md#prompt-injection-the-risk-you-must-be-able-to-explain))
+- [ ] **LLM APIs:** timeouts, retries, streaming, a backup ([lesson 14](../lessons/14-calling-an-llm-api.md))
 - [ ] **Cost and speed:** where the tokens and the seconds go ([how an LLM is served](../theory/13-how-an-llm-is-served.md))
-- [ ] **Python and APIs:** clean functions, async, errors, retries ([Python questions](01-python-sql.md))
+- [ ] **Python and APIs:** type hints, async, validation, clear errors ([lesson 13](../lessons/13-python-for-backends.md))
 
 ## Twelve questions to practise first
 
@@ -31,7 +32,7 @@ Be honest. Tick only what you could say out loud, without notes, in two minutes.
 8. [What is an agent, and how does it differ from a workflow?](04-llm-rag-agents.md)
 9. [What is prompt injection?](04-llm-rag-agents.md)
 10. [How do you cut LLM cost and latency?](04-llm-rag-agents.md)
-11. [When would you use async instead of threads?](01-python-sql.md)
+11. [How do you call an LLM API reliably?](04-llm-rag-agents.md)
 12. [Users say the chatbot "got worse", but nothing was deployed. How do you investigate?](09-scenarios.md)
 
 In a terminal: `python quiz.py --topic ai-engineer -n 12`
@@ -61,6 +62,21 @@ In a terminal: `python quiz.py --topic ai-engineer -n 12`
 - [ ] **Days 9–10:** Three [system designs](06-system-design.md), out loud, with a timer
 - [ ] **Days 11–12:** Two mocks with [script B](11-mock-interviews.md#script-b-ai-engineer-60-minutes), and five [stories](07-behavioural.md)
 - [ ] **Days 13–14:** Repeat every question you missed. Practise your project in two minutes. Rest
+
+## More than two weeks? The ten steps, in order
+
+Each step builds on the one before it. Don't tick a step because you read about it. Tick it when you **built** something with it.
+
+- [ ] **1. Python and backends:** type hints, Pydantic, async, FastAPI. Ship one API before you touch a model ([lesson 13](../lessons/13-python-for-backends.md), [first API](../examples/first_api/README.md))
+- [ ] **2. ML basics:** splits, overfitting, precision and recall, and what an accuracy number hides ([lesson 3](../lessons/03-metrics.md), [lesson 4](../lessons/04-honest-evaluation.md))
+- [ ] **3. How LLMs work:** tokens, attention, context windows, sampling, hallucination ([lesson 7](../lessons/07-tokens-and-sampling.md), [lesson 8](../lessons/08-attention.md))
+- [ ] **4. LLM APIs:** streaming, structured output, tool calls, retries ([lesson 14](../lessons/14-calling-an-llm-api.md), [exercise 20](../exercises/README.md))
+- [ ] **5. RAG:** chunking, embeddings, hybrid search, reranking, on your own messy documents ([lesson 9](../lessons/09-rag.md), [project 3](../roadmap/projects.md#project-3-a-rag-assistant-with-an-evaluation-set))
+- [ ] **6. Evaluation:** golden sets, LLM judges, error analysis. Before agents, not after ([lesson 10](../lessons/10-llm-evaluation.md))
+- [ ] **7. Agents:** tool schemas, memory, MCP, planning, and when a plain workflow is enough ([lesson 11](../lessons/11-agents.md), [lesson 15](../lessons/15-planning-and-tracing.md))
+- [ ] **8. Fine-tuning:** LoRA, QLoRA, SFT and DPO. Only when prompts and RAG stop improving your scores ([how an LLM is made](../theory/12-how-an-llm-is-made.md))
+- [ ] **9. Serving and cost:** batching, quantisation, prompt caching, cost per request ([how an LLM is served](../theory/13-how-an-llm-is-served.md))
+- [ ] **10. Operations and security:** traces, guardrails, prompt injection, and what not to give a model access to ([lesson 15](../lessons/15-planning-and-tracing.md#what-not-to-give-a-model-access-to), [responsible AI](../theory/18-responsible-ai.md))
 
 ## Your two-minute project
 
