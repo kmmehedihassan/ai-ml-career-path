@@ -28,6 +28,27 @@ Tick these off in your own fork by changing `[ ]` to `[x]`.
 - [ ] 11 Agents
 - [ ] 12 Shipping
 
+## Theory
+
+- [ ] 1 How machines learn
+- [ ] 2 Linear models
+- [ ] 3 Probability and information
+- [ ] 4 Classic algorithms
+- [ ] 5 Clustering and PCA
+- [ ] 6 Features: helping the model see
+- [ ] 7 Training neural networks well
+- [ ] 8 How computers see
+- [ ] 9 Sequences: from RNNs to transformers
+- [ ] 10 Inside a transformer
+- [ ] 11 Embeddings: meaning as a place on a map
+- [ ] 12 How an LLM is made
+- [ ] 13 How an LLM is served
+- [ ] 14 How machines create images
+- [ ] 15 Time series: learning from the past
+- [ ] 16 Recommendations and ranking
+- [ ] 17 Reinforcement learning
+- [ ] 18 Responsible AI
+
 ## Exercises
 
 - [ ] 01 Text tools

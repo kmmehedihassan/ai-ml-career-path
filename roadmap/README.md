@@ -4,6 +4,8 @@ Planned for about **10 hours a week**, or 360 hours in total. That is an estimat
 
 Every week follows the same pattern: **learn** (4 hours), **build** (5 hours), **explain** (1 hour). For "explain", write a few lines in your own words, as if teaching a friend. Where you get stuck is what you haven't understood yet.
 
+Want the ideas behind the code? Each phase has matching [theory pages](../theory/README.md), written simply.
+
 **First time here?** Do [your first seven days](first-week.md). **Already a developer?** See the [12-week fast track](fast-track.md). **Struggling to keep going?** Read [study habits](study-habits.md).
 
 Links and prices are in [resources.md](resources.md). Project briefs are in [projects.md](projects.md).
@@ -25,6 +27,8 @@ Links and prices are in [resources.md](resources.md). Project briefs are in [pro
 
 ## Phase 2: Machine learning (weeks 9–16)
 
+**Theory:** [how machines learn](../theory/01-how-machines-learn.md) in week 9, [linear models](../theory/02-linear-models.md) in 10–11, [probability and information](../theory/03-probability-and-information.md) in 12, [classic algorithms](../theory/04-classic-algorithms.md) in 13, [clustering and PCA](../theory/05-clustering-and-pca.md) in 14, [features](../theory/06-features.md) in 15.
+
 | Week | Learn | Build | You can move on when |
 | --- | --- | --- | --- |
 | 9 | What ML is; train, validation and test sets; leakage ([Lesson 4](../lessons/04-honest-evaluation.md)) | Exercise 04 | You can name three ways data leaks |
@@ -37,6 +41,8 @@ Links and prices are in [resources.md](resources.md). Project briefs are in [pro
 
 ## Phase 3: Deep learning (weeks 17–20)
 
+**Theory:** [training neural networks](../theory/07-training-neural-networks.md) in week 18, [computer vision](../theory/08-computer-vision.md) in 19, [sequences](../theory/09-sequences.md) and [inside a transformer](../theory/10-inside-a-transformer.md) in 20.
+
 | Week | Learn | Build | You can move on when |
 | --- | --- | --- | --- |
 | 17 | Neurons, backpropagation ([Lesson 6](../lessons/06-neural-networks.md), then Karpathy, lecture 1) | Exercise 14, a tiny autograd | You can do backprop by hand on a small graph |
@@ -47,6 +53,8 @@ Links and prices are in [resources.md](resources.md). Project briefs are in [pro
 No GPU? Google Colab and Kaggle both offer free notebooks with limited GPU time.
 
 ## Phase 4: LLMs, RAG and agents (weeks 21–26)
+
+**Theory:** [how an LLM is made](../theory/12-how-an-llm-is-made.md) in week 21, [embeddings](../theory/11-embeddings.md) in 22, [how an LLM is served](../theory/13-how-an-llm-is-served.md) and [responsible AI](../theory/18-responsible-ai.md) in 26.
 
 | Week | Learn | Build | You can move on when |
 | --- | --- | --- | --- |
@@ -71,6 +79,8 @@ Low budget? Small open models run on a laptop with a tool such as Ollama. Hosted
 Learn **one** cloud. The ideas carry over to the others.
 
 ## Phase 6: Specialise and get hired (weeks 31–36)
+
+**Theory, if your target job needs it:** [images](../theory/14-generative-models.md), [time series](../theory/15-time-series.md), [recommendations](../theory/16-recommendations.md), [reinforcement learning](../theory/17-reinforcement-learning.md).
 
 Pick one track for weeks 31–33:
 
