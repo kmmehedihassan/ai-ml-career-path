@@ -13,6 +13,7 @@ import Finder from './Finder.vue'
 import Gallery from './Gallery.vue'
 import Home from './Home.vue'
 import Play from './Play.vue'
+import Prep from './Prep.vue'
 import Quiz from './Quiz.vue'
 import { read, write } from './store.js'
 
@@ -45,7 +46,7 @@ const Exercise = defineClientComponent(() => import('./Exercise.vue'))
 export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
-    for (const [name, component] of Object.entries({ Diagram, Exercise, ExerciseList, Fig, Finder, Gallery, Home, Play, Quiz })) app.component(name, component)
+    for (const [name, component] of Object.entries({ Diagram, Exercise, ExerciseList, Fig, Finder, Gallery, Home, Play, Prep, Quiz })) app.component(name, component)
   },
   setup() {
     const route = useRoute()

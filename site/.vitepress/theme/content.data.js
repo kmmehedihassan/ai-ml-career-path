@@ -46,6 +46,26 @@ function phases(md) {
   })
 }
 
+// The short prep page for one role: skills, questions and three plans.
+function prep(md, name, file) {
+  const page = `interview/${file}.md`
+  const body = text(page)
+  const part = (heading) => body.split(/^## /m).find((p) => p.startsWith(heading + '\n'))
+  const ticks = (heading) => [...part(heading).matchAll(/^- \[ \] (.+)$/gm)].map((m) => ({ html: md(m[1]), key: `${slug(heading)}|${plain(md(m[1]))}` }))
+  return {
+    name, page,
+    link: `/interview/${file}`,
+    job: md(body.match(/\*\*The job in one line:\*\* (.+)/)[1].replace(/^./, (c) => c.toUpperCase())),
+    checks: md(body.match(/\*\*What they really check:\*\* (.+)/)[1].replace(/^./, (c) => c.toUpperCase())),
+    skills: ticks('Can you explain these?').map((s) => {
+      const [, title, rest, link] = s.html.match(/^<strong>(.+?):<\/strong> (.+) \((<a .+?<\/a>)\)$/)
+      return { title, rest: rest[0].toUpperCase() + rest.slice(1), link }
+    }),
+    questions: [...part('Twelve questions to practise first').matchAll(/^\d+\. \[(.+)\]\(/gm)].map((m) => m[1]),
+    plans: [[3, 'Three-day plan'], [7, 'Seven-day plan'], [14, 'Fourteen-day plan']].map(([days, h]) => ({ days, steps: ticks(h) })),
+  }
+}
+
 function cards(folder) {
   return fs.readdirSync(path.join(pages, folder)).filter((f) => /^\d/.test(f)).sort().map((file) => {
     const page = text(`${folder}/${file}`)
@@ -71,7 +91,7 @@ export default {
 
     const topics = BANKS.map(([name, file]) => ({
       name,
-      cards: [...text(file).matchAll(CARD)].map((m) => ({ q: inline(m[1]), a: block(m[2].trim()) })),
+      cards: [...text(file).matchAll(CARD)].map((m) => ({ text: m[1], q: inline(m[1]), a: block(m[2].trim()) })),
     }))
     for (const [name, folder] of [['Lessons', 'lessons'], ['Theory', 'theory']]) {
       const cards = []
@@ -84,6 +104,7 @@ export default {
       }
       topics.push({ name, cards })
     }
-    return { phases: phases(inline), topics, exercises: JSON.parse(text('exercises.json')), cards: { lessons: cards('lessons'), theory: cards('theory') } }
+    const roles = { ai: prep(inline, 'AI engineer', 'ai-engineer-prep'), ml: prep(inline, 'ML engineer', 'ml-engineer-prep') }
+    return { roles, phases: phases(inline), topics, exercises: JSON.parse(text('exercises.json')), cards: { lessons: cards('lessons'), theory: cards('theory') } }
   },
 }
