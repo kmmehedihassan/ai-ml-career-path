@@ -1,6 +1,6 @@
 # Coding exercises
 
-Twelve small exercises that build the pieces behind ML and AI systems. They use Python and NumPy only, so there are no API keys and no GPU.
+Twenty small exercises that build the pieces behind ML and AI systems. They use Python and NumPy only, so there are no API keys and no GPU.
 
 | # | Exercise | You will understand | Week |
 | --- | --- | --- | --- |
@@ -16,6 +16,14 @@ Twelve small exercises that build the pieces behind ML and AI systems. They use 
 | 10 | [Attention](starter/ex10_attention.py) | The core of a transformer | 20 |
 | 11 | [Retrieval](starter/ex11_retrieval.py) | Cosine search, rank fusion, recall@k | 22 |
 | 12 | [Agent loop](starter/ex12_agent_loop.py) | Tool calling, error handling, step limits | 25 |
+| 13 | [Coding patterns](starter/ex13_coding_patterns.py) | Hash maps, sliding windows, intervals, top-k | Any, and before interviews |
+| 14 | [Autograd](starter/ex14_autograd.py) | How PyTorch calculates gradients | 17 |
+| 15 | [BPE tokenizer](starter/ex15_bpe.py) | How text becomes tokens | 21 |
+| 16 | [BM25](starter/ex16_bm25.py) | Keyword search | 22 |
+| 17 | [Drift](starter/ex17_drift.py) | Noticing when data changes | 30 |
+| 18 | [A/B testing](starter/ex18_ab_testing.py) | p-values, intervals, sample size | 30 |
+| 19 | [Reliability](starter/ex19_reliability.py) | Retries with backoff, a TTL cache | 29 |
+| 20 | [Structured output](starter/ex20_structured_output.py) | Parsing, validating and repairing LLM replies | 21 |
 
 ## How it works
 
