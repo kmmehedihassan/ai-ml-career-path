@@ -23,10 +23,52 @@ for (const folder of FOLDERS) {
   }
 }
 
+// Each coding exercise gets its own page, with an editor.
+const READ_FIRST = {
+  '02': ['the SQL questions', '/interview/01-python-sql#sql'], '03': ['lesson 3', '/lessons/03-metrics'], '04': ['lesson 4', '/lessons/04-honest-evaluation'],
+  '05': ['lesson 2', '/lessons/02-gradient-descent'], '06': ['linear models', '/theory/02-linear-models'], '07': ['lesson 5', '/lessons/05-trees-and-boosting'],
+  '08': ['clustering and PCA', '/theory/05-clustering-and-pca'], '09': ['lesson 7', '/lessons/07-tokens-and-sampling'], '10': ['lesson 8', '/lessons/08-attention'],
+  '11': ['lesson 9', '/lessons/09-rag'], '12': ['lesson 11', '/lessons/11-agents'], '13': ['coding patterns', '/interview/10-coding-patterns'],
+  '14': ['lesson 6', '/lessons/06-neural-networks'], '15': ['lesson 7', '/lessons/07-tokens-and-sampling'], '16': ['lesson 9', '/lessons/09-rag'],
+  '17': ['lesson 12', '/lessons/12-shipping'], '18': ['the statistics questions', '/interview/08-statistics'], '19': ['lesson 12', '/lessons/12-shipping'],
+  '20': ['lesson 11', '/lessons/11-agents'],
+}
+const exercises = [...fs.readFileSync(path.join(repo, 'exercises/README.md'), 'utf8')
+  .matchAll(/^\| (\d\d) \| \[(.+?)\]\(starter\/(\w+)\.py\) \| (\w+) \| (.+?) \| (.+?) \|$/gm)]
+  .map(([, n, title, name, level, learn]) => ({ n, title, name, level, learn, link: `/exercises/${n}-${name.slice(5).replace(/_/g, '-')}` }))
+
+function writeExercises() {
+  const source = (folder, file) => fs.readFileSync(path.join(repo, 'exercises', folder, `${file}.py`), 'utf8')
+  const data = path.join(out, 'public/exercises-data')
+  fs.mkdirSync(data, { recursive: true })
+  for (const e of exercises) {
+    const starter = source('starter', e.name)
+    fs.writeFileSync(path.join(data, `${e.name}.json`), JSON.stringify({
+      starter, solution: source('solutions', e.name), test: source('tests', `test_ex${e.n}`), helper: source('tests', 'helper'),
+    }))
+    const first = READ_FIRST[e.n]
+    fs.writeFileSync(path.join(out, `${e.link.slice(1)}.md`), `---
+aside: false
+source: ${GITHUB}/blob/main/exercises/starter/${e.name}.py
+---
+
+# Exercise ${+e.n}: ${e.title}
+
+**Level:** ${e.level}. **You will understand:** ${e.learn[0].toLowerCase() + e.learn.slice(1)}.${first ? ` **Read first:** [${first[0]}](${first[1]}).` : ''}
+
+<Exercise name="${e.name}" />
+`)
+  }
+  fs.writeFileSync(path.join(out, 'exercises.json'), JSON.stringify(exercises))
+}
+
 function rewrite(href, from) {
+  if (href.startsWith('site:')) return href.slice(5)
   if (/^(https?:|mailto:|#)/.test(href)) return href
   const [target, hash] = href.split('#')
   const file = path.posix.normalize(path.posix.join(path.posix.dirname(from), target))
+  const exercise = exercises.find((e) => file === `exercises/starter/${e.name}.py`)
+  if (exercise) return exercise.link
   const page = pages.get(file)
   if (page) return '/' + page.replace(/(index)?\.md$/, '') + (hash ? '#' + hash : '')
   const full = path.join(repo, file)
@@ -49,10 +91,17 @@ function enrich(line) {
   return line
 }
 
+// "[exercise 05](../exercises/README.md)" can go straight to exercise 5 here.
+function toExercise(line) {
+  return line.replace(/\[((?:exercise|এক্সারসাইজ) (\d\d))\]\([./]*exercises\/README\.md\)/g, (_, text, n) =>
+    `[${text}](site:${exercises.find((e) => e.n === n).link})`)
+}
+
 // Overview tables read better as cards with pictures.
 function decorate(file, text) {
   const folder = { 'lessons/README.md': 'lessons', 'theory/README.md': 'theory' }[file]
   if (folder) return text.replace(/(\n\|.*)+\n/, `\n<Gallery folder="${folder}" />\n`)
+  if (file === 'exercises/README.md') return text.replace(/(\n\|.*)+\n/, '\n<ExerciseList />\n')
   if (file === 'START-HERE.md') return text.replace('## Where do I begin?\n', '## Where do I begin?\n\nAnswer three questions, or use the table below.\n\n<Finder />\n')
   return text
 }
@@ -63,15 +112,16 @@ for (const [from, to] of pages) {
   let inCode = false
   const text = decorate(from, fs.readFileSync(path.join(repo, from), 'utf8')).split('\n').map((line) => {
     if (/^\s*```/.test(line)) inCode = !inCode
-    return inCode ? line : enrich(line).replace(/\]\(([^)\s]+)\)/g, (_, href) => `](${rewrite(href, from)})`)
+    return inCode ? line : enrich(toExercise(line)).replace(/\]\(([^)\s]+)\)/g, (_, href) => `](${rewrite(href, from)})`)
   }).join('\n')
   const target = path.join(out, to)
   fs.mkdirSync(path.dirname(target), { recursive: true })
-  const lang = to === 'bangla.md' ? '---\nlang: bn\n---\n\n' : ''
+  const lang = to === 'bangla.md' || to.includes('/bn/') ? '---\nlang: bn\n---\n\n' : ''
   fs.writeFileSync(target, lang + text)
 }
 fs.cpSync(path.join(site, 'custom'), out, { recursive: true })
 fs.cpSync(path.join(site, 'public'), path.join(out, 'public'), { recursive: true })
+writeExercises()
 for (const file of fs.readdirSync(path.join(repo, 'figures')).filter((f) => f.endsWith('.svg'))) {
   fs.mkdirSync(path.join(out, 'public/figures'), { recursive: true })
   fs.copyFileSync(path.join(repo, 'figures', file), path.join(out, 'public/figures', file))

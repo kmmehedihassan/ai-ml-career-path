@@ -43,7 +43,7 @@ onMounted(() => {
 const shelves = [
   ['Lessons', '/lessons/', '12 ideas worked out by hand, with numbers small enough to check on paper.'],
   ['Theory', '/theory/', '18 topics in plain words, each with an everyday picture and a curve.'],
-  ['Coding exercises', '/exercises/', '20 exercises with tests that mark your work, from easy to hard.'],
+  ['Coding exercises', '/exercises/', '20 exercises you write and test right here in the browser, from easy to hard.'],
   ['Examples', '/examples/', 'Three small projects to read and run, mistakes and trade-offs included.'],
   ['Interview questions', '/interview/', '119 questions with answers, five system designs and a mock interview kit.'],
   ['Getting hired', '/career/getting-hired', 'CV, portfolio, finding openings, and what to do when nobody replies.'],

@@ -1,12 +1,13 @@
 import DefaultTheme from 'vitepress/theme-without-fonts'
 import { nextTick, onMounted, watch } from 'vue'
-import { useRoute } from 'vitepress'
+import { defineClientComponent, useRoute } from 'vitepress'
 import '@fontsource/hind-siliguri/400.css'
 import '@fontsource/hind-siliguri/600.css'
 import '@fontsource/baloo-da-2/600.css'
 import '@fontsource/baloo-da-2/700.css'
 import './style.css'
 import Diagram from './Diagram.vue'
+import ExerciseList from './ExerciseList.vue'
 import Fig from './Fig.vue'
 import Finder from './Finder.vue'
 import Gallery from './Gallery.vue'
@@ -38,10 +39,13 @@ function restoreChecklists(path) {
   }
 }
 
+// The editor is large, so only exercise pages load it, and only in a browser.
+const Exercise = defineClientComponent(() => import('./Exercise.vue'))
+
 export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
-    for (const [name, component] of Object.entries({ Diagram, Fig, Finder, Gallery, Home, Play, Quiz })) app.component(name, component)
+    for (const [name, component] of Object.entries({ Diagram, Exercise, ExerciseList, Fig, Finder, Gallery, Home, Play, Quiz })) app.component(name, component)
   },
   setup() {
     const route = useRoute()

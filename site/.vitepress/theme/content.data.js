@@ -84,6 +84,6 @@ export default {
       }
       topics.push({ name, cards })
     }
-    return { phases: phases(inline), topics, cards: { lessons: cards('lessons'), theory: cards('theory') } }
+    return { phases: phases(inline), topics, exercises: JSON.parse(text('exercises.json')), cards: { lessons: cards('lessons'), theory: cards('theory') } }
   },
 }
