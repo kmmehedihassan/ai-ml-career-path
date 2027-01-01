@@ -36,6 +36,7 @@ const sidebar = [
     { text: 'Ideas you can move', link: '/play' },
     { text: 'Quiz', link: '/quiz' },
     { text: 'Runnable examples', link: '/examples/' },
+    { text: 'First API', link: '/examples/first_api/' },
     { text: 'Tabular ML', link: '/examples/tabular_ml/' },
     { text: 'Mini RAG', link: '/examples/mini_rag/' },
     { text: 'Model API', link: '/examples/model_api/' },

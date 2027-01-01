@@ -59,6 +59,8 @@
 .vp-doc summary { cursor: pointer; font-weight: 600; color: var(--ink); }
 .vp-doc .contains-task-list { list-style: none; padding-left: 0; }
 .vp-doc .task-list-item label { cursor: pointer; }
+.vp-doc .task-list-item { padding-left: 30px; }
+.vp-doc .task-list-item .task-list-item-checkbox { margin-left: -30px; margin-right: 12px; }
 .task-list-item-checkbox { appearance: auto; width: 1.1em; height: 1.1em; margin-right: 10px; vertical-align: -2px; accent-color: #1d3fa8; cursor: pointer; }
 .diagram { overflow-x: auto; margin: 20px 0; min-height: 60px; }
 .diagram svg { margin: 0 auto; }
