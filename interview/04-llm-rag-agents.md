@@ -210,6 +210,19 @@ The Model Context Protocol is an open standard for connecting AI applications to
 
 </details>
 
+### How can an agent plan its steps?
+
+<details>
+<summary>Answer</summary>
+
+- **As it goes (ReAct):** think, act, read the result, repeat. Flexible, but it can wander and costs a call for each step.
+- **Plan first:** write the steps, then follow them, and re-plan when one fails. Easier to approve, but plans go out of date.
+- **Do, then check:** draft, criticise, improve. Works when there is a real check, such as tests. Limit the rounds.
+
+If you already know the steps, use a fixed workflow and skip planning altogether.
+
+</details>
+
 ### When are multiple agents worth it?
 
 <details>
@@ -221,6 +234,17 @@ When subtasks are independent, need different tools or permissions, or would ove
 
 ## Production and safety
 
+### What is a trace, and what do you put in it?
+
+<details>
+<summary>Answer</summary>
+
+A record of every step for one request. Each step is a **span** with its input, output, time, tokens, cost, versions and errors, and spans can contain other spans. For RAG, add which chunks were found.
+
+When an answer is wrong, the trace shows where it **first** went wrong: perhaps the search found nothing and the model answered anyway. Don't store secrets, mask private data, and delete old traces. OpenTelemetry is an open standard for them. There is a small one to read in [lesson 15](../lessons/15-planning-and-tracing.md).
+
+</details>
+
 ### What is prompt injection?
 
 <details>
@@ -229,6 +253,32 @@ When subtasks are independent, need different tools or permissions, or would ove
 Text in the model's input that tries to change its instructions. **Direct:** a user types "ignore your rules". **Indirect:** a web page or email hides a command that your agent reads.
 
 No prompt fully prevents it. Limit the damage instead: give the least permissions needed, separate trusted instructions from untrusted content, require human approval for risky actions, and restrict where data can be sent. Be especially careful when one agent has private data, reads untrusted content **and** can send things out.
+
+</details>
+
+### How do you call an LLM API reliably?
+
+<details>
+<summary>Answer</summary>
+
+Treat it as a slow service that sometimes fails:
+
+1. A **timeout** on every call, and a shorter one for the first token if you stream
+2. **Retries** only for errors that can pass (timeouts, 429, 5xx), with growing waits, jitter and a limit. Never for a 400
+3. **Validation** of the output, and a check of why it stopped, because a length limit cuts JSON in half
+4. A **backup** model that you have tested, and a clear message when everything fails
+5. A **fixed model version**, a spending limit, and a log of each call
+
+If a call triggers an action, give it an id so that a retry can't do it twice. More in [lesson 14](../lessons/14-calling-an-llm-api.md).
+
+</details>
+
+### When should you stream, and when not?
+
+<details>
+<summary>Answer</summary>
+
+Stream when a **person** is reading. The total time is the same, but they see the first words in under a second instead of waiting for all of it. Don't stream when a **program** reads the output, or when it must be checked before anyone sees it, because you can't validate half an answer. Plan for a stream that breaks midway, and cancel the call when the user leaves.
 
 </details>
 
