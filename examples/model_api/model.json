@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "features": [
+    "distance_km",
+    "items",
+    "is_raining"
+  ],
+  "weights": [
+    3.9965,
+    1.4932,
+    7.9377
+  ],
+  "bias": 10.1331,
+  "test_mae_minutes": 2.31,
+  "baseline_mae_minutes": 14.55
+}
