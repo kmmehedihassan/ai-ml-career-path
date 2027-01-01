@@ -1,6 +1,8 @@
 # Lesson 7: How an LLM picks the next word
 
-**Time:** 45 minutes. **You need:** [Lesson 1](01-maths-you-need.md).
+> **In one line:** it scores every possible next word, then picks one.
+
+**Level:** easy. **Time:** 45 minutes. **You need:** [Lesson 1](01-maths-you-need.md).
 
 An LLM does one thing: given some text, it gives a probability to every possible next token. Everything else is built around that.
 
@@ -47,6 +49,10 @@ Softmax makes every score positive and makes them add up to 1 (the rounding here
 {'hot': 0.55, 'cold': 0.33, 'purple': 0.12}
 ```
 
+![At temperature 0.5 hot gets 88%. At 1 it gets 71%. At 2 it gets 55% and the others rise](../figures/softmax-temperature.svg)
+
+**Play with it:** [Turn the temperature up and down](https://kmmehedihassan.github.io/ai-ml-career-path/play#temperature)
+
 Low temperature sharpens the choice. High temperature flattens it. Use low for extraction and code, and higher for ideas.
 
 **Top-p** is a different tool: keep the smallest group of tokens that reaches probability p and ignore the rest. With `p = 0.9` here, "hot" and "cold" (0.97) stay and "purple" can never appear.
@@ -61,6 +67,8 @@ For each token, the loss is `−log(probability given to the right token)`.
 >>> round(-math.log(0.04), 2)     # surprised: large loss
 3.22
 ```
+
+![Loss is near 0 when the right token got a high probability, and shoots up as that probability nears 0](../figures/surprise.svg)
 
 Do that over trillions of tokens and the model must learn grammar, facts and some reasoning, because all of them help to predict the next token.
 
