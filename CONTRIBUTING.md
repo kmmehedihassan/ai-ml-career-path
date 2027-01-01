@@ -17,6 +17,8 @@ python check_lessons.py
 python check_repo.py
 ```
 
+The website is built from these same Markdown files. To preview it: `cd site && npm ci && npm run dev`.
+
 Translations are very welcome, starting with [Bangla](README.bn.md).
 
 Write simply. Many readers use English as a second language.

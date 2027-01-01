@@ -2,6 +2,8 @@
 
 **English** | [বাংলা](README.bn.md)
 
+**Read it on the website:** [kmmehedihassan.github.io/ai-ml-career-path](https://kmmehedihassan.github.io/ai-ml-career-path/), with search, a quiz and a week-by-week tracker.
+
 A free path from "I can use a computer" to "I can pass an AI or ML engineering interview". It has a 36-week roadmap, 12 short lessons, 18 simple theory pages, 20 auto-graded coding exercises, 3 runnable example projects, a career guide and 119 interview questions with answers.
 
 You don't need a paid course, a GPU or a maths degree to start. You do need about 10 hours a week and the patience to get stuck often.

@@ -39,7 +39,7 @@ def outline(path):
 def main():
     errors = []
     pages = [p for p in ROOT.rglob("*.md") if not any(
-        part in (".venv", ".pytest_cache", "node_modules") for part in p.parts)]
+        part in (".venv", ".pytest_cache", "node_modules", "site") for part in p.parts)]
     for page in pages:
         for link in LINK.findall(page.read_text(encoding="utf-8")):
             name, _, anchor = link.partition("#")
