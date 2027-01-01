@@ -2,6 +2,8 @@
 
 > **In one line:** with no answers to learn from, you can still group similar things and squeeze out what is repeated.
 
+**Level:** easy. **Time:** 7 minutes.
+
 ## Clustering: tidy a messy drawer
 
 Nobody gives you labels. You put spoons with spoons because they look alike. The catch is that "alike" depends on you. By colour? By size? **The features you choose decide the groups you get.**
@@ -12,6 +14,10 @@ Nobody gives you labels. You put spoons with spoons because they look alike. The
 2. Each point walks to its nearest flag.
 3. Move each flag to the middle of its crowd.
 4. Repeat until the flags stop moving.
+
+![Three flags start in the wrong places, and after a few moves each sits in the middle of its own group](../figures/kmeans-steps.svg)
+
+**Play with it:** [Move the flags one step at a time](https://kmmehedihassan.github.io/ai-ml-career-path/play#k-means)
 
 It is fast and simple. It also assumes round groups of similar size, needs you to choose k, and can get stuck with a bad start. So run it several times, and use k-means++ for smarter starting flags (scikit-learn's default).
 
@@ -61,6 +67,8 @@ Here are five people with height in cm and in inches. Two columns, but really on
 ```
 
 The first direction holds all of the information, so you can drop the second column and lose nothing.
+
+![A stretched cloud of points. One arrow along its length holds 96% of the spread, and the other holds 4%](../figures/pca-direction.svg)
 
 ### How to use it
 
