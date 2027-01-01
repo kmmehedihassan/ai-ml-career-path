@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 FOLDER = ROOT / "interview"
 TOPICS = {
+    "starter": "00-starter.md",
     "python": "01-python-sql.md",
     "ml": "02-machine-learning.md",
     "dl": "03-deep-learning.md",
