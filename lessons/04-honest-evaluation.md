@@ -1,6 +1,8 @@
 # Lesson 4: Honest evaluation
 
-**Time:** 45 minutes. **You need:** [Lesson 3](03-metrics.md), NumPy.
+> **In one line:** how to know that a good score is real.
+
+**Level:** easy. **Time:** 45 minutes. **You need:** [Lesson 3](03-metrics.md), NumPy.
 
 The most expensive mistake in ML isn't a bad model. It is a bad model that looked good.
 
@@ -42,6 +44,8 @@ Choose the columns from the training rows only, and the truth returns:
 0.5
 ```
 
+![Fifty repeats on random numbers. Choosing columns with all the data averages 94%. Choosing from training data averages 50%](../figures/leakage-accuracy.svg)
+
 **The rule:** split first. Anything that *learns* from data (scaling, filling gaps, choosing features) is fitted on the training part only.
 
 ## Four common leaks
@@ -77,6 +81,12 @@ For time series, always validate on a period after the training period.
 | High | Low | Overfitting | More data, a simpler model, regularisation |
 | High | High | Good, or leaking | Check for leaks before you celebrate |
 | Low | High | Suspicious | Look for a bug or an easy validation set |
+
+![As a model becomes more flexible, training error keeps falling, and error on new data falls, then rises](../figures/complexity-curve.svg)
+
+The gap between the two lines is overfitting. The best model is at the bottom of the red curve, not the blue one.
+
+**Play with it:** [Make a model overfit](https://kmmehedihassan.github.io/ai-ml-career-path/play#overfitting)
 
 ## Check yourself
 
