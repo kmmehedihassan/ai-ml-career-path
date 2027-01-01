@@ -41,7 +41,7 @@ Backpropagation multiplies many numbers together. If most are below 1, the gradi
 <details>
 <summary>Answer</summary>
 
-```python
+```python no-run
 model.train()
 for x, y in loader:
     optimizer.zero_grad()

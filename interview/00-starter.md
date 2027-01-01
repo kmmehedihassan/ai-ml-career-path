@@ -28,6 +28,7 @@ A name for a value, like a label on a jar. After `tea = 15`, you can write `tea`
 It asks a yes or no question, and runs the lines under it only when the answer is yes.
 
 ```python
+rain = True
 if rain:
     print("Take an umbrella")
 ```

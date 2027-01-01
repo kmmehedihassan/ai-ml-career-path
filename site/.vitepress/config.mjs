@@ -34,6 +34,7 @@ const sidebar = [
   section('Lessons', 'lessons'),
   section('Theory', 'theory', ['memory-tricks']),
   { text: 'Practice', collapsed: true, items: [
+    { text: 'Sandbox', link: '/sandbox' },
     { text: 'Ideas you can move', link: '/play' },
     { text: 'Quiz', link: '/quiz' },
     { text: 'Runnable examples', link: '/examples/' },
@@ -87,10 +88,14 @@ export default defineConfig({
     config(md) {
       md.use(taskLists, { enabled: true, label: true })
       const fence = md.renderer.rules.fence
-      md.renderer.rules.fence = (tokens, i, ...rest) =>
-        tokens[i].info.trim() === 'mermaid'
-          ? `<Diagram code="${encodeURIComponent(tokens[i].content)}" />`
-          : fence(tokens, i, ...rest)
+      md.renderer.rules.fence = (tokens, i, options, env, self) => {
+        const info = tokens[i].info.trim()
+        if (info === 'mermaid') return `<Diagram code="${encodeURIComponent(tokens[i].content)}" />`
+        const html = fence(tokens, i, options, env, self)
+        // Code on these pages runs in the sandbox. "python no-run" marks the few blocks that can't.
+        const runs = /^(python|sql)$/.test(info) && /^(lessons|theory|interview)\//.test(env.relativePath)
+        return runs ? html.replace(/<\/div>\s*$/, `<button type="button" class="try-code" data-lang="${info}">Try it</button></div>`) : html
+      }
     },
   },
   themeConfig: {
@@ -103,7 +108,8 @@ export default defineConfig({
         { text: 'Lessons', link: '/lessons/' },
         { text: 'Theory', link: '/theory/' },
       ] },
-      { text: 'Practice', activeMatch: '/(exercises|play|quiz)', items: [
+      { text: 'Practice', activeMatch: '/(sandbox|exercises|play|quiz)', items: [
+        { text: 'Sandbox: Python and SQL', link: '/sandbox' },
         { text: 'Coding exercises', link: '/exercises/' },
         { text: 'Ideas you can move', link: '/play' },
         { text: 'Quiz', link: '/quiz' },
