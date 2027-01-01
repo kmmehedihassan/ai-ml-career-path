@@ -20,12 +20,12 @@ Missing one? Spend a week on it first.
 | 1 | ML basics: splits, leakage, metrics | Lessons [3](../lessons/03-metrics.md) and [4](../lessons/04-honest-evaluation.md), exercises 03 and 04 |
 | 2 | Classic models | Lessons [2](../lessons/02-gradient-descent.md) and [5](../lessons/05-trees-and-boosting.md), exercises 05–07 |
 | 3 | How LLMs work | Lessons [7](../lessons/07-tokens-and-sampling.md) and [8](../lessons/08-attention.md), exercises 09, 10 and 15 |
-| 4 | Prompts and structured output | Exercise 20, then a small extraction tool |
+| 4 | LLM APIs, prompts and structured output | Lesson [14](../lessons/14-calling-an-llm-api.md), exercises 19 and 20, then a small extraction tool |
 | 5 | Search and RAG | Lesson [9](../lessons/09-rag.md), exercises 11 and 16 |
 | 6 | **Evaluation** | Lesson [10](../lessons/10-llm-evaluation.md). Write 50 test questions for your own documents |
 | 7 | Improve RAG with numbers | Finish [Project 3](projects.md#project-3-a-rag-assistant-with-an-evaluation-set) |
-| 8 | Agents and safety | Lesson [11](../lessons/11-agents.md), exercise 12, [Project 4](projects.md#project-4-an-agent-that-fails-safely) |
-| 9 | Ship and monitor | Lesson [12](../lessons/12-shipping.md), exercises 17–19, deploy Project 3 |
+| 8 | Agents, traces and safety | Lessons [11](../lessons/11-agents.md) and [15](../lessons/15-planning-and-tracing.md), exercise 12, [Project 4](projects.md#project-4-an-agent-that-fails-safely) |
+| 9 | Ship and monitor | Lesson [12](../lessons/12-shipping.md), and [13](../lessons/13-python-for-backends.md) if FastAPI is new, exercises 17 and 18, deploy Project 3 |
 | 10 | Capstone for a real user | [Project 6](projects.md#project-6-your-capstone), a small version |
 | 11 | Interview knowledge and design | `python quiz.py -n 15` daily, three designs out loud |
 | 12 | Mocks and applications | [Mock kit](../interview/11-mock-interviews.md), ten tailored applications |

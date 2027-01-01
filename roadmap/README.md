@@ -4,7 +4,7 @@ This page is the map. For **what to do each day**, open a phase:
 
 | Weeks | Phase | At the end you can |
 | --- | --- | --- |
-| 1–8 | [Foundations](phase-1-foundations.md) | Answer a question with data |
+| 1–8 | [Foundations](phase-1-foundations.md) | Answer a question with data, and build a small API |
 | 9–16 | [Machine learning](phase-2-machine-learning.md) | Train a model and judge it honestly |
 | 17–20 | [Deep learning](phase-3-deep-learning.md) | Read a loss curve and explain attention |
 | 21–26 | [LLMs, RAG and agents](phase-4-llms-rag-agents.md) | Build an LLM system and prove how good it is |
@@ -31,8 +31,8 @@ Links and prices are in [resources.md](resources.md). Project briefs are in [pro
 | 4 | Classes (CS50P 8) | A command-line expense tracker | You can explain `self` |
 | 5 | Git and the terminal | Put weeks 1–4 on GitHub | You can branch, merge and fix a conflict |
 | 6 | SQL: joins, grouping, window functions | [Exercise 02](../exercises/README.md) | You can explain LEFT and INNER JOIN |
-| 7 | NumPy and pandas; vectors and matrices | Explore a dataset that interests you | You know what shape `X @ w` has |
-| 8 | Derivatives, probability, mean and variance ([Lesson 1](../lessons/01-maths-you-need.md)) | [Project 1](projects.md#project-1-answer-a-question-with-data) | You can explain a slope to a friend |
+| 7 | NumPy and pandas; vectors and matrices | [Project 1](projects.md#project-1-answer-a-question-with-data) | You know what shape `X @ w` has |
+| 8 | Derivatives, probability ([Lesson 1](../lessons/01-maths-you-need.md)); type hints, Pydantic, FastAPI ([Lesson 13](../lessons/13-python-for-backends.md)) | Your [first API](../examples/first_api/README.md), with no model | You can explain a slope, and bad input gets a clear error |
 
 **How much maths do you need?** Enough to read a formula and say what each part does. Learn the rest when a topic asks for it. Many beginners quit because they try to finish all the maths first.
 
@@ -69,11 +69,11 @@ No GPU? Google Colab and Kaggle both offer free notebooks with limited GPU time.
 
 | Week | Learn | Build | You can move on when |
 | --- | --- | --- | --- |
-| 21 | Tokens, sampling, prompting, structured output ([Lesson 7](../lessons/07-tokens-and-sampling.md)) | Exercises 15 and 20 | You validate every model output |
+| 21 | Tokens, sampling, prompting, structured output ([Lesson 7](../lessons/07-tokens-and-sampling.md)); calling an API that fails ([Lesson 14](../lessons/14-calling-an-llm-api.md)) | Exercises 15 and 20 | You validate every model output |
 | 22 | Embeddings, vector search, hybrid search | Exercises 11 and 16 | You know when keyword search wins |
 | 23 | RAG: chunking, reranking, citations ([Lesson 9](../lessons/09-rag.md)) | Run the [mini RAG](../examples/mini_rag/README.md), then start [Project 3](projects.md#project-3-a-rag-assistant-with-an-evaluation-set) | It answers "I don't know" when it should |
 | 24 | Evaluation: golden sets, LLM judges, error analysis ([Lesson 10](../lessons/10-llm-evaluation.md)) | Finish Project 3 | You have a number, and a change that improved it |
-| 25 | Tool calling, agents, MCP ([Lesson 11](../lessons/11-agents.md)) | Exercise 12 | Your agent cannot loop forever |
+| 25 | Tool calling, agents, MCP ([Lesson 11](../lessons/11-agents.md)); planning and traces ([Lesson 15](../lessons/15-planning-and-tracing.md)) | Exercise 12 | Your agent cannot loop forever |
 | 26 | Safety: prompt injection, permissions, cost. Fine-tuning basics | [Project 4](projects.md#project-4-an-agent-that-fails-safely) | You can say when **not** to use an agent |
 
 Low budget? Small open models run on a laptop with a tool such as Ollama. Hosted APIs need only small amounts for these projects, but set a spending limit first.
@@ -82,7 +82,7 @@ Low budget? Small open models run on a laptop with a tool such as Ollama. Hosted
 
 | Week | Learn | Build | You can move on when |
 | --- | --- | --- | --- |
-| 27 | HTTP, REST, FastAPI, input validation ([Lesson 12](../lessons/12-shipping.md)) | Read the [model API](../examples/model_api/README.md), then wrap Project 2 or 3 in one | Bad input returns a clear error |
+| 27 | A model behind your API ([Lesson 12](../lessons/12-shipping.md)) | Read the [model API](../examples/model_api/README.md), then wrap Project 2 or 3 in one | Bad input returns a clear error |
 | 28 | Docker | Put the API in a container | It runs on another computer |
 | 29 | Tests, GitHub Actions, logging | Exercise 19; tests run on every push | A broken change is caught before release |
 | 30 | Cloud basics, monitoring, drift | Exercises 17 and 18, then [Project 5](projects.md#project-5-ship-and-monitor-a-service) | You would know within an hour if it broke |
