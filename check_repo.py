@@ -56,6 +56,12 @@ def main():
         if headings != cards:
             errors.append(f"{filename}: {headings} questions but {cards} readable")
 
+    for topic in quiz.PAGE_TOPICS:
+        for page in sorted((ROOT / topic).glob("[0-9]*.md")):
+            questions, answers = quiz.load_page(page)
+            if not questions or len(questions) != len(answers):
+                errors.append(f"{page.name}: {len(questions)} questions, {len(answers)} answers")
+
     solutions = sorted((ROOT / "exercises" / "solutions").glob("ex*.py"))
     for solution in solutions:
         starter = ROOT / "exercises" / "starter" / solution.name
