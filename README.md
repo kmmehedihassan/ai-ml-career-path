@@ -10,10 +10,14 @@ You don't need a paid course, a GPU or a maths degree to start. You do need abou
 
 ## Start here
 
+**Lost? Read [Start here](START-HERE.md).** It tells you where to begin, how to study a week and what to ignore.
+
+![Skill rises steadily over 36 weeks, while confidence goes up and down](figures/learning-curve.svg)
+
 | You are | Go to |
 | --- | --- |
 | New to programming | [Your first seven days](roadmap/first-week.md) |
-| Able to write Python, new to ML | [Roadmap, week 7](roadmap/README.md#phase-1-foundations-weeks-18) |
+| Able to write Python, new to ML | [Week 7, step by step](roadmap/phase-1-foundations.md#week-7-numpy-and-pandas) |
 | Already a developer | [12-week fast track](roadmap/fast-track.md) |
 | Unsure which job to aim for | [Which role fits you](career/roles.md) |
 | Ready to apply | [Getting hired](career/getting-hired.md) |
@@ -23,7 +27,7 @@ You don't need a paid course, a GPU or a maths degree to start. You do need abou
 
 | Folder | What it gives you |
 | --- | --- |
-| [`roadmap/`](roadmap/README.md) | The week-by-week plan, [project briefs](roadmap/projects.md), [free resources](roadmap/resources.md) and [study habits](roadmap/study-habits.md) |
+| [`roadmap/`](roadmap/README.md) | The plan with daily steps for all 36 weeks, [project briefs](roadmap/projects.md), [free resources](roadmap/resources.md) and [study habits](roadmap/study-habits.md) |
 | [`lessons/`](lessons/README.md) | Gradient descent, attention, RAG and more, worked by hand with small numbers |
 | [`career/`](career/roles.md) | Roles explained, how careers grow, and how to get a first job |
 | [`theory/`](theory/README.md) | The ideas behind ML and AI in plain words: one everyday picture and one worked example each |

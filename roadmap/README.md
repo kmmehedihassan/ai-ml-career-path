@@ -1,12 +1,23 @@
 # The 36-week roadmap
 
+This page is the map. For **what to do each day**, open a phase:
+
+| Weeks | Phase | At the end you can |
+| --- | --- | --- |
+| 1–8 | [Foundations](phase-1-foundations.md) | Answer a question with data |
+| 9–16 | [Machine learning](phase-2-machine-learning.md) | Train a model and judge it honestly |
+| 17–20 | [Deep learning](phase-3-deep-learning.md) | Read a loss curve and explain attention |
+| 21–26 | [LLMs, RAG and agents](phase-4-llms-rag-agents.md) | Build an LLM system and prove how good it is |
+| 27–30 | [Ship it](phase-5-ship-it.md) | Let strangers use your work |
+| 31–36 | [Get hired](phase-6-get-hired.md) | Explain everything you built |
+
 Planned for about **10 hours a week**, or 360 hours in total. That is an estimate. With 5 hours a week, expect around 70 weeks. With 20, perhaps 18 to 20. Nobody is checking your speed.
 
 Every week follows the same pattern: **learn** (4 hours), **build** (5 hours), **explain** (1 hour). For "explain", write a few lines in your own words, as if teaching a friend. Where you get stuck is what you haven't understood yet.
 
 Want the ideas behind the code? Each phase has matching [theory pages](../theory/README.md), written simply.
 
-**First time here?** Do [your first seven days](first-week.md). **Already a developer?** See the [12-week fast track](fast-track.md). **Struggling to keep going?** Read [study habits](study-habits.md).
+**First time here?** Read [Start here](../START-HERE.md), then do [your first seven days](first-week.md). **Already a developer?** See the [12-week fast track](fast-track.md). **Struggling to keep going?** Read [study habits](study-habits.md).
 
 Links and prices are in [resources.md](resources.md). Project briefs are in [projects.md](projects.md).
 

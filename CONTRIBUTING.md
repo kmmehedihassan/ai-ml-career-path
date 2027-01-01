@@ -8,6 +8,8 @@ Beginners are welcome. If something confused you, that is a bug in the guide, so
 - **Adding to a lesson or theory page:** write code as `>>>` examples with their output, so `check_lessons.py` can test them.
 - **Changing an exercise:** update `starter/`, `solutions/` and the test together.
 
+- **Changing a figure:** edit `figures/make_figures.py` and run it. Don't edit the SVG files.
+
 Before you open a pull request:
 
 ```bash
