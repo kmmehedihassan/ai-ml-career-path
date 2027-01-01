@@ -1,0 +1,3 @@
+id,question,expected_answer,source,has_answer,category,system_answer,retrieved_correct_source,answer_correct,failure_reason
+1,How many days of annual leave do I get?,20 days,leave-policy.md,yes,common,,,,
+2,Can I bring my dog to work?,,,no,no answer in documents,,,,
