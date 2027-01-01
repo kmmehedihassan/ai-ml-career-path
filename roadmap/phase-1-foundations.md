@@ -1,5 +1,7 @@
 # Phase 1: Foundations, step by step
 
+**English** | [বাংলা](bn/phase-1-foundations.md)
+
 **Weeks 1 to 8.** At the end you can write Python, use Git and SQL, and answer a question with data.
 
 Tick the steps as you go. Times add up to about 10 hours a week. Everything here is free.
