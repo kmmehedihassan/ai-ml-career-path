@@ -1,6 +1,8 @@
 # Lesson 5: From one tree to boosting
 
-**Time:** 45 minutes. **You need:** [Lesson 4](04-honest-evaluation.md).
+> **In one line:** one tree memorises, but many trees together are wise.
+
+**Level:** medium. **Time:** 45 minutes. **You need:** [Lesson 4](04-honest-evaluation.md).
 
 For data in tables, tree-based models are usually the first serious thing to try. You will meet them in most ML interviews.
 
@@ -65,6 +67,8 @@ Why does it work? If trees are right 70% of the time and make **independent** mi
 (0.7, 0.922, 1.0)
 ```
 
+![If each voter is right 70% or 60% of the time, a larger crowd approaches 100%. At 45%, a larger crowd gets worse](../figures/crowd-vote.svg)
+
 Real trees are not independent, so gains are smaller. That is exactly why the forest adds randomness: to make the trees disagree in useful ways.
 
 ## Cure 2: Learn from mistakes (gradient boosting)
@@ -84,6 +88,8 @@ Predicting house prices of 100, 200 and 300 with a learning rate of 0.5, and ima
 [125.0, 200.0, 275.0]
 [112.5, 200.0, 287.5]
 ```
+
+![The same noisy wave fitted by 1, 5 and 40 small trees. Each picture follows the points more closely](../figures/boosting-rounds.svg)
 
 Each round removes half of the remaining error. Real trees are imperfect, so it takes hundreds of rounds, and too many rounds will fit noise. Use **early stopping**: stop when the validation score stops improving.
 
