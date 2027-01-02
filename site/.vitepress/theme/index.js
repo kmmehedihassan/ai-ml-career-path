@@ -13,14 +13,18 @@ import ExerciseList from './ExerciseList.vue'
 import Fig from './Fig.vue'
 import Finder from './Finder.vue'
 import Gallery from './Gallery.vue'
+import Guess from './Guess.vue'
 import Home from './Home.vue'
 import Layout from './Layout.vue'
+import LessonStart from './LessonStart.vue'
 import Mock from './Mock.vue'
 import Offline from './Offline.vue'
+import Part from './Part.vue'
 import Play from './Play.vue'
 import Predict from './Predict.vue'
 import Prep from './Prep.vue'
 import Quiz from './Quiz.vue'
+import SelfCheck from './SelfCheck.vue'
 import Task from './Task.vue'
 import Today from './Today.vue'
 import Week from './Week.vue'
@@ -62,7 +66,7 @@ export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app }) {
-    for (const [name, component] of Object.entries({ Account, Cv, Diagram, Exercise, ExerciseList, Fig, Finder, Gallery, Home, Mock, Offline, Play, Predict, Prep, Quiz, Sandbox, Task, Today, Week, WithAccount })) app.component(name, component)
+    for (const [name, component] of Object.entries({ Account, Cv, Diagram, Exercise, ExerciseList, Fig, Finder, Gallery, Guess, Home, LessonStart, Mock, Offline, Part, Play, Predict, Prep, Quiz, Sandbox, SelfCheck, Task, Today, Week, WithAccount })) app.component(name, component)
     if (!import.meta.env.SSR) startAccount()
   },
   setup() {
