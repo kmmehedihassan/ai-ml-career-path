@@ -4,7 +4,20 @@ import sandbox from './sandbox.py?raw'
 
 const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/'
 const say = (type, data) => postMessage({ type, ...data })
-const quiet = { messageCallback: (text) => { if (text.startsWith('Loading ')) say('status', { text: text.slice(8) }) } }
+// One dropped download should not look like a missing library, so try three times.
+async function fetchParts(load) {
+  for (let attempt = 1; ; attempt++) {
+    let failed = false
+    try {
+      await load({ messageCallback: (text) => { if (text.startsWith('Loading ')) say('status', { text: text.slice(8) }) }, errorCallback: () => { failed = true } })
+    } catch {
+      failed = true
+    }
+    if (!failed || !navigator.onLine) return
+    if (attempt === 3) throw new Error('A part of Python could not be downloaded')
+    await new Promise((go) => setTimeout(go, attempt * 1000))
+  }
+}
 
 const ready = (async () => {
   const { loadPyodide } = await import(/* @vite-ignore */ `${PYODIDE}pyodide.mjs`)
@@ -17,13 +30,13 @@ const part = (python, name, source) => (loaded[name] ??= python.runPython(source
 
 const JOBS = {
   async tests(python, { name, code, test, helper }) {
-    await python.loadPackage(['numpy', 'pytest'], quiet)
+    await fetchParts((how) => python.loadPackage(['numpy', 'pytest'], how))
     part(python, 'runner', runner)
     say('started')
     return python.globals.get('run')(name, code, test, helper)
   },
   async python(python, { code, earlier, answers, seed, slowly, shell }) {
-    await python.loadPackagesFromImports(`${code}\n${earlier}`, quiet)
+    await fetchParts((how) => python.loadPackagesFromImports(`${code}\n${earlier}`, how))
     part(python, 'sandbox', sandbox)
     say('started')
     return python.globals.get('run_program')(code, earlier, JSON.stringify(answers), seed, (text) => say('text', { text }), Boolean(slowly), Boolean(shell))
