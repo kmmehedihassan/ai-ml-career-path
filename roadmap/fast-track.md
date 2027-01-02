@@ -20,11 +20,11 @@ Missing one? Do its "Your turn" tasks in the [basics](../basics/README.md) first
 | 1 | ML basics: splits, leakage, metrics | Lessons [3](../lessons/03-metrics.md) and [4](../lessons/04-honest-evaluation.md), exercises 03 and 04 |
 | 2 | Classic models | Lessons [2](../lessons/02-gradient-descent.md) and [5](../lessons/05-trees-and-boosting.md), exercises 05–07 |
 | 3 | How LLMs work | Lessons [7](../lessons/07-tokens-and-sampling.md) and [8](../lessons/08-attention.md), exercises 09, 10 and 15 |
-| 4 | LLM APIs, prompts and structured output | Lesson [14](../lessons/14-calling-an-llm-api.md), exercises 19 and 20, then a small extraction tool |
+| 4 | LLM APIs, prompts and structured output | Lessons [14](../lessons/14-calling-an-llm-api.md) and [20](../lessons/20-ai-coding-tools.md), exercises 19 and 20, then a small extraction tool |
 | 5 | Search and RAG | Lesson [9](../lessons/09-rag.md), exercises 11 and 16 |
 | 6 | **Evaluation** | Lesson [10](../lessons/10-llm-evaluation.md). Write 50 test questions for your own documents |
-| 7 | Improve RAG with numbers | Finish [Project 3](projects.md#project-3-a-rag-assistant-with-an-evaluation-set) |
-| 8 | Agents, traces and safety | Lessons [11](../lessons/11-agents.md) and [15](../lessons/15-planning-and-tracing.md), exercise 12, [Project 4](projects.md#project-4-an-agent-that-fails-safely) |
+| 7 | Improve RAG with numbers | Lessons [17](../lessons/17-better-search.md) and [19](../lessons/19-real-documents.md). Finish [Project 3](projects.md#project-3-a-rag-assistant-with-an-evaluation-set) |
+| 8 | Agents, context, MCP and safety | Lessons [11](../lessons/11-agents.md), [15](../lessons/15-planning-and-tracing.md), [16](../lessons/16-context-engineering.md) and [18](../lessons/18-mcp.md), exercise 12, [Project 4](projects.md#project-4-an-agent-that-fails-safely) |
 | 9 | Ship and monitor | Lesson [12](../lessons/12-shipping.md), and [13](../lessons/13-python-for-backends.md) if FastAPI is new, exercises 17 and 18, deploy Project 3 |
 | 10 | Capstone for a real user | [Project 6](projects.md#project-6-your-capstone), a small version |
 | 11 | Interview knowledge and design | `python quiz.py -n 15` daily, three designs out loud |

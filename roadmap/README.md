@@ -71,10 +71,10 @@ No GPU? Google Colab and Kaggle both offer free notebooks with limited GPU time.
 | --- | --- | --- | --- |
 | 21 | Tokens, sampling, prompting, structured output ([Lesson 7](../lessons/07-tokens-and-sampling.md)); calling an API that fails ([Lesson 14](../lessons/14-calling-an-llm-api.md)) | Exercises 15 and 20 | You validate every model output |
 | 22 | Embeddings, vector search, hybrid search | Exercises 11 and 16 | You know when keyword search wins |
-| 23 | RAG: chunking, reranking, citations ([Lesson 9](../lessons/09-rag.md)) | Run the [mini RAG](../examples/mini_rag/README.md), then start [Project 3](projects.md#project-3-a-rag-assistant-with-an-evaluation-set) | It answers "I don't know" when it should |
-| 24 | Evaluation: golden sets, LLM judges, error analysis ([Lesson 10](../lessons/10-llm-evaluation.md)) | Finish Project 3 | You have a number, and a change that improved it |
-| 25 | Tool calling, agents, MCP ([Lesson 11](../lessons/11-agents.md)); planning and traces ([Lesson 15](../lessons/15-planning-and-tracing.md)) | Exercise 12 | Your agent cannot loop forever |
-| 26 | Safety: prompt injection, permissions, cost. Fine-tuning basics | [Project 4](projects.md#project-4-an-agent-that-fails-safely) | You can say when **not** to use an agent |
+| 23 | RAG: chunking, reranking, citations ([Lesson 9](../lessons/09-rag.md)); PDFs, tables and scans ([Lesson 19](../lessons/19-real-documents.md)) | Run the [mini RAG](../examples/mini_rag/README.md), then start [Project 3](projects.md#project-3-a-rag-assistant-with-an-evaluation-set) | It answers "I don't know" when it should |
+| 24 | Evaluation: golden sets, LLM judges, error analysis ([Lesson 10](../lessons/10-llm-evaluation.md)); better search ([Lesson 17](../lessons/17-better-search.md)) | Finish Project 3 | You have a number, and a change that improved it |
+| 25 | Tool calling, agents ([Lesson 11](../lessons/11-agents.md)); planning and traces ([Lesson 15](../lessons/15-planning-and-tracing.md)); context ([Lesson 16](../lessons/16-context-engineering.md)) | Exercise 12 | Your agent cannot loop forever |
+| 26 | Safety: prompt injection, permissions, cost; MCP ([Lesson 18](../lessons/18-mcp.md)) | [Project 4](projects.md#project-4-an-agent-that-fails-safely) | You can say when **not** to use an agent |
 
 Low budget? Small open models run on a laptop with a tool such as Ollama. Hosted APIs need only small amounts for these projects, but set a spending limit first.
 

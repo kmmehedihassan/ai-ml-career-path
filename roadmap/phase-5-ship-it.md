@@ -57,7 +57,10 @@
 - [ ] **Practise, 1 h:** Break the code on purpose, on a branch
   - **How:** Push it, open a pull request, and read the red log
   - **Done when:** you found the failing line in the log
-- [ ] **Practise, 4 h:** [Exercise 19](../exercises/README.md)
+- [ ] **Learn, 1 h:** [Building with AI coding tools](../lessons/20-ai-coding-tools.md)
+  - **How:** You have tests now, so a helper can be checked. Let one review your five tests
+  - **Done when:** you found one thing that it got wrong or missed
+- [ ] **Practise, 3 h:** [Exercise 19](../exercises/README.md)
   - **How:** Write down on paper how long it should wait: 1, 2, 4 seconds
   - **Done when:** every test is green
 - [ ] **Explain, 1 h:** What can you test about a model that has no single right answer?
