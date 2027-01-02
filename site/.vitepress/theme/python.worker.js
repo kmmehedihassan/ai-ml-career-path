@@ -22,11 +22,11 @@ const JOBS = {
     say('started')
     return python.globals.get('run')(name, code, test, helper)
   },
-  async python(python, { code, earlier, answers, seed, slowly }) {
+  async python(python, { code, earlier, answers, seed, slowly, shell }) {
     await python.loadPackagesFromImports(`${code}\n${earlier}`, quiet)
     part(python, 'sandbox', sandbox)
     say('started')
-    return python.globals.get('run_program')(code, earlier, JSON.stringify(answers), seed, (text) => say('text', { text }), slowly)
+    return python.globals.get('run_program')(code, earlier, JSON.stringify(answers), seed, (text) => say('text', { text }), Boolean(slowly), Boolean(shell))
   },
   async sql(python, { code }) {
     part(python, 'sandbox', sandbox)

@@ -40,7 +40,7 @@ const result = shallowRef(null)
 const problem = ref('')
 const answer = ref('')
 const atEnd = ref(true)         // while stepping, keep the ending for the last step
-let editor, slowly = false, answers = [], seed = 1, edited = false, ignore = false
+let editor, shell = false, slowly = false, answers = [], seed = 1, edited = false, ignore = false
 
 const isSql = computed(() => mode.value === 'sql')
 const mine = computed(() => files.value.filter((f) => f.mode === mode.value))
@@ -55,15 +55,16 @@ function clear() {
   editor?.markLine(null)
 }
 
-const remember = () => write('sandbox:open', { mode: mode.value, earlier: earlier.value, note: note.value, current: current.value, edited })
+const remember = () => write('sandbox:open', { mode: mode.value, earlier: earlier.value, note: note.value, current: current.value, edited, shell })
 
 // Show other code. The code that was here can be brought back.
 function load(next, { keep = true } = {}) {
   if (state.value !== 'idle') stop()
   const old = editor.text()
-  before.value = keep && edited && old.trim() && old !== next.code ? { mode: mode.value, code: old, earlier: earlier.value, current: current.value } : null
+  before.value = keep && edited && old.trim() && old !== next.code ? { mode: mode.value, code: old, earlier: earlier.value, current: current.value, shell } : null
   mode.value = next.mode
   earlier.value = next.earlier || ''
+  shell = Boolean(next.shell)
   note.value = next.note || ''
   current.value = next.current || ''
   chosen.value = ''
@@ -104,7 +105,7 @@ async function go() {
   packages.value = ''
   editor.markLine(null)
   let fresh = true            // a program that asks a question is run again with the answer
-  const job = isSql.value ? { kind: 'sql', code: editor.text() } : { kind: 'python', code: editor.text(), earlier: earlier.value, answers: [...answers], seed, slowly }
+  const job = isSql.value ? { kind: 'sql', code: editor.text() } : { kind: 'python', code: editor.text(), earlier: earlier.value, answers: [...answers], seed, slowly, shell }
   const done = await runPython(job, {
     limit: LIMIT,
     onStatus: (names) => { packages.value = names },
@@ -142,7 +143,7 @@ function reply() {
 function saveFile() {
   const name = (naming.value ? newName.value : current.value).trim()
   if (!name) { naming.value = true; newName.value = ''; return }
-  const file = { name, mode: mode.value, code: editor.text(), earlier: earlier.value }
+  const file = { name, mode: mode.value, code: editor.text(), earlier: earlier.value, shell }
   files.value = [file, ...files.value.filter((f) => f.name !== name || f.mode !== mode.value)]
   write('sandbox:files', files.value)
   current.value = name
@@ -198,7 +199,7 @@ function readHash() {
 onMounted(() => {
   files.value = read('sandbox:files', [])
   const last = read('sandbox:open', null)
-  if (last) { mode.value = last.mode; earlier.value = last.earlier; note.value = last.note; current.value = last.current || ''; edited = last.edited }
+  if (last) { mode.value = last.mode; earlier.value = last.earlier; note.value = last.note; current.value = last.current || ''; edited = last.edited; shell = Boolean(last.shell) }
   else note.value = `Try this: ${START.python.task}`
   editor = createEditor(host.value, {
     doc: draft(mode.value),

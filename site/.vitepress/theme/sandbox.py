@@ -158,11 +158,14 @@ class Friendly(ast.NodeTransformer):
         return node
 
 
-def prepare(code, filename):
-    """Like the Python shell, a line that is only a value shows that value."""
+def prepare(code, filename, like_shell):
+    """In a shell example (>>>), each line that is only a value shows it. In a program, nothing does.
+
+    But if a program prints nothing at all, its last value is shown, which helps beginners.
+    """
     linecache.cache[filename] = (len(code), None, code.splitlines(True), filename)
     tree = Friendly().visit(ast.parse(code, filename))
-    for node in tree.body:
+    for node in tree.body if like_shell else tree.body[-1:]:
         if isinstance(node, ast.Expr) and not (isinstance(node.value, ast.Constant) and isinstance(node.value.value, str)):
             node.value = ast.copy_location(ast.Call(ast.copy_location(ast.Name("__show__", ast.Load()), node.value), [node.value], []), node.value)
     return compile(tree, filename, "exec")
@@ -321,7 +324,7 @@ def explain(error, code):
             "earlier": file == EARLIER, "hint": hint(error, code)}
 
 
-def run_program(code, earlier, answers, seed, send, slowly=False):
+def run_program(code, earlier, answers, seed, send, slowly=False, like_shell=False):
     """Run the program from the start.
 
     The page can't pause Python while a person types. So when input() has no
@@ -332,7 +335,7 @@ def run_program(code, earlier, answers, seed, send, slowly=False):
     answers, screen, shown, recorder = json.loads(answers), Screen(send), [], None
     result = {"error": None, "needs_input": False, "too_much": False}
     module = types.ModuleType("__main__")
-    module.__dict__.update(__show__=show)
+    module.__dict__.update(__show__=lambda value: show(value) if like_shell or not screen.length else None)
 
     def ask(prompt=""):
         print(prompt, end="")
@@ -364,9 +367,9 @@ def run_program(code, earlier, answers, seed, send, slowly=False):
             plt.show = lambda *args, **kwargs: pictures(shown)
         if earlier:
             sys.stdout = sys.stderr = io.StringIO()
-            exec(prepare(earlier, EARLIER), module.__dict__)
+            exec(prepare(earlier, EARLIER, like_shell), module.__dict__)
         sys.stdout = sys.stderr = screen
-        program = prepare(code, MAIN)
+        program = prepare(code, MAIN, like_shell)
         if slowly:
             recorder = Recorder(code, screen)
             sys.settrace(recorder.trace)

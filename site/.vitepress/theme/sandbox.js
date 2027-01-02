@@ -15,7 +15,7 @@ export function fromPage(button) {
   const code = textOf(button)
   if (!isShell(code)) return { mode, code: `${code}\n`, earlier: '' }
   const earlier = blocks.slice(0, blocks.indexOf(button)).map(textOf).filter(isShell).map(plain).join('\n')
-  return { mode, code: `${plain(code)}\n`, earlier }
+  return { mode, code: `${plain(code)}\n`, earlier, shell: true }
 }
 
 // A program can travel inside a link. The part after # never reaches a server.

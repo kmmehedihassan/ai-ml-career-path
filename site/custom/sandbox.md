@@ -23,7 +23,7 @@ Press **Step through** instead of **Run**. The program goes one line at a time. 
 - **Your code stays in this browser.** It runs on your own phone or computer, and is never sent anywhere. Use **Download** to keep a copy.
 - **The first run needs internet.** It downloads Python, and later any library you import. To be sure they stay, [save the site for offline use](/offline).
 - **These libraries work:** numpy, pandas, matplotlib, scikit-learn, scipy, FastAPI, Pydantic and most of what comes with Python. PyTorch and TensorFlow don't. Use [Google Colab](https://colab.research.google.com/) for those.
-- **A line that is only a value shows that value,** as in the Python shell. In a file on your computer, you need `print()`.
+- **Use `print()` to see a value,** as in any Python file. If your program prints nothing at all, the sandbox shows its last value.
 - **When the program asks a question, it starts again behind the scenes with your answer.** You won't notice, except that a program which shows the time may show a new one.
 - **Use the keyboard:** Ctrl + Enter (Cmd + Enter on a Mac) runs the code.
 
