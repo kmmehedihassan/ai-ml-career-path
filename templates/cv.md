@@ -1,6 +1,6 @@
 # CV template
 
-Copy this, fill it in and export it as a one-page PDF. Delete everything in brackets and any section you can't fill honestly.
+Copy this, fill it in and export it as a one-page PDF. Delete everything in brackets and any section you can't fill honestly. The [CV tool](https://kmmehedihassan.github.io/ai-ml-career-path/cv) checks your lines one by one.
 
 ---
 
@@ -15,8 +15,8 @@ Copy this, fill it in and export it as a one-page PDF. Delete everything in brac
 **[Project name]**: [link] · [Month year]
 
 - [What it does, and for whom]
-- [A decision you made, and the measured result against a baseline]
-- [How it runs: deployed, tested, who used it]
+- [A decision you made, and the measured result: from x to y on n cases]
+- [How it runs: where it is online, who uses it, what it cost or how fast it is]
 
 **[Project name]**: [link] · [Month year]
 
