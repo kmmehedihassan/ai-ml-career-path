@@ -9,12 +9,12 @@ import { Decoration, EditorView, keymap } from '@codemirror/view'
 import { classHighlighter } from '@lezer/highlight'
 
 const mark = StateEffect.define()
-const wrongLine = StateField.define({
+const markedLine = StateField.define({
   create: () => Decoration.none,
   update(lines, tr) {
     if (tr.docChanged) return Decoration.none
     for (const e of tr.effects) {
-      if (e.is(mark)) lines = e.value ? Decoration.set([Decoration.line({ class: 'cm-wrong' }).range(tr.state.doc.line(e.value).from)]) : Decoration.none
+      if (e.is(mark)) lines = e.value ? Decoration.set([Decoration.line({ class: e.value.look }).range(tr.state.doc.line(e.value.line).from)]) : Decoration.none
     }
     return lines
   },
@@ -33,7 +33,7 @@ export function createEditor(parent, { doc, language = 'python', label, onRun, o
       keymap.of([indentWithTab]),
       indentUnit.of('    '),
       LANGUAGES[kind](),
-      wrongLine,
+      markedLine,
       innerWidth < 700 ? EditorView.lineWrapping : [],
       syntaxHighlighting(classHighlighter),
       EditorView.contentAttributes.of({ 'aria-label': label, autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false' }),
@@ -46,9 +46,10 @@ export function createEditor(parent, { doc, language = 'python', label, onRun, o
     replace: (text) => view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text }, selection: { anchor: 0 }, scrollIntoView: true }),
     open: (text, kind) => view.setState(state(text, kind)),
     type: (text) => { view.dispatch(view.state.replaceSelection(text)); view.focus() },
-    markLine(number) {
+    // Red for a mistake, yellow for the line that runs next.
+    markLine(number, look = 'cm-wrong') {
       const line = number && number <= view.state.doc.lines ? number : null
-      view.dispatch({ effects: [mark.of(line), ...(line ? [EditorView.scrollIntoView(view.state.doc.line(line).from, { y: 'nearest' })] : [])] })
+      view.dispatch({ effects: [mark.of(line && { line, look }), ...(line ? [EditorView.scrollIntoView(view.state.doc.line(line).from, { y: 'nearest' })] : [])] })
     },
     destroy: () => view.destroy(),
   }

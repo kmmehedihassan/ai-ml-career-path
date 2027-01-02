@@ -10,6 +10,7 @@ import { fromLink, request, toLink } from './sandbox.js'
 import { read, write } from './store.js'
 import Doel from './Doel.vue'
 import Keys from './Keys.vue'
+import Steps from './Steps.vue'
 
 const props = defineProps({ beside: Boolean })
 const LIMIT = 60
@@ -38,7 +39,8 @@ const text = ref('')
 const result = shallowRef(null)
 const problem = ref('')
 const answer = ref('')
-let editor, answers = [], seed = 1, edited = false, ignore = false
+const atEnd = ref(true)         // while stepping, keep the ending for the last step
+let editor, slowly = false, answers = [], seed = 1, edited = false, ignore = false
 
 const isSql = computed(() => mode.value === 'sql')
 const mine = computed(() => files.value.filter((f) => f.mode === mode.value))
@@ -89,9 +91,10 @@ function switchTo(kind) {
   if (kind !== mode.value) load({ mode: kind, code: draft(kind) }, { keep: false })
 }
 
-async function start() {
+async function start(oneByOne = false) {
   if (state.value !== 'idle') return
   clear()
+  slowly = oneByOne === true && !isSql.value
   seed = Math.floor(Math.random() * 1e9)
   await go()
 }
@@ -101,7 +104,7 @@ async function go() {
   packages.value = ''
   editor.markLine(null)
   let fresh = true            // a program that asks a question is run again with the answer
-  const job = isSql.value ? { kind: 'sql', code: editor.text() } : { kind: 'python', code: editor.text(), earlier: earlier.value, answers: [...answers], seed }
+  const job = isSql.value ? { kind: 'sql', code: editor.text() } : { kind: 'python', code: editor.text(), earlier: earlier.value, answers: [...answers], seed, slowly }
   const done = await runPython(job, {
     limit: LIMIT,
     onStatus: (names) => { packages.value = names },
@@ -114,11 +117,17 @@ async function go() {
   })
   state.value = 'idle'
   if (done.stopped) { problem.value = done.stopped; result.value = null; return }
+  if (!navigator.onLine && done.error?.text.includes('ModuleNotFoundError')) done.error.hint = 'This library isn’t saved on your device yet. Connect to the internet and run it once. After that it works offline.'
   result.value = done
   nextTick(showOutput)
-  if (done.error?.line) editor.markLine(done.error.line)
+  atEnd.value = !done.steps || done.needs_input
+  if (done.error?.line && !done.steps) editor.markLine(done.error.line)
   if (done.needs_input) { answer.value = ''; await nextTick(); answerBox.value?.focus(); return }
   if (edited && !done.error) practised('')
+}
+function stepLine(line) {
+  if (line) editor.markLine(line, 'cm-next')
+  else editor.markLine(result.value?.error?.line)
 }
 // On a phone the output is below the editor, so bring it into view.
 function showOutput() {
@@ -195,15 +204,21 @@ onMounted(() => {
     doc: draft(mode.value),
     language: mode.value,
     label: 'Your code',
-    onRun: start,
+    onRun: () => start(),
     onChange(code) {
       if (ignore) return
+      if (result.value?.steps) clear()      // the steps belong to the old code
       if (!edited) { edited = true; remember() }
       write(`sandbox:${mode.value}`, code)
     },
   })
   if (!props.beside) { readHash(); addEventListener('hashchange', readHash) }
-  watch(request, (next) => { if (next) { load(next); request.value = null } }, { immediate: true })
+  watch(request, (next) => {
+    if (!next) return
+    request.value = null
+    load(next)
+    if (next.start) start(next.start === 'slowly')
+  }, { immediate: true })
 })
 onBeforeUnmount(() => {
   removeEventListener('hashchange', readHash)
@@ -234,8 +249,9 @@ onBeforeUnmount(() => {
       <Keys :sql="isSql" @type="editor?.type($event)" />
 
       <div class="demo-buttons">
-        <button v-if="state === 'idle'" type="button" class="solid" @click="start">Run</button>
+        <button v-if="state === 'idle'" type="button" class="solid" @click="start()">Run</button>
         <button v-else type="button" class="solid" @click="stop()">Stop</button>
+        <button v-if="!isSql" type="button" class="quiet" :disabled="state !== 'idle'" @click="start(true)">Step through</button>
         <button type="button" class="quiet" @click="saveFile">Save</button>
         <button type="button" class="quiet" @click="share">Share</button>
         <button type="button" class="quiet" @click="download">Download</button>
@@ -253,7 +269,8 @@ onBeforeUnmount(() => {
       <p v-if="state === 'loading'" class="sandbox-state" role="status">{{ packages ? `Getting ${packages}...` : 'Getting Python ready. The first time takes a moment, then your browser keeps it.' }}</p>
       <p v-else-if="state === 'running' && !text" class="sandbox-state" role="status">Running...</p>
 
-      <div v-if="text || waiting" ref="screen" class="screen" aria-label="What your program printed">
+      <Steps v-if="result?.steps && !waiting" :steps="result.steps" :text="text" :too-long="!!result.too_long" :failed="!!result.error" @line="stepLine" @last="atEnd = $event" />
+      <div v-else-if="text || waiting" ref="screen" class="screen" aria-label="What your program printed">
         <pre>{{ text }}</pre>
         <form v-if="waiting" @submit.prevent="reply">
           <input ref="answerBox" v-model="answer" type="text" autocomplete="off" autocapitalize="off" aria-label="Your program is asking. Type your answer">
@@ -263,7 +280,7 @@ onBeforeUnmount(() => {
 
       <div v-if="problem" class="with-doel"><Doel quiet mood="think" :size="72" /><span><strong>{{ problem }}</strong></span></div>
 
-      <template v-if="result">
+      <template v-if="result && atEnd">
         <img v-for="(p, i) in result.pictures" :key="i" class="sandbox-picture" :src="`data:image/png;base64,${p}`" :alt="`Chart ${i + 1} drawn by your program`">
 
         <div v-for="(t, i) in result.tables" :key="i" class="sandbox-rows" tabindex="0" role="region" :aria-label="`Result ${i + 1}`">
@@ -283,6 +300,7 @@ onBeforeUnmount(() => {
         </div>
         <p v-else-if="result.too_much"><strong>Stopped: it printed too much to show.</strong> Is there a loop that never ends? Or print fewer lines.</p>
         <p v-else-if="isSql && !result.tables.length">{{ result.changed ? `${result.changed} rows changed. Add a SELECT to see the table.` : 'It ran. Add a SELECT to see some rows.' }} Every run starts with fresh tables.</p>
+        <template v-else-if="result.steps" />
         <p v-else-if="silent && !isSql">It ran, and printed nothing. Use <code>print()</code> to see a value.</p>
         <p v-else-if="!waiting" class="sandbox-small">Finished in {{ result.seconds }} seconds.</p>
       </template>
