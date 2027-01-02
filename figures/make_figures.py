@@ -1261,6 +1261,81 @@ def page_parts(ax):
     note(ax, 23.5, 18.5, "question", "blue", ha="center", weight=600, fontsize=11), note(ax, 23.5, 3, "word by word", "red", ha="center", weight=600, fontsize=11)
 
 
+# --------------------------------------------------------------------- AI engineering
+
+@figure(8.0, 2.5)
+def context_desk(ax):
+    canvas(ax)
+    parts = [("rules", 1500, "blue", ""), ("tool descriptions", 9000, "soft", "9k"), ("documents", 12000, "gold", "12k"),
+             ("conversation", 14000, "blue", "14k"), ("tool results", 61000, "red", "61k")]
+    x, scale, tall = 2, 76 / 128000, 6.5
+    ax.add_patch(plt.Rectangle((x, 9), 76, tall, facecolor=C["wash"], edgecolor=C["rule"], lw=1.6))
+    for i, (name, size, colour, label) in enumerate(parts):
+        w = size * scale
+        ax.add_patch(plt.Rectangle((x, 9), w, tall, facecolor=C[colour], edgecolor=C["page"], lw=1.5, zorder=3))
+        note(ax, x + w / 2, 9 + tall / 2, label, "page", ha="center", va="center", weight=600, zorder=4)
+        high = i % 2 == 0
+        note(ax, x + w / 2 if i > 1 else x, 17.2 if high else 7.4, name, ha="center" if i > 1 else "left", va="bottom" if high else "top", fontsize=11)
+        x += w
+    note(ax, (x + 78) / 2, 9 + tall / 2, "free", "soft", ha="center", va="center")
+    note(ax, 2, 2.2, "What an agent's model reads at one step, out of 128,000 tokens. The numbers are an example.", "soft", fontsize=10.5)
+
+
+@figure(7.4, 3.0)
+def failed_searches(ax):
+    bars(ax, ["Chunks as they are", "+ context in each chunk", "+ search by words", "+ reranking"], [5.7, 3.7, 2.9, 1.9], ["rule", "blue", "blue", "blue"], fmt="{:g}%")
+    ax.set_title("How often the right chunk was missing from the first 20")
+
+
+@figure(8.0, 3.4)
+def mcp_plugs(ax):
+    canvas(ax)
+    apps, tools = ["Chat app", "Editor", "Your agent"], ["Orders", "Calendar", "Documents", "Tickets"]
+    for left, shared in ((1.5, False), (42, True)):
+        ya, yt = [24, 15.5, 7], [26, 19.3, 12.6, 5.9]
+        if shared:
+            box(ax, left + 14.2, 10.2, 8.6, 12.5, "MCP", fill="blue", edge="blue", colour="page", size=14, weight=600)
+        for name, y in zip(apps, ya):
+            box(ax, left, y - 2.3, 11, 4.6, name, size=11)
+            for t in [None] if shared else yt:
+                ax.plot([left + 11, left + (14.2 if shared else 25.5)], [y, 16.5 + (y - 15.5) * 0.45 if shared else t], color=C["blue" if shared else "red"], lw=1.6, zorder=1)
+        for name, y in zip(tools, yt):
+            box(ax, left + 25.5, y - 2.1, 10.5, 4.2, name, size=11)
+            if shared:
+                ax.plot([left + 22.8, left + 25.5], [16.5 + (y - 16) * 0.45, y], color=C["blue"], lw=1.6, zorder=1)
+        note(ax, left + 18, 31.2, "3 + 4 = 7 connections" if shared else "3 x 4 = 12 connections", ha="center", va="center", weight=600, fontsize=13)
+
+
+@figure(8.0, 3.2)
+def two_columns(ax):
+    canvas(ax)
+    lines = [("Sick leave:", "Travel:"), ("14 days a year.", "Ask your manager"), ("Bring a note.", "one week before.")]
+    for left, good in ((2, False), (42, True)):
+        box(ax, left, 9.5, 36, 17, "", fill="page")
+        for i, (a, b) in enumerate(lines):
+            y = 23.2 - i * 5
+            note(ax, left + 2, y, a, va="center", weight=600 if i == 0 else 400), note(ax, left + 20, y, b, va="center", weight=600 if i == 0 else 400)
+            if not good:
+                arrow(ax, left + 1.5, y - 1.9, left + 34.5, y - 1.9, "red")
+        if good:
+            arrow(ax, left + 16.6, 24.6, left + 16.6, 11, "blue"), arrow(ax, left + 34.6, 24.6, left + 34.6, 11, "blue")
+        note(ax, left + 18, 29.3, "First one column, then the other" if good else "Straight across", ha="center", va="center", weight=600, fontsize=13)
+        note(ax, left + 18, 5.6, "“Sick leave: 14 days a year. Bring a note.”" if good else "“Sick leave: Travel: 14 days a year. Ask your...”", "blue" if good else "red", ha="center", va="center", fontsize=11.5)
+
+
+@figure(7.6, 2.8)
+def felt_and_measured(ax):
+    labels, values = ["Expected, before the work", "Believed, after the work", "Measured"], [24, 20, -19]
+    ys = [2, 1, 0]
+    ax.barh(ys, values, height=0.5, color=[C["rule"], C["rule"], C["red"]])
+    ax.axvline(0, color=C["soft"], lw=1.2)
+    for y, v, text in zip(ys, values, ["24% faster", "20% faster", "19% slower"]):
+        note(ax, v + (0.8 if v > 0 else -0.8), y, text, ha="left" if v > 0 else "right", va="center", weight=600)
+    ax.set_yticks(ys, labels, color=C["text"])
+    ax.set(xlim=(-34, 36), xticks=[])
+    ax.grid(False), ax.spines["bottom"].set_visible(False), ax.spines["left"].set_visible(False)
+
+
 # ---------------------------------------------------------------- the job market, from market/results.json
 
 def _market():
