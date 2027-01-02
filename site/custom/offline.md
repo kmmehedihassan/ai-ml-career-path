@@ -20,4 +20,4 @@ Slow connection, or no data left this month? Save the site once. Then the lesson
 - **Pages you have opened before are kept anyway,** even if you never press the button.
 - **Libraries are saved when you use them.** The button saves Python, numpy and the tests. Run something with pandas or scikit-learn once while you are online, and it works offline too.
 - **Links to other sites still need internet,** such as videos, courses and GitHub.
-- **Your progress is not in this copy.** To move it to another device, use **Save a copy** on the [Today page](/today#keep-title).
+- **Your progress is not in this copy.** To move it to another device, <WithAccount>[sign in](/account), or </WithAccount>use **Save a copy** on the [Today page](/today#keep-title).

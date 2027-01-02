@@ -8,7 +8,7 @@ aside: false
 
 A CV gets stronger in two ways: **better work**, and **better words for it**. This page helps with both, based on [what open jobs ask for now](https://github.com/kmmehedihassan/ai-ml-career-path/blob/main/career/market.md).
 
-Nothing you type here leaves your browser. Your CV and the job post aren't even saved.
+Your CV and the job post never leave your browser. They aren't even saved.
 
 <Cv />
 

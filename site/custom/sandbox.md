@@ -20,7 +20,7 @@ Press **Step through** instead of **Run**. The program goes one line at a time. 
 
 ## Good to know
 
-- **Your code stays in this browser.** It runs on your own phone or computer, and is never sent anywhere. Use **Download** to keep a copy.
+- **Your code runs on your own phone or computer,** and is saved in this browser. <WithAccount>If you [sign in](/account), your account keeps a copy.</WithAccount> Use **Download** to keep it as a file.
 - **The first run needs internet.** It downloads Python, and later any library you import. To be sure they stay, [save the site for offline use](/offline).
 - **These libraries work:** numpy, pandas, matplotlib, scikit-learn, scipy, FastAPI, Pydantic and most of what comes with Python. PyTorch and TensorFlow don't. Use [Google Colab](https://colab.research.google.com/) for those.
 - **Use `print()` to see a value,** as in any Python file. If your program prints nothing at all, the sandbox shows its last value.
