@@ -20,7 +20,7 @@ import warnings
 
 os.environ["MPLBACKEND"] = "AGG"
 MAIN, EARLIER = "main.py", "earlier.py"
-MAX_PRINTED, MAX_ROWS = 50_000, 100
+MAX_PRINTED, MAX_ROWS, MAX_STEPS = 50_000, 100, 400
 real_sleep = time.sleep
 
 
@@ -30,6 +30,10 @@ class NeedInput(BaseException):
 
 class TooMuch(BaseException):
     """The program printed more than a page can show."""
+
+
+class Enough(BaseException):
+    """The program took more steps than anyone wants to click through."""
 
 
 class Screen(io.TextIOBase):
@@ -164,6 +168,60 @@ def prepare(code, filename):
     return compile(tree, filename, "exec")
 
 
+class Recorder:
+    """Notes what every variable holds before each line, so a person can step through it."""
+
+    def __init__(self, code, screen):
+        self.steps, self.screen, self.frames, self.raised = [], screen, [], None
+        # Only names that the program itself mentions are interesting.
+        self.names = {n.id for n in ast.walk(ast.parse(code)) if isinstance(n, ast.Name)}
+
+    def text(self, value):
+        try:
+            words = repr(value)
+        except Exception:
+            return "(not ready yet)"
+        return words if len(words) <= 160 else words[:150] + " ..."
+
+    def variables(self, frame):
+        top = frame.f_code.co_name == "<module>"
+        return [[name, self.text(value)] for name, value in list(frame.f_locals.items())
+                if not name.startswith(("_", ".")) and (not top or name in self.names)
+                and not isinstance(value, (types.ModuleType, types.FunctionType, type))]
+
+    def note(self, line, **more):
+        if len(self.steps) >= MAX_STEPS:
+            raise Enough
+        self.steps.append({"line": line, "printed": self.screen.length, **more, "frames": [
+            {"name": "" if f.f_code.co_name == "<module>" else f.f_code.co_name, "variables": self.variables(f)} for f in self.frames]})
+
+    def trace(self, frame, event, arg):
+        name = frame.f_code.co_name
+        if frame.f_code.co_filename != MAIN or name in ("<genexpr>", "<listcomp>"):
+            return None
+        if event == "call":
+            if frame not in self.frames:
+                self.frames.append(frame)
+        elif event == "exception":
+            self.raised = frame
+        elif event == "line":
+            self.raised = None
+            self.note(frame.f_lineno)
+        elif event == "return" and frame in self.frames:
+            flags = frame.f_code.co_flags
+            is_function = flags & 1 and not flags & 0x2A0    # not a class, a generator or a coroutine
+            if is_function and frame is not self.raised:
+                self.note(frame.f_lineno, gives=self.text(arg), by=name)
+            self.frames.remove(frame)
+        return self.trace
+
+    def finish(self, frame_values):
+        """One last picture, after the last line has run."""
+        names = [[n, self.text(v)] for n, v in list(frame_values.items()) if not n.startswith("_") and n in self.names
+                 and not isinstance(v, (types.ModuleType, types.FunctionType, type))]
+        self.steps.append({"line": None, "printed": self.screen.length, "frames": [{"name": "", "variables": names}]})
+
+
 def is_noise(value):
     """plt.plot() and model.fit() return objects that nobody meant to print."""
     if isinstance(value, (list, tuple)):
@@ -263,14 +321,15 @@ def explain(error, code):
             "earlier": file == EARLIER, "hint": hint(error, code)}
 
 
-def run_program(code, earlier, answers, seed, send):
+def run_program(code, earlier, answers, seed, send, slowly=False):
     """Run the program from the start.
 
     The page can't pause Python while a person types. So when input() has no
     answer, the run ends, the page asks, and the program runs again with the
     answer. The same seed keeps random numbers the same each time.
+    With slowly, every step is noted down so that the page can replay it.
     """
-    answers, screen, shown = json.loads(answers), Screen(send), []
+    answers, screen, shown, recorder = json.loads(answers), Screen(send), [], None
     result = {"error": None, "needs_input": False, "too_much": False}
     module = types.ModuleType("__main__")
     module.__dict__.update(__show__=show)
@@ -285,7 +344,7 @@ def run_program(code, earlier, answers, seed, send):
 
     def sleep(seconds):
         screen.flush()
-        if not answers:      # don't make people wait again for what they have already seen
+        if not answers and not slowly:      # don't make people wait again for what they have already seen
             real_sleep(seconds)
 
     before = builtins.input, time.sleep, asyncio.run, sys.stdout, sys.stderr, sys.modules.get("__main__")
@@ -307,12 +366,21 @@ def run_program(code, earlier, answers, seed, send):
             sys.stdout = sys.stderr = io.StringIO()
             exec(prepare(earlier, EARLIER), module.__dict__)
         sys.stdout = sys.stderr = screen
-        exec(prepare(code, MAIN), module.__dict__)
+        program = prepare(code, MAIN)
+        if slowly:
+            recorder = Recorder(code, screen)
+            sys.settrace(recorder.trace)
+        try:
+            exec(program, module.__dict__)
+        finally:
+            sys.settrace(None)
         pictures(shown)
     except NeedInput:
         result["needs_input"] = True
     except TooMuch:
         result["too_much"] = True
+    except Enough:
+        result["too_long"] = True
     except SystemExit:
         pass
     except BaseException as error:
@@ -323,6 +391,10 @@ def run_program(code, earlier, answers, seed, send):
         builtins.input, time.sleep, asyncio.run, sys.stdout, sys.stderr, sys.modules["__main__"] = before
         with contextlib.suppress(TooMuch):
             screen.flush()
+    if recorder:
+        if not result.get("too_long"):
+            recorder.finish(module.__dict__)
+        result["steps"] = recorder.steps
     result.update(pictures=shown, printed=screen.length, seconds=round(time.perf_counter() - start, 2))
     return json.dumps(result)
 
