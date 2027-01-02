@@ -1,5 +1,5 @@
 // Everything that helps people come back: practice days, spaced cards, daily tasks.
-// It all stays in this browser.
+// It is kept in this browser, and account.js copies it for people who sign in.
 import { computed, reactive } from 'vue'
 import { data } from './content.data.js'
 import { read, write } from './store.js'
@@ -44,6 +44,9 @@ export function load() {
     finder: read('finder', null),
   })
   if (habit.today.date !== dayKey()) habit.today = { date: dayKey() }
+  // Half of a week ticked on the phone and half on the laptop is a whole week.
+  const full = allWeeks.filter((w) => !habit.weeks.includes(w.n) && w.steps.every((s) => hasStep(w, s))).map((w) => w.n)
+  if (full.length) { habit.weeks = [...habit.weeks, ...full]; write('weeks', habit.weeks) }
   habit.ready = true
 }
 
