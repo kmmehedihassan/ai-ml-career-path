@@ -3,11 +3,12 @@ import { computed, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { confetti } from './confetti.js'
 import { currentWeek, dayKey, dueCount, finishStep, habit, lastSeven, load, nextStep, pickCards, practised, recentDays, save } from './habit.js'
+import { account, configured } from './account.js'
+import { copyOf, download, loadCopy, readAll } from './store.js'
 import Doel from './Doel.vue'
 import Quiz from './Quiz.vue'
 import Tree from './Tree.vue'
 
-const KEY = 'career-path:'
 const cards = ref([])
 const open = ref('')
 const note = ref('')
@@ -66,13 +67,6 @@ function when() {
   return [stamp(at), stamp(new Date(at.getTime() + 20 * 6e4))]
 }
 const LINK = 'https://kmmehedihassan.github.io/ai-ml-career-path/today'
-function download(name, type, text) {
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(new Blob([text], { type }))
-  a.download = name
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
-}
 function calendarFile() {
   save('plan')
   const [from, to] = when()
@@ -97,8 +91,7 @@ async function tellFriend() {
 
 // Progress lives in one browser, so let people take it with them.
 function backup() {
-  const all = Object.fromEntries(Object.keys(localStorage).filter((k) => k.startsWith(KEY)).map((k) => [k, localStorage.getItem(k)]))
-  download(`career-path-progress-${dayKey()}.json`, 'application/json', JSON.stringify(all, null, 1))
+  download(`career-path-progress-${dayKey()}.json`, 'application/json', copyOf(readAll()))
   info.value = 'Saved. Keep the file somewhere safe.'
 }
 async function restore(event) {
@@ -106,10 +99,7 @@ async function restore(event) {
   event.target.value = ''
   if (!file) return
   try {
-    const entries = Object.entries(JSON.parse(await file.text())).filter(([k, v]) => k.startsWith(KEY) && typeof v === 'string')
-    entries.forEach(([, v]) => JSON.parse(v))
-    if (!entries.length) throw new Error()
-    entries.forEach(([k, v]) => localStorage.setItem(k, v))
+    loadCopy(await file.text())
     load()
     info.value = 'Your progress is back.'
   } catch {
@@ -206,7 +196,9 @@ onMounted(load)
 
     <section aria-labelledby="keep-title">
       <h2 id="keep-title">Keep your tree safe</h2>
-      <p>Everything here stays in this browser. Save a copy before you change phones or clear your history. Little internet? <a :href="withBase('/offline')">Use the site offline</a>.</p>
+      <p v-if="account.user">Your progress is saved in <a :href="withBase('/account')">your account</a>, so your tree is on all your devices. Little internet? <a :href="withBase('/offline')">Use the site offline</a>.</p>
+      <p v-else-if="configured">Everything here stays in this browser. <a :href="withBase('/account')">Sign in</a> to keep it on all your devices, or save a copy. Little internet? <a :href="withBase('/offline')">Use the site offline</a>.</p>
+      <p v-else>Everything here stays in this browser. Save a copy before you change phones or clear your history. Little internet? <a :href="withBase('/offline')">Use the site offline</a>.</p>
       <div class="demo-buttons">
         <button type="button" class="quiet" @click="backup">Save a copy</button>
         <label class="quiet file">Load a copy<input type="file" accept="application/json,.json" @change="restore"></label>
