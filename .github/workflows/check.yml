@@ -39,12 +39,30 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - run: npm ci
         working-directory: site
+      - name: Test how two devices are joined
+        run: node check_account.mjs
+        working-directory: site
       - name: Test the CV tool
         run: node check_cv.mjs
         working-directory: site
       - name: Run every "Try it" block in the website's Python
         run: node check_sandbox.mjs
         working-directory: site
+
+  login:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Try to open other people's progress
+        run: npx --yes firebase-tools@14 emulators:exec --project demo-career-path "node test_rules.mjs"
+        working-directory: login
 
   docker:
     runs-on: ubuntu-latest
