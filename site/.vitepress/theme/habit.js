@@ -86,7 +86,7 @@ export const currentWeek = computed(() => {
 })
 
 const bank = data.topics.flatMap((t) => t.cards.map((c) => ({ ...c, topic: t.name })))
-const TOPICS = [[5, ['Starter']], [8, ['Starter', 'Python and SQL']], [16, ['ML basics', 'Statistics']], [20, ['Deep learning']],
+const TOPICS = [[5, ['Starter', 'Basics']], [8, ['Basics', 'Python and SQL']], [16, ['ML basics', 'Statistics']], [20, ['Deep learning']],
   [26, ['LLMs, RAG and agents']], [30, ['MLOps']], [36, ['Scenarios', 'LLMs, RAG and agents', 'ML basics']]]
 
 // Cards that are due come first, then new ones that fit the current week.
@@ -107,15 +107,30 @@ export const lastSeven = computed(() => Array.from({ length: 7 }, (_, i) => {
 }))
 export const recentDays = computed(() => lastSeven.value.filter((d) => d.done).length)
 
-const hasStep = (week, step) => (habit.checks[week.page] || []).includes(step.key)
+export const hasStep = (week, step) => (habit.checks[week.page] || []).includes(step.key)
 export const nextStep = computed(() => currentWeek.value.steps.find((s) => !hasStep(currentWeek.value, s)))
-export function finishStep(step) {
-  const { page, n, steps } = currentWeek.value
-  habit.checks = { ...habit.checks, [page]: [...(habit.checks[page] || []), step.key] }
-  write(`checks:${page}`, habit.checks[page])
-  if (steps.every((s) => habit.checks[page].includes(s.key)) && !habit.weeks.includes(n)) {
-    habit.weeks = [...habit.weeks, n]
+// Tick or untick a step. A week is done when all its steps are.
+export function markStep(week, step, done = true) {
+  const rest = (habit.checks[week.page] || []).filter((k) => k !== step.key)
+  habit.checks = { ...habit.checks, [week.page]: done ? [...rest, step.key] : rest }
+  write(`checks:${week.page}`, habit.checks[week.page])
+  const all = week.steps.every((s) => hasStep(week, s))
+  if (all !== habit.weeks.includes(week.n)) {
+    habit.weeks = all ? [...habit.weeks, week.n] : habit.weeks.filter((n) => n !== week.n)
     write('weeks', habit.weeks)
-    habit.message = `Week ${n} is finished. That is a whole mango!`
   }
+  if (done) practised('step')
+  if (done && all) habit.message = `Week ${week.n} is finished. That is a whole mango!`
+}
+export const finishStep = (step) => markStep(currentWeek.value, step)
+
+// Which step of the plan is this page? Pages such as the quiz appear in many weeks, so those only count this week.
+const TOOLS = /^\/(predict|play|quiz|prep|mock|sandbox|today)$/
+export function stepOf(path) {
+  const here = path.replace(/\/$/, '')
+  const found = allWeeks.flatMap((week) => week.steps
+    .map((step, i) => ({ week, step, i }))
+    .filter(({ step }) => step.links.some((l) => l.href.split('#')[0].replace(/\/$/, '') === here)))
+  const now = found.find((f) => f.week.n === currentWeek.value.n && !hasStep(f.week, f.step)) || found.find((f) => f.week.n === currentWeek.value.n)
+  return now || (TOOLS.test(here) ? null : found.find((f) => !hasStep(f.week, f.step)) || found[0] || null)
 }

@@ -24,23 +24,33 @@ const slug = (s) => s.trim().toLowerCase().replace(/[^\p{L}\p{N}\- _]/gu, '').re
 const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim()
 
 // One entry for each week, read from the step-by-step phase guides.
-function phases(md) {
+// A step is: - [ ] **Learn, 1 h:** title, then a "How" line and a "Done when" line.
+const STEP = /^- \[ \] (\*\*(\w+), (\d+) h:\*\* (.+))\n  - \*\*How:\*\* (.+)\n  - \*\*Done when:\*\* (.+)$/gm
+function phases(md, block) {
   return fs.readdirSync(path.join(pages, 'roadmap')).filter((f) => /^phase-/.test(f)).sort().map((file) => {
     const page = text(`roadmap/${file}`)
     return {
       name: page.match(/^# Phase \d+: (.+?), step by step$/m)[1],
+      outcome: md(page.match(/^\*\*Weeks .+?\*\* At the end (.+)$/m)[1].replace(/^./, (c) => c.toUpperCase())),
       weeks: page.split(/^## (?=Week \d)/m).slice(1).map((part) => {
         const [, n, title] = part.match(/^Week (\d+): (.+)$/m)
         const heading = slug(part.split('\n')[0])
+        // Everything after "Move on when", such as help for a hard week.
+        const notes = part.split(/^\*\*Move on when:.+$/m)[1].split(/^\*\*(?:You can now|Next):/m)[0].trim()
         return {
           n: +n,
           title,
           page: `roadmap/${file}`,
           heading,
-          link: `/roadmap/${file.slice(0, -3)}#${heading}`,
+          link: `/week/${n}`,
           idea: md(part.match(/\*\*The idea:\*\* (.+)/)[1].replace(/^./, (c) => c.toUpperCase())),
           done: md(part.match(/\*\*Move on when:\*\* (.+)/)[1]),
-          steps: [...part.matchAll(/^- \[ \] (.+)$/gm)].map((m) => ({ html: md(m[1]), key: `${heading}|${plain(md(m[1]))}` })),
+          notes: notes && block(notes),
+          steps: [...part.matchAll(STEP)].map(([, line, kind, hours, title, how, done]) => ({
+            kind, hours: +hours, html: md(title), name: plain(md(title)), how: md(how.replace(/([^.!?"])$/, '$1.')), done: md(done),
+            links: [...title.matchAll(/\[((?:[^\[\]])+)\]\((\/[^)]+)\)/g)].map(([, text, href]) => ({ text, href })),
+            key: `${heading}|${plain(md(line))}`,
+          })),
         }
       }),
     }
@@ -94,7 +104,7 @@ export default {
       name,
       cards: [...text(file).matchAll(CARD)].map((m) => ({ text: m[1], q: inline(m[1]), a: block(m[2].trim()) })),
     }))
-    for (const [name, folder] of [['Lessons', 'lessons'], ['Theory', 'theory']]) {
+    for (const [name, folder] of [['Basics', 'basics'], ['Lessons', 'lessons'], ['Theory', 'theory']]) {
       const cards = []
       for (const file of fs.readdirSync(path.join(pages, folder)).filter((f) => /^\d/.test(f)).sort()) {
         const page = text(`${folder}/${file}`)
@@ -110,6 +120,6 @@ export default {
     const behaviour = [...text('interview/07-behavioural.md').split('## Common questions')[1].split(/^## /m)[0].matchAll(/^\| (.+?) \| (.+?) \| (.+?) \|$/gm)].slice(1)
       .filter(([, q]) => !/^-+$/.test(q))
       .map(([, q, want, avoid]) => ({ text: q, q: inline(q), a: block(`**They want to see:** ${want}\n\n**Avoid:** ${avoid}\n\nTell it as a story: a short situation, then what **you** did, then the result.`) }))
-    return { behaviour, roles, phases: phases(inline), topics, exercises: JSON.parse(text('exercises.json')), cards: { lessons: cards('lessons'), theory: cards('theory') } }
+    return { behaviour, roles, phases: phases(inline, block), topics, exercises: JSON.parse(text('exercises.json')), cards: { basics: cards('basics'), lessons: cards('lessons'), theory: cards('theory') } }
   },
 }
