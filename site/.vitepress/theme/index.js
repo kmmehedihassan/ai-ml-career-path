@@ -6,6 +6,7 @@ import '@fontsource/hind-siliguri/600.css'
 import '@fontsource/baloo-da-2/600.css'
 import '@fontsource/baloo-da-2/700.css'
 import './style.css'
+import Cv from './Cv.vue'
 import Diagram from './Diagram.vue'
 import ExerciseList from './ExerciseList.vue'
 import Fig from './Fig.vue'
@@ -58,7 +59,7 @@ export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app }) {
-    for (const [name, component] of Object.entries({ Diagram, Exercise, ExerciseList, Fig, Finder, Gallery, Home, Mock, Offline, Play, Predict, Prep, Quiz, Sandbox, Task, Today, Week })) app.component(name, component)
+    for (const [name, component] of Object.entries({ Cv, Diagram, Exercise, ExerciseList, Fig, Finder, Gallery, Home, Mock, Offline, Play, Predict, Prep, Quiz, Sandbox, Task, Today, Week })) app.component(name, component)
   },
   setup() {
     const route = useRoute()
