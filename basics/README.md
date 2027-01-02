@@ -1,0 +1,38 @@
+# Basics: from zero
+
+Twenty-one short lessons on the tools you need, from your first line of Python to an app on the internet. You don't need any other course.
+
+**How to use a lesson**
+
+1. **Read** one small part.
+2. **Run** the example on the [website](https://kmmehedihassan.github.io/ai-ml-career-path/basics/), with the button under it. Change something, and guess what happens.
+3. **Solve** the "Your turn" tasks. The website checks your answer.
+4. **Say** the answers to the three questions at the end out loud.
+
+New here? Start with lesson 1. Knew it already? Do only its "Your turn" tasks. If they are easy, go on.
+
+| # | Lesson | Roadmap week |
+| --- | --- | --- |
+| 1 | [Your first program](01-your-first-program.md) | 1 |
+| 2 | [Decisions](02-decisions.md) | 1 |
+| 3 | [Loops](03-loops.md) | 1 |
+| 4 | [Functions](04-functions.md) | 2 |
+| 5 | [Lists and dictionaries](05-lists-and-dictionaries.md) | 2 |
+| 6 | [Errors and tests](06-errors-and-tests.md) | 2 |
+| 7 | [Files](07-files.md) | 3 |
+| 8 | [Text patterns](08-text-patterns.md) | 3 |
+| 9 | [Classes](09-classes.md) | 4 |
+| 10 | [Git and the terminal](10-git.md) | 5 |
+| 11 | [SQL: ask a database](11-sql.md) | 6 |
+| 12 | [SQL: joins and windows](12-sql-joins.md) | 6 |
+| 13 | [NumPy](13-numpy.md) | 7 |
+| 14 | [pandas](14-pandas.md) | 7 |
+| 15 | [scikit-learn: your first model](15-scikit-learn.md) | 13 |
+| 16 | [PyTorch: the training loop](16-pytorch.md) | 18 |
+| 17 | [Teach a model your own photos](17-your-own-photos.md) | 19 |
+| 18 | [A solid API](18-a-solid-api.md) | 27 |
+| 19 | [Docker](19-docker.md) | 28 |
+| 20 | [Checks that run themselves](20-automatic-checks.md) | 29 |
+| 21 | [Put it online, and watch it](21-going-live.md) | 30 |
+
+**Like videos better, or want a second teacher?** The [free resources](../roadmap/resources.md) list good courses for each topic. They are extra, and not required.

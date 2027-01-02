@@ -1,6 +1,6 @@
 # Lessons
 
-Fifteen short lessons on the ideas that matter most, with small numbers you can check by hand. They don't replace a course. They are what you read when the course version didn't click.
+Fifteen short lessons on the ideas that matter most, with small numbers you can check by hand. New to Python, SQL or scikit-learn? The [basics](../basics/README.md) come first.
 
 | # | Lesson | Roadmap week |
 | --- | --- | --- |
