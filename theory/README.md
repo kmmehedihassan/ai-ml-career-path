@@ -2,7 +2,7 @@
 
 Eighteen short pages on the ideas behind ML and AI. Each one starts with an everyday picture, shows a small example with real numbers, says when the idea fails, and ends with what to say in an interview.
 
-**Lessons or theory?** The [lessons](../lessons/README.md) go deep on fifteen ideas you will use every week. These pages are wider: what each method is, why it exists and when to choose it.
+**Lessons or theory?** The [lessons](../lessons/README.md) go deep on twenty ideas you will use every week. These pages are wider: what each method is, why it exists and when to choose it.
 
 ## The pages
 

@@ -59,6 +59,8 @@ The weights are loaded once and shared by everybody. The cache is **per user**. 
 
 **Routing.** Send easy questions to a small model and hard ones to a big model. You need an evaluation set to be sure the router is right.
 
+**Watch it move:** [Many people, one graphics card](https://kmmehedihassan.github.io/ai-ml-career-path/watch#batching)
+
 ## Choosing the next token
 
 | Method | Does | Use for |

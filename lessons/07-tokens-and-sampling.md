@@ -40,6 +40,8 @@ Suppose the text so far is "The tea is" and the model gives three raw scores, ca
 
 Softmax makes every score positive and makes them add up to 1 (the rounding here hides a little).
 
+**Watch it move:** [How an LLM writes](https://kmmehedihassan.github.io/ai-ml-career-path/watch#writing)
+
 ## Temperature: how adventurous to be
 
 ```python

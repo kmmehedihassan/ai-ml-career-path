@@ -135,6 +135,8 @@ Put together, a call that survives a bad day:
 
 The last line matters most. **Everything can fail, so write the message the user sees when it does.** Test your prompts on the backup model too, because it will behave differently.
 
+**Watch it move:** [When the model doesn't answer](https://kmmehedihassan.github.io/ai-ml-career-path/watch#plan-b)
+
 ## Before you call it done
 
 - [ ] A timeout on every call

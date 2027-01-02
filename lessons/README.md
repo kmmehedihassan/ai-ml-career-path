@@ -1,6 +1,6 @@
 # Lessons
 
-Fifteen short lessons on the ideas that matter most, with small numbers you can check by hand. New to Python, SQL or scikit-learn? The [basics](../basics/README.md) come first.
+Twenty short lessons on the ideas that matter most, with small numbers you can check by hand. New to Python, SQL or scikit-learn? The [basics](../basics/README.md) come first.
 
 | # | Lesson | Roadmap week |
 | --- | --- | --- |
@@ -19,6 +19,11 @@ Fifteen short lessons on the ideas that matter most, with small numbers you can 
 | 13 | [Python for backends](13-python-for-backends.md) | 8 |
 | 14 | [Calling an LLM API](14-calling-an-llm-api.md) | 21 |
 | 15 | [Planning loops and traces](15-planning-and-tracing.md) | 25 |
+| 16 | [Context engineering](16-context-engineering.md) | 25 |
+| 17 | [Search that finds the right page](17-better-search.md) | 24 |
+| 18 | [MCP, one plug for every tool](18-mcp.md) | 26 |
+| 19 | [Real documents: PDFs, tables and scans](19-real-documents.md) | 23 |
+| 20 | [Building with AI coding tools](20-ai-coding-tools.md) | 29 |
 
 The numbers aren't the order. The **week** is: lesson 13 comes early, because a small API needs no model.
 

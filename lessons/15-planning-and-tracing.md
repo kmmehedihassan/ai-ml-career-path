@@ -53,7 +53,7 @@ The model sees only a name, a description and a schema. A good schema makes wron
 
 Three statuses, not free text. One required field, with a note about where it comes from. This dictionary is what you send to the provider.
 
-**MCP** standardises this step. A server offers its tools in one agreed format, and any compatible app can use them. Two things remain your job: deciding which servers to trust, and deciding what each tool may touch.
+**MCP** standardises this step. A server offers its tools in one agreed format, and any compatible app can use them ([lesson 18](18-mcp.md)). Two things remain your job: deciding which servers to trust, and deciding what each tool may touch.
 
 ## Why you need traces
 
@@ -173,4 +173,4 @@ Check permissions in **your code**, using the identity of the real user. Never a
 
 **Practise:** add a tracer to your solution of [exercise 12](../exercises/starter/ex12_agent_loop.py), then build [Project 4](../roadmap/projects.md#project-4-an-agent-that-fails-safely).
 
-**You have finished the lessons.** For more ideas, see the [theory pages](../theory/README.md).
+**Next:** [Lesson 16: Context engineering](16-context-engineering.md)

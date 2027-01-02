@@ -18,6 +18,8 @@ An agent is a model, in a loop, with tools. The idea takes ten minutes to learn.
 
 The model never touches your database. It writes a **request**, and your code decides. That gap is where safety lives.
 
+**Watch it move:** [An agent at work](https://kmmehedihassan.github.io/ai-ml-career-path/watch#agent)
+
 ## Do you need an agent at all?
 
 | If | Use |
@@ -75,6 +77,8 @@ The dangerous mix is three abilities in one agent:
 3. It can **send information out**
 
 Remove at least one. An agent that reads random web pages and your inbox should not also be able to send email without asking you.
+
+**Watch it move:** [When a web page gives orders](https://kmmehedihassan.github.io/ai-ml-career-path/watch#injection)
 
 ## Memory
 

@@ -53,6 +53,8 @@ flowchart LR
     E --> R
 ```
 
+**Watch it move:** [From question to answer](https://kmmehedihassan.github.io/ai-ml-career-path/watch#rag)
+
 ## Chunking: the step people rush
 
 A chunk should answer a question **on its own**. Compare:
