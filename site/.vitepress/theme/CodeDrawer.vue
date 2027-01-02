@@ -11,10 +11,10 @@ const open = ref(false)
 const close = ref(null)
 let opener
 
+const quiet = computed(() => /\/(predict|mock|offline)$/.test(route.path))   // opens when asked, but shows no button
 const offered = computed(() => !/\/(sandbox|today)$/.test(route.path))
 
-function show(from) {
-  opener = from
+function show() {
   open.value = true
   nextTick(() => close.value?.focus({ preventScroll: true }))
 }
@@ -25,13 +25,15 @@ function hide() {
 function click(event) {
   const button = event.target.closest?.('.try-code')
   if (!button) return
+  opener = button
   request.value = fromPage(button)
-  show(button)
 }
 function key(event) {
   if (event.key === 'Escape' && open.value && !event.target.closest?.('.cm-editor')) hide()
 }
 
+// Any page can ask for the sandbox by handing it some code.
+watch(request, (next) => { if (next && offered.value && !open.value) show() })
 watch([open, offered], () => {
   if (!offered.value) open.value = false
   document.documentElement.classList.toggle('code-on', open.value)
@@ -49,8 +51,8 @@ onBeforeUnmount(() => {
 
 <template>
   <template v-if="ready && offered">
-    <button v-if="!open" type="button" class="code-open" @click="show(null)">Code</button>
-    <aside v-else class="code-drawer" aria-label="Sandbox">
+    <button v-if="!open && !quiet" type="button" class="code-open" @click="show">Code</button>
+    <aside v-if="open" class="code-drawer" aria-label="Sandbox">
       <div class="code-head">
         <strong>Sandbox</strong>
         <a :href="withBase('/sandbox')">Full page</a>
