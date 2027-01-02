@@ -3,6 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { guide, isLesson, questions } from './guide.mjs'
 import { findTasks } from './tasks.mjs'
 
 const site = path.dirname(fileURLToPath(import.meta.url))
@@ -88,7 +89,7 @@ function ratio(name) {
 
 // Figures get a dark version, and demo links become the demo itself.
 function enrich(line) {
-  const figure = line.match(/^(\s*)!\[(.+)\]\((?:\.\.\/)?figures\/([\w-]+)\.svg\)$/)
+  const figure = line.match(/^(\s*)!\[(.+)\]\((?:\.\.\/)*figures\/([\w-]+)\.svg\)$/)
   if (figure) return `${figure[1]}<Fig name="${figure[3]}" ratio="${ratio(figure[3])}" alt="${figure[2].replace(/"/g, '&quot;')}" />`
   const demo = line.match(/^\*\*Play with it:\*\* \[(.+)\]\(\S+\/play#([\w-]+)\)$/)
   if (demo) return `<Play name="${demo[2]}" title="${demo[1]}" />`
@@ -120,10 +121,10 @@ function decorate(file, text) {
 
 // A task becomes an editor. Its answer stays below, as a fold-out.
 function addTasks(file, text) {
-  findTasks(text).forEach(({ whole, title, mode, starter, goal, more }, i) => {
+  findTasks(text).forEach(({ whole, label, title, mode, starter, goal, more }, i) => {
     const spec = encodeURIComponent(JSON.stringify({ mode, starter, goal }))
     const prompt = whole.slice(whole.indexOf('\n'), whole.indexOf('```'))
-    text = text.replace(whole, () => `### Your turn: ${title}\n${prompt}\n<Task id="${path.basename(file, '.md')}-${i + 1}" spec="${spec}" />\n\n${more}`)
+    text = text.replace(whole, () => `### ${label}: ${title}\n${prompt}\n<Task id="${path.basename(file, '.md')}-${i + 1}" spec="${spec}" />\n\n${more}`)
   })
   return text
 }
@@ -149,13 +150,18 @@ aside: false
   }
 }
 
+const checks = {}       // the questions at the end of each lesson, for the quiz and for the lesson itself
+const link = (line, from) => enrich(toExercise(line)).replace(/\]\(([^)\s]+)\)/g, (_, href) => `](${rewrite(href, from)})`)
+
 fs.rmSync(out, { recursive: true, force: true })
 for (const [from, to] of pages) {
   if (from === 'README.md') continue
   let inCode = false
-  const text = addTasks(from, decorate(from, fs.readFileSync(path.join(repo, from), 'utf8'))).split('\n').map((line) => {
+  const source = fs.readFileSync(path.join(repo, from), 'utf8')
+  if (isLesson(from)) checks[`/${to.slice(0, -3)}`] = { from: source.match(/^# (.+)$/m)[1].replace(/^Lesson \d+: /, ''), list: questions(source).map(({ q, a }) => ({ q: link(q, from), a: link(a, from) })) }
+  const text = guide(from, addTasks(from, decorate(from, source))).split('\n').map((line) => {
     if (/^\s*```/.test(line)) inCode = !inCode
-    return inCode ? line : enrich(toExercise(line)).replace(/\]\(([^)\s]+)\)/g, (_, href) => `](${rewrite(href, from)})`)
+    return inCode ? line : link(line, from)
   }).join('\n')
   const target = path.join(out, to)
   fs.mkdirSync(path.dirname(target), { recursive: true })
@@ -170,5 +176,6 @@ for (const file of fs.readdirSync(path.join(repo, 'figures')).filter((f) => f.en
   fs.mkdirSync(path.join(out, 'public/figures'), { recursive: true })
   fs.copyFileSync(path.join(repo, 'figures', file), path.join(out, 'public/figures', file))
 }
+fs.writeFileSync(path.join(out, 'checks.json'), JSON.stringify(checks))
 fs.writeFileSync(path.join(out, 'sources.json'), JSON.stringify({ ...Object.fromEntries([...pages].map(([a, b]) => [b, a])), ...weekSources }))
 console.log(`${pages.size - 1} pages copied`)

@@ -17,8 +17,6 @@ const BANKS = [
   ['Scenarios', 'interview/09-scenarios.md'],
 ]
 const CARD = /^### (.+?)\n+<details>\s*<summary>.*?<\/summary>\n([\s\S]*?)<\/details>/gm
-const CHECK = /^## Check yourself\n([\s\S]*?)<details>\s*<summary>Answers<\/summary>([\s\S]*?)<\/details>/m
-const numbered = (s) => [...s.matchAll(/^\d+\. (.+)$/gm)].map((m) => m[1])
 
 const slug = (s) => s.trim().toLowerCase().replace(/[^\p{L}\p{N}\- _]/gu, '').replace(/ /g, '-')
 const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim()
@@ -104,14 +102,16 @@ export default {
       name,
       cards: [...text(file).matchAll(CARD)].map((m) => ({ text: m[1], q: inline(m[1]), a: block(m[2].trim()) })),
     }))
+    const asked = JSON.parse(text('checks.json'))
+    const checks = {}
     for (const [name, folder] of [['Basics', 'basics'], ['Lessons', 'lessons'], ['Theory', 'theory']]) {
       const cards = []
-      for (const file of fs.readdirSync(path.join(pages, folder)).filter((f) => /^\d/.test(f)).sort()) {
-        const page = text(`${folder}/${file}`)
-        const from = page.match(/^# (.+)$/m)[1].replace(/^Lesson \d+: /, '')
-        const [, q, a] = page.match(CHECK)
-        const answers = numbered(a)
-        numbered(q).forEach((question, i) => cards.push({ from, q: inline(question), a: block(answers[i]) }))
+      for (const [page, { from, list }] of Object.entries(asked).filter(([p]) => p.startsWith(`/${folder}/`)).sort(([a], [b]) => (a < b ? -1 : 1))) {
+        const made = list.map(({ q, a }) => ({ from, q: inline(q), a: block(a) }))
+        // A Bangla lesson asks the same questions, so an answer there counts for the English card.
+        const original = asked[page.replace('/bn/', '/')].list
+        checks[page] = { from, cards: made.map((c, i) => ({ q: c.q, a: c.a, key: inline(original[i].q) })) }
+        if (!page.includes('/bn/')) cards.push(...made)
       }
       topics.push({ name, cards })
     }
@@ -120,6 +120,6 @@ export default {
     const behaviour = [...text('interview/07-behavioural.md').split('## Common questions')[1].split(/^## /m)[0].matchAll(/^\| (.+?) \| (.+?) \| (.+?) \|$/gm)].slice(1)
       .filter(([, q]) => !/^-+$/.test(q))
       .map(([, q, want, avoid]) => ({ text: q, q: inline(q), a: block(`**They want to see:** ${want}\n\n**Avoid:** ${avoid}\n\nTell it as a story: a short situation, then what **you** did, then the result.`) }))
-    return { behaviour, roles, phases: phases(inline, block), topics, exercises: JSON.parse(text('exercises.json')), cards: { basics: cards('basics'), lessons: cards('lessons'), theory: cards('theory') } }
+    return { checks, behaviour, roles, phases: phases(inline, block), topics, exercises: JSON.parse(text('exercises.json')), cards: { basics: cards('basics'), lessons: cards('lessons'), theory: cards('theory') } }
   },
 }
