@@ -28,7 +28,8 @@ const SHELVES = [
   ['Get the job', [['What the market asks for', '/career/market', '332 open AI engineer jobs, counted'], ['Make your CV stronger', '/cv', 'Your next three works, and better words'], ['Short job prep', '/prep', 'A plan for 3, 7 or 14 days'], ['Mock interview', '/mock', 'Answer out loud, against the clock'], ['Interview questions', '/interview/', '124 questions with answers'], ['Getting hired', '/career/getting-hired', 'CV, portfolio and applications'], ['Use it offline', '/offline', 'Everything on your phone, without internet']]],
 ]
 
-onMounted(load)
+const wide = ref(true)        // on a phone, the long lists start closed
+onMounted(() => { load(); wide.value = innerWidth > 860 })
 </script>
 
 <template>
@@ -37,6 +38,7 @@ onMounted(load)
       <div class="hero-words">
         <h1>From your first line of Python to your first AI job</h1>
         <p>36 weeks, one clear step at a time. Every lesson is here, the code runs in the page, and it’s free. You don’t need another course.</p>
+        <p class="hero-bn" lang="bn">বাংলায় পড়তে চান? <a :href="withBase('/bangla')">বাংলায় শুরু করুন</a></p>
         <div class="today-hello">
           <Doel :size="128" @talk="poked = $event" />
           <p class="bubble" aria-live="polite">{{ speech }}</p>
@@ -71,7 +73,6 @@ onMounted(load)
         <h2 id="find-title">Not a beginner? Find your week</h2>
         <p>Three questions, and the path above starts in the right place. If you aren’t sure, start one step earlier. An easy week builds confidence.</p>
         <p>Already write code for a living? There is a <a :href="withBase('/roadmap/fast-track')">12-week fast track</a>.</p>
-        <p>বাংলায় পড়তে চান? <a :href="withBase('/bangla')">এখান থেকে শুরু করুন</a>।</p>
       </div>
       <Finder />
     </section>
@@ -80,8 +81,10 @@ onMounted(load)
       <h2 id="shelves-title">Look something up</h2>
       <div>
         <section v-for="[name, items] in SHELVES" :key="name">
-          <h3>{{ name }}</h3>
-          <ul><li v-for="[title, link, text] in items" :key="link"><a :href="withBase(link)">{{ title }}</a><span>{{ text }}</span></li></ul>
+          <details :open="wide">
+            <summary><h3>{{ name }}</h3></summary>
+            <ul><li v-for="[title, link, text] in items" :key="link"><a :href="withBase(link)">{{ title }}</a><span>{{ text }}</span></li></ul>
+          </details>
         </section>
       </div>
     </section>
