@@ -10,3 +10,4 @@ site/node_modules/
 site/pages/
 site/.vitepress/cache/
 site/.vitepress/dist/
+market/jobs.json
