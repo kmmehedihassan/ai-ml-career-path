@@ -1,5 +1,6 @@
 -r ../requirements.txt
 -r model_api/requirements.txt
+-r mcp_server/requirements.txt
 httpx
 pandas>=2
 scikit-learn>=1.4
