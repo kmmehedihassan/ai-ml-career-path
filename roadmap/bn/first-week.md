@@ -6,17 +6,17 @@
 
 | দিন | কী করবেন | কখন শেষ |
 | --- | --- | --- |
-| **১** | [Python](https://www.python.org/downloads/) আর [VS Code](https://code.visualstudio.com/) ইনস্টল করুন। একটি ফাইলে `print("hello")` লিখে চালান | নিজের লেখা একটি ফাইল চালাতে পেরেছেন |
-| **২** | CS50P সপ্তাহ ০: function আর variable | একটি প্রোগ্রাম আপনার নাম ধরে সালাম দেয় |
-| **৩** | CS50P সপ্তাহ ১: শর্ত (`if`) | একটি প্রোগ্রাম বলতে পারে সংখ্যাটি জোড় কি না |
-| **৪** | CS50P সপ্তাহ ২: loop | একটি প্রোগ্রাম নামতা ছাপায় |
+| **১** | [প্রথম প্রোগ্রাম](../../basics/01-your-first-program.md) লেসনটি পড়ুন, আর উদাহরণগুলো পেজেই চালান | "Your turn"-এর দুটি কাজ হয়ে গেছে |
+| **২** | [Python](https://www.python.org/downloads/) আর [VS Code](https://code.visualstudio.com/) ইনস্টল করুন। এমন একটি ফাইল লিখুন যে আপনার নাম ধরে সালাম দেয় | নিজের লেখা একটি ফাইল চালাতে পেরেছেন |
+| **৩** | [সিদ্ধান্ত নেওয়া: if](../../basics/02-decisions.md) লেসনটি পড়ুন | একটি প্রোগ্রাম বলতে পারে সংখ্যাটি জোড় কি না |
+| **৪** | [Loop](../../basics/03-loops.md) লেসনটি পড়ুন | একটি প্রোগ্রাম নামতা ছাপায় |
 | **৫** | টিউটোরিয়াল না দেখে সংখ্যা অনুমানের খেলা বানান | খেলাটি খেলে জিততে পারেন |
-| **৬** | GitHub অ্যাকাউন্ট খুলুন। [Learn Git Branching](https://learngitbranching.js.org/)-এর প্রথম অংশ করুন। খেলাটি GitHub-এ তুলুন | আপনার খেলার একটি পাবলিক লিংক আছে |
+| **৬** | GitHub অ্যাকাউন্ট খুলুন। [Git আর terminal](../../basics/10-git.md) লেসনের অংশ ১ থেকে ৫ করুন। খেলাটি GitHub-এ তুলুন | আপনার খেলার একটি পাবলিক লিংক আছে |
 | **৭** | বিশ্রাম নিন। তারপর পাঁচ লাইনে লিখুন কী শিখলেন আর কোথায় আটকালেন | লেখাটি আপনার [progress ফাইলে](../../PROGRESS.md) আছে |
 
-[CS50P কোর্সটি এখানে](https://cs50.harvard.edu/python/)। এটি Harvard-এর কোর্স, ফ্রি করা যায়। ভিডিওগুলো ইংরেজিতে। বুঝতে কষ্ট হলে subtitle চালু করুন আর গতি কমিয়ে দেখুন।
+লেসনগুলো সহজ ইংরেজিতে লেখা। **ভিডিও দেখতে বেশি ভালো লাগে?** Harvard-এর [CS50P](https://cs50.harvard.edu/python/) কোর্সের সপ্তাহ ০ থেকে ২ দেখতে পারেন। ফ্রি, তবে না দেখলেও চলবে।
 
-**আজ কিছু ইনস্টল করতে পারছেন না?** এই সাইটের [sandbox](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox)-এ কোড লিখুন। Python আপনার ব্রাউজারেই চলবে, ফোনেও। ২য় দিনে [say hello](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox#example=hello) আর ৪র্থ দিনে [নামতা](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox#example=table) দিয়ে শুরু করতে পারেন। তবে সম্ভব হলে এই সপ্তাহেই Python ইনস্টল করুন, কারণ ৬ষ্ঠ দিনে কম্পিউটারে ফাইল লাগবে।
+**আজ কিছু ইনস্টল করতে পারছেন না?** ২য় দিনটি বাদ দিয়ে এই সাইটের [sandbox](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox)-এ কোড লিখুন। Python আপনার ব্রাউজারেই চলবে, ফোনেও। ২য় দিনে [say hello](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox#example=hello) আর ৪র্থ দিনে [নামতা](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox#example=table) দিয়ে শুরু করতে পারেন। তবে সম্ভব হলে এই সপ্তাহেই Python ইনস্টল করুন, কারণ ৬ষ্ঠ দিনে কম্পিউটারে ফাইল লাগবে।
 
 ## সংখ্যা অনুমানের খেলা
 
