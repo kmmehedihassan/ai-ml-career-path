@@ -170,6 +170,7 @@ onMounted(load)
             <button type="submit" class="solid" :disabled="!note.trim()">Keep it</button>
           </form>
         </li>
+        <li v-if="practisedToday" class="more">Still fresh? Try <a :href="withBase('/predict')">five puzzles</a> or <a :href="withBase('/mock')">a mock interview</a>.</li>
       </ul>
 
       <aside>
@@ -205,7 +206,7 @@ onMounted(load)
 
     <section aria-labelledby="keep-title">
       <h2 id="keep-title">Keep your tree safe</h2>
-      <p>Everything here stays in this browser. Save a copy before you change phones or clear your history.</p>
+      <p>Everything here stays in this browser. Save a copy before you change phones or clear your history. Little internet? <a :href="withBase('/offline')">Use the site offline</a>.</p>
       <div class="demo-buttons">
         <button type="button" class="quiet" @click="backup">Save a copy</button>
         <label class="quiet file">Load a copy<input type="file" accept="application/json,.json" @change="restore"></label>

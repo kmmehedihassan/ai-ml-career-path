@@ -525,3 +525,69 @@ button.doel:hover .doel-wing { animation: flap .28s 3 alternate; }
   .sandbox .solid, .sandbox .quiet { padding: 8px 12px; }
   .focus-on .code-open { right: 12px; bottom: 82px; }
 }
+
+/* Step through a program */
+.cm-next { background: color-mix(in srgb, var(--marker) 45%, transparent) !important; box-shadow: inset 3px 0 #c98500; }
+.steps-say { font-weight: 600; font-size: 17px; margin: 0 0 10px !important; overflow-wrap: anywhere; }
+.steps-move { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.steps-move button { min-width: 78px; }
+.steps-move label { flex: 1 1 180px; display: flex; gap: 12px; align-items: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.steps-move input { flex: 1; min-width: 60px; accent-color: #1d3fa8; }
+.steps-frame { margin-bottom: 12px; }
+.steps-frame.inner { margin-left: 14px; padding-left: 14px; border-left: 2px solid var(--margin); }
+.steps-frame dl { margin: 0; }
+.steps-frame dl div { display: flex; gap: 12px; padding: 5px 10px; border-bottom: 1px solid var(--rule); }
+.steps-frame .fresh { background: var(--marker); color: #1c2540; }
+.steps-frame dt, .steps-frame dd { margin: 0; font: 15px/1.5 var(--vp-font-family-mono); overflow-wrap: anywhere; }
+.steps-frame dt { flex: none; min-width: 84px; font-weight: 600; }
+button:disabled { opacity: .5; cursor: default; }
+
+/* Guess the output */
+.predict-levels .finder-row { flex-wrap: wrap; }
+.predict-levels { border: 0; background: none; margin: 18px 0 14px; }
+.predict .quiz-card div[class*='language-'] { margin: 8px 0 14px; }
+.predict-ask { font-weight: 600; margin: 0 0 10px; }
+.predict-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.predict-options button { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 54px; padding: 10px 16px; border: 2px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--text); text-align: left; cursor: pointer; }
+.predict-options span { font: 15px/1.5 var(--vp-font-family-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.predict-options .words span { font-family: var(--vp-font-family-base); font-size: 16px; }
+.predict-options em { flex: none; font-style: normal; font-weight: 600; font-size: 15px; }
+.predict-options button:not(:disabled):hover { border-color: var(--ink); }
+.predict-options button:disabled { opacity: 1; cursor: default; }
+.predict-options .right { border-color: #c98500; background: var(--marker); color: #1c2540; }
+.predict-options .wrong { border-color: var(--margin); }
+.predict-options :focus-visible, .predict .solid:focus-visible, .mock :focus-visible { outline: 3px solid var(--margin); outline-offset: 2px; }
+.predict-why { margin-top: 18px; align-items: flex-start !important; }
+.predict-why p { margin: 0 0 12px; }
+@media (max-width: 560px) { .predict-options { grid-template-columns: 1fr; } .predict-why .doel { display: none; } }
+
+/* Mock interview */
+.doel-tie { fill: #d93a4f; stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+.mock-options { padding: 12px 20px 20px; }
+.mock-options label, .mock-checks label { display: flex; gap: 10px; align-items: baseline; margin: 6px 0; }
+.finder .mock-options input { position: static; opacity: 1; }
+.mock-options p { color: var(--text-soft); font-size: 15px; margin: 8px 0 14px; }
+.mock-top { display: flex; justify-content: space-between; align-items: baseline; }
+.mock-question { max-width: 44ch; outline: none; }
+.mock-question code { background: none; color: inherit; padding: 0; }
+.mock-clock { display: grid; gap: 8px; margin: 16px 0 18px; }
+.mock-clock strong { font: 700 3.4rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.mock-bar { display: block; height: 12px; border-radius: 6px; background: var(--rule); overflow: hidden; }
+.mock-bar i { display: block; height: 100%; background: #1d3fa8; transition: width .25s linear; }
+.dark .mock-bar i { background: var(--ink); }
+.mock-clock.late strong { color: var(--margin); }
+.mock-voice audio { width: 100%; max-width: 460px; }
+.mock .quiz-answer { border: 0; }
+.mock h3 { margin-top: 18px; }
+.mock-checks { border: 0; padding: 0; margin: 16px 0; }
+.mock-checks legend { font-weight: 600; }
+.mock input[type=checkbox] { accent-color: #1d3fa8; width: 18px; height: 18px; flex: none; transform: translateY(3px); }
+
+/* Offline, and the line under each page */
+.offline { margin: 20px 0; }
+.offline-bar { display: flex; gap: 14px; align-items: center; margin: 18px 0; font-variant-numeric: tabular-nums; }
+.offline-bar progress { flex: 1; max-width: 420px; height: 14px; accent-color: #1d3fa8; }
+.unclear { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--text-soft); font-size: 15px; line-height: 1.6; }
+.unclear a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.tasks .more { color: var(--text-soft); }
+.tasks .more a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }

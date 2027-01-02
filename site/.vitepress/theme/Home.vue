@@ -52,13 +52,16 @@ onMounted(() => {
 const shelves = [
   ['Today', '/today', 'Three small things a day, a mango tree that grows, and a bird with opinions.'],
   ['Sandbox', '/sandbox', 'Write and run any Python or SQL. Nothing to install, and it works on a phone.'],
+  ['Guess the output', '/predict', '34 small puzzles. Guess what the code prints, then watch it run line by line.'],
   ['Lessons', '/lessons/', '15 ideas worked out by hand, with numbers small enough to check on paper.'],
   ['Theory', '/theory/', '18 topics in plain words, each with an everyday picture and a curve.'],
   ['Coding exercises', '/exercises/', '20 exercises you write and test right here in the browser, from easy to hard.'],
   ['Examples', '/examples/', 'Four small projects to read and run, mistakes and trade-offs included.'],
   ['Short job prep', '/prep', 'Interview soon? Find your weakest topics and get a plan for 3, 7 or 14 days.'],
+  ['Mock interview', '/mock', 'Hear a question, answer out loud against the clock, then listen to yourself.'],
   ['Interview questions', '/interview/', '124 questions with answers, five system designs and a mock interview kit.'],
   ['Getting hired', '/career/getting-hired', 'CV, portfolio, finding openings, and what to do when nobody replies.'],
+  ['Offline', '/offline', 'Save the whole site on your phone, with Python, and learn without internet.'],
 ]
 </script>
 

@@ -13,11 +13,15 @@ import Finder from './Finder.vue'
 import Gallery from './Gallery.vue'
 import Home from './Home.vue'
 import Layout from './Layout.vue'
+import Mock from './Mock.vue'
+import Offline from './Offline.vue'
 import Play from './Play.vue'
+import Predict from './Predict.vue'
 import Prep from './Prep.vue'
 import Quiz from './Quiz.vue'
 import Today from './Today.vue'
 import { load, practised } from './habit.js'
+import { startOffline } from './offline.js'
 import { read, write } from './store.js'
 
 function headingBefore(element) {
@@ -52,12 +56,12 @@ export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app }) {
-    for (const [name, component] of Object.entries({ Diagram, Exercise, ExerciseList, Fig, Finder, Gallery, Home, Play, Prep, Quiz, Sandbox, Today })) app.component(name, component)
+    for (const [name, component] of Object.entries({ Diagram, Exercise, ExerciseList, Fig, Finder, Gallery, Home, Mock, Offline, Play, Predict, Prep, Quiz, Sandbox, Today })) app.component(name, component)
   },
   setup() {
     const route = useRoute()
     const run = () => nextTick(() => restoreChecklists(route.data.relativePath))
-    onMounted(() => { load(); run() })
+    onMounted(() => { load(); run(); startOffline() })
     watch(() => route.path, run)
   },
 }
