@@ -6,11 +6,13 @@ import { confetti } from './confetti.js'
 import { practised } from './habit.js'
 import { run, stop } from './python.js'
 import { read, write } from './store.js'
+import { useWords } from './words.js'
 import Doel from './Doel.vue'
 import Keys from './Keys.vue'
 
 const props = defineProps({ id: String, spec: String })
 const { mode, starter, goal } = JSON.parse(decodeURIComponent(props.spec))
+const words = useWords()
 const host = ref(null)
 const ready = ref(false)
 const state = ref('idle')
@@ -91,25 +93,25 @@ onBeforeUnmount(() => { if (state.value !== 'idle') stop(); editor?.destroy() })
 
 <template>
   <div class="task" :class="{ solved }">
-    <p v-if="solved" class="task-solved">Solved</p>
-    <div class="task-goal"><p>It should {{ mode === 'sql' ? 'show' : 'print' }}:</p><pre>{{ goal }}</pre></div>
+    <p v-if="solved" class="task-solved">{{ words.solved }}</p>
+    <div class="task-goal"><p>{{ mode === 'sql' ? 'It should show:' : words.shouldPrint }}</p><pre>{{ goal }}</pre></div>
     <div ref="host" class="editor"><pre v-if="!ready" class="task-wait">{{ starter }}</pre></div>
     <Keys :sql="mode === 'sql'" @type="editor?.type($event)" />
     <div class="demo-buttons">
-      <button v-if="state === 'idle'" type="button" class="solid" :disabled="!ready" @click="check">Check my code</button>
-      <button v-else type="button" class="solid" @click="stop()">Stop</button>
-      <button v-if="changed" type="button" class="linkish" @click="reset">Start this task again</button>
+      <button v-if="state === 'idle'" type="button" class="solid" :disabled="!ready" @click="check">{{ words.check }}</button>
+      <button v-else type="button" class="solid" @click="stop()">{{ words.stop }}</button>
+      <button v-if="changed" type="button" class="linkish" @click="reset">{{ words.restart }}</button>
     </div>
     <div class="task-result" role="status">
-      <p v-if="state !== 'idle'">{{ packages ? `Getting ${packages}...` : state === 'loading' ? 'Getting Python ready. The first time takes a moment.' : 'Running...' }}</p>
+      <p v-if="state !== 'idle'">{{ packages ? `Getting ${packages}...` : state === 'loading' ? words.getting : words.running }}</p>
       <div v-else-if="problem" class="with-doel"><Doel quiet mood="think" :size="72" /><span><strong>{{ problem }}</strong></span></div>
-      <div v-else-if="right" class="with-doel"><Doel quiet mood="cheer" :size="84" /><span><strong>Yes, that’s it!</strong> Compare with the answer below. Yours may be different, and just as good.</span></div>
+      <div v-else-if="right" class="with-doel"><Doel quiet mood="cheer" :size="84" /><span><strong>{{ words.yes }}</strong> {{ words.compare }}</span></div>
       <div v-else-if="result" class="with-doel">
         <Doel quiet mood="think" :size="72" />
         <div>
           <p v-if="result.error"><strong>{{ result.error.line ? `Line ${result.error.line} needs a look.` : 'That didn’t run yet.' }}</strong> {{ result.error.hint }}</p>
-          <p v-else><strong>Not yet.</strong> {{ difference }}</p>
-          <p v-if="output.trim() && !result.error">Yours {{ mode === 'sql' ? 'shows' : 'prints' }}:</p>
+          <p v-else><strong>{{ words.notYet }}</strong> {{ difference }}</p>
+          <p v-if="output.trim() && !result.error">{{ mode === 'sql' ? 'Yours shows:' : words.yours }}</p>
           <pre>{{ result.error ? result.error.text : output }}</pre>
         </div>
       </div>
