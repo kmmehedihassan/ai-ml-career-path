@@ -57,6 +57,12 @@ pip install -r requirements.txt
 
 **নিজের মতো কোড লিখতে চান?** [Sandbox](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox)-এ Python আর SQL লিখে সঙ্গে সঙ্গে চালাতে পারেন, ফোনেও। ভুল হলে কোন লাইনে ভুল, সেটিও দেখিয়ে দেয়।
 
+**কোড কীভাবে চলে দেখতে চান?** Sandbox-এ **Step through** চাপুন। প্রোগ্রাম এক লাইন করে চলবে, আর কোন variable কখন বদলাচ্ছে দেখতে পাবেন। [Guess the output](https://kmmehedihassan.github.io/ai-ml-career-path/predict)-এ আগে উত্তর অনুমান করুন, তারপর মিলিয়ে দেখুন।
+
+**ইন্টারনেট কম?** Wi-Fi থাকতে একবার [পুরো সাইট সেভ করে রাখুন](https://kmmehedihassan.github.io/ai-ml-career-path/offline), প্রায় ১৬ MB। এরপর ইন্টারনেট ছাড়াই পড়া, কুইজ আর কোডিং চলবে।
+
+**সামনে ইন্টারভিউ?** [Mock interview](https://kmmehedihassan.github.io/ai-ml-career-path/mock)-তে দোয়েল প্রশ্ন করবে, আপনি মুখে উত্তর দেবেন, তারপর নিজের উত্তর নিজেই শুনে দেখবেন।
+
 **কিছু ইনস্টল করতে চান না?** [ওয়েবসাইটে](https://kmmehedihassan.github.io/ai-ml-career-path/exercises/) ব্রাউজারেই সব এক্সারসাইজ করা যায়, এমনকি ফোন থেকেও। ধাপ ১ থেকে ৩ বাদ দিন।
 
 ৩. প্রথম এক্সারসাইজ [`ex01_text_tools.py`](exercises/starter/ex01_text_tools.py) খুলে নিজে কোড লিখুন। তারপর পরীক্ষা করুন:
