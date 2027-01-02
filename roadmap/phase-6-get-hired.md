@@ -8,11 +8,21 @@ Start applying in week 31, not in week 36. Early interviews are practice, and re
 
 **The idea:** one real user teaches you more than a thousand rows of data.
 
-- [ ] **1 h:** Read [which role fits you](../career/roles.md), and choose one target
-- [ ] **2 h:** Talk to two people about a boring task in their work. Listen more than you speak
-- [ ] **2 h:** Write the [one-page design](../templates/design-doc.md) for your [capstone](projects.md#project-6-your-capstone)
-- [ ] **3 h:** Build the simplest version that could help
-- [ ] **2 h:** Write your [CV](../templates/cv.md) and send two applications
+- [ ] **Learn, 1 h:** [Which role fits you?](../career/roles.md)
+  - **How:** Read all five, and then three real job posts for the one you like
+  - **Done when:** you chose **one** target
+- [ ] **Practise, 2 h:** Talk to two people about a boring task in their work
+  - **How:** Ask "How did you do it last time?" and not "Would you use an app for this?"
+  - **Done when:** one of them showed you the task
+- [ ] **Build, 2 h:** The [one-page design](../templates/design-doc.md) for your [capstone](projects.md#project-6-your-capstone)
+  - **How:** Write the user's name on it. Write what you will **not** build
+  - **Done when:** it fits on one page
+- [ ] **Build, 3 h:** The simplest version that could help
+  - **How:** A script or a form is fine. It may be ugly
+  - **Done when:** it does the task once
+- [ ] **Apply, 2 h:** Write your [CV](../templates/cv.md), and send two applications
+  - **How:** One page. Each line says what you built and what it changed
+  - **Done when:** two are sent, and written in your [application tracker](../templates/application-tracker.csv)
 
 **Move on when:** a real person has said "yes, I would use that".
 
@@ -20,9 +30,15 @@ Start applying in week 31, not in week 36. Early interviews are practice, and re
 
 **The idea:** ugly and used beats beautiful and unfinished.
 
-- [ ] **7 h:** Finish a version your user can try
-- [ ] **1 h:** Watch them use it, without helping. Write down where they stop
-- [ ] **2 h:** Send five tailored applications
+- [ ] **Build, 7 h:** Finish a version your user can try
+  - **How:** Each day ask: what is the smallest thing that is still missing? Do only that
+  - **Done when:** it works on their device, and not only on yours
+- [ ] **Practise, 1 h:** Watch them use it, without helping
+  - **How:** Sit on your hands. Write down where they stop and what they say
+  - **Done when:** you have three notes
+- [ ] **Apply, 2 h:** Send five tailored applications
+  - **How:** Change the first two lines of your CV to fit each post
+  - **Done when:** five are sent, and in your tracker
 
 **Move on when:** your user has tried it once.
 
@@ -30,10 +46,18 @@ Start applying in week 31, not in week 36. Early interviews are practice, and re
 
 **The idea:** change what the user struggled with, not what you find interesting.
 
-- [ ] **4 h:** Fix the top two problems
-- [ ] **2 h:** Measure quality, and compare with the old way of doing the task
-- [ ] **2 h:** Write the README and record a two-minute demo
-- [ ] **2 h:** Five more applications, and three messages to real people
+- [ ] **Build, 4 h:** Fix the top two problems
+  - **How:** Take them from last week's notes, in the user's order
+  - **Done when:** they tried it again, and didn't stop there
+- [ ] **Practise, 2 h:** Measure it, and compare with the old way
+  - **How:** Time the task by hand and with your tool, or count the mistakes in 20 cases
+  - **Done when:** you have two numbers side by side
+- [ ] **Explain, 2 h:** Write the README, and record a two-minute demo
+  - **How:** Problem, what it does, the numbers, what it can't do
+  - **Done when:** a friend understands it without you
+- [ ] **Apply, 2 h:** Five more applications, and three messages to real people
+  - **How:** Ask one clear question about their work. Don't ask for a job
+  - **Done when:** all eight are sent
 
 **Move on when:** one real person has used it three times.
 
@@ -41,10 +65,18 @@ Start applying in week 31, not in week 36. Early interviews are practice, and re
 
 **The idea:** interviews test thinking aloud, which is a separate skill.
 
-- [ ] **2 h:** Read [coding patterns](../interview/10-coding-patterns.md)
-- [ ] **4 h:** One problem a day, speaking while you type
-- [ ] **2 h:** Redo [exercises 01 to 04 and 13](../exercises/README.md) from an empty file
-- [ ] **2 h:** Applications and messages
+- [ ] **Learn, 2 h:** [Coding patterns](../interview/10-coding-patterns.md)
+  - **How:** For each pattern, write down the words in a question that give it away
+  - **Done when:** you have one line for each pattern
+- [ ] **Practise, 4 h:** One problem a day, speaking while you type
+  - **How:** Say your plan **before** the first line. Record yourself once
+  - **Done when:** you did five
+- [ ] **Practise, 2 h:** Redo exercises [01, 04 and 13](../exercises/README.md) from an empty file
+  - **How:** With a timer, 30 minutes for each
+  - **Done when:** you finished two of them in time
+- [ ] **Apply, 2 h:** Applications and messages
+  - **How:** Write to everyone who hasn't answered for a week. Two friendly lines
+  - **Done when:** your tracker is up to date
 
 **Move on when:** you can solve an easy problem in 20 minutes while talking.
 
@@ -54,10 +86,18 @@ Start applying in week 31, not in week 36. Early interviews are practice, and re
 
 **The idea:** define it, give an example, say when it fails.
 
-- [ ] **3 h:** `python quiz.py -n 15` every day
-- [ ] **4 h:** Three [system designs](../interview/06-system-design.md), out loud, with a timer
-- [ ] **1 h:** Practise explaining your capstone in two minutes
-- [ ] **2 h:** Applications and messages
+- [ ] **Practise, 3 h:** Use the [job prep tool](https://kmmehedihassan.github.io/ai-ml-career-path/prep) for your role
+  - **How:** Rate yourself honestly. Then do the questions for your three weakest topics
+  - **Done when:** no topic says "Not yet"
+- [ ] **Practise, 4 h:** Three [system designs](../interview/06-system-design.md), out loud
+  - **How:** 35 minutes each, with a timer. Ask questions first, and draw second
+  - **Done when:** you can start any design with the same five questions
+- [ ] **Explain, 1 h:** Your capstone in two minutes
+  - **How:** Use the script in the [prep page](../interview/ai-engineer-prep.md) for your role. Record it, and cut what bores you
+  - **Done when:** it ends before the timer, with a number in it
+- [ ] **Apply, 2 h:** Applications and messages
+  - **How:** Ask one person you know to introduce you to somebody
+  - **Done when:** your tracker is up to date
 
 **Move on when:** you have answered every quiz topic out loud.
 
@@ -65,11 +105,24 @@ Start applying in week 31, not in week 36. Early interviews are practice, and re
 
 **The idea:** nerves fade with repetition.
 
-- [ ] **1 h:** Prepare your [introduction and five stories](../interview/07-behavioural.md)
-- [ ] **4 h:** Three full [mock interviews](../interview/11-mock-interviews.md) with a real person
-- [ ] **2 h:** Fix the weakest area on your scorecard
-- [ ] **2 h:** Applications and messages
-- [ ] **1 h:** Read your week 1 notes. Look how far you have come
+- [ ] **Build, 1 h:** Your [introduction and five stories](../interview/07-behavioural.md)
+  - **How:** One story each: a success, a failure, a conflict, something you learned fast, something you are proud of
+  - **Done when:** each one takes under two minutes
+- [ ] **Practise, 1 h:** One [mock interview](https://kmmehedihassan.github.io/ai-ml-career-path/mock) alone, with recording
+  - **How:** Choose "Normal". Listen to one answer completely, even if it hurts
+  - **Done when:** you know one habit to drop
+- [ ] **Practise, 3 h:** Three full [mock interviews](../interview/11-mock-interviews.md) with a real person
+  - **How:** Give them the script and the scorecard. Ask them not to be nice
+  - **Done when:** you have three scorecards
+- [ ] **Practise, 2 h:** Repair the weakest area on your scorecards
+  - **How:** Go back to the week where you learned it, and do only the "Explain" step
+  - **Done when:** you can answer it calmly
+- [ ] **Apply, 2 h:** Applications and messages
+  - **How:** Now you are ready for the company you want most
+  - **Done when:** that one is sent
+- [ ] **Explain, 1 h:** Read your notes from week 1
+  - **How:** Write a short letter to the person who wrote them
+  - **Done when:** you see how far you have come
 
 **Move on when:** you would be happy to work with the person in that mock interview.
 
