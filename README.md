@@ -40,6 +40,7 @@ Everything you need is here, so you don't need another course, a GPU or a maths 
 | [`exercises/`](exercises/README.md) | 20 exercises with tests that mark your work. [Do them in your browser](https://kmmehedihassan.github.io/ai-ml-career-path/exercises/), or on your computer |
 | [`examples/`](examples/README.md) | A first API, an honest ML project, a RAG system with evaluation, a model API and a chat page |
 | [`interview/`](interview/README.md) | Questions with hidden answers, five system designs, a [mock interview kit](interview/11-mock-interviews.md) and behavioural prep |
+| [`login/`](login/README.md) | How accounts work, the rules that protect them, and how to set them up |
 | [`market/`](market/README.md) | The scripts that count the open jobs, so you can repeat it |
 | [`templates/`](templates/README.md) | CV, project README, design page and trackers |
 | [`reference/`](reference/README.md) | A plain-language glossary and a one-page cheat sheet |
