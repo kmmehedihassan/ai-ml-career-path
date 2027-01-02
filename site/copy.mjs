@@ -3,6 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { findTasks } from './tasks.mjs'
 
 const site = path.dirname(fileURLToPath(import.meta.url))
 const repo = path.dirname(site)
@@ -11,7 +12,7 @@ const SITE = 'https://kmmehedihassan.github.io/ai-ml-career-path'
 const GITHUB = 'https://github.com/kmmehedihassan/ai-ml-career-path'
 
 // Repo folders that become site sections, in reading order.
-const FOLDERS = ['roadmap', 'lessons', 'theory', 'exercises', 'examples', 'interview', 'career', 'reference', 'templates']
+const FOLDERS = ['roadmap', 'basics', 'lessons', 'theory', 'exercises', 'examples', 'interview', 'career', 'reference', 'templates']
 const ROOT_PAGES = { 'START-HERE.md': 'start.md', 'README.bn.md': 'bangla.md', 'PROGRESS.md': 'progress.md', 'CONTRIBUTING.md': 'contributing.md' }
 
 const pages = new Map(Object.entries(ROOT_PAGES))
@@ -26,7 +27,7 @@ for (const folder of FOLDERS) {
 
 // Each coding exercise gets its own page, with an editor.
 const READ_FIRST = {
-  '02': ['the SQL questions', '/interview/01-python-sql#sql'], '03': ['lesson 3', '/lessons/03-metrics'], '04': ['lesson 4', '/lessons/04-honest-evaluation'],
+  '01': ['lists and dictionaries', '/basics/05-lists-and-dictionaries'], '02': ['SQL: joins and windows', '/basics/12-sql-joins'], '03': ['lesson 3', '/lessons/03-metrics'], '04': ['lesson 4', '/lessons/04-honest-evaluation'],
   '05': ['lesson 2', '/lessons/02-gradient-descent'], '06': ['linear models', '/theory/02-linear-models'], '07': ['lesson 5', '/lessons/05-trees-and-boosting'],
   '08': ['clustering and PCA', '/theory/05-clustering-and-pca'], '09': ['lesson 7', '/lessons/07-tokens-and-sampling'], '10': ['lesson 8', '/lessons/08-attention'],
   '11': ['lesson 9', '/lessons/09-rag'], '12': ['lesson 11', '/lessons/11-agents'], '13': ['coding patterns', '/interview/10-coding-patterns'],
@@ -65,7 +66,7 @@ source: ${GITHUB}/blob/main/exercises/starter/${e.name}.py
 
 function rewrite(href, from) {
   if (href.startsWith('site:')) return href.slice(5)
-  const own = href.match(/\/ai-ml-career-path\/((?:today|sandbox|predict|mock|offline)(?:#.+)?)$/)
+  const own = href.match(/\/ai-ml-career-path\/((?:today|sandbox|predict|mock|offline|play|quiz|prep)(?:#.+)?)$/)
   if (own && href.startsWith(SITE) && from !== 'PROGRESS.md') return `/${own[1]}`
   if (/^(https?:|mailto:|#)/.test(href)) return href
   const [target, hash] = href.split('#')
@@ -95,14 +96,20 @@ function enrich(line) {
 }
 
 // "[exercise 05](../exercises/README.md)" can go straight to exercise 5 here.
+const byNumber = (n) => exercises.find((e) => e.n === n)
 function toExercise(line) {
+  // "Exercises [09 and 10](...)" becomes two links, each with its name.
+  const name = (n) => `[${+n}: ${byNumber(n).title}](site:${byNumber(n).link})`
+  line = line.replace(/[Ee]xercises \[(\d\d(?:(?:,| and) \d\d)*)\]\([./]*exercises\/README\.md\)/g, (all, numbers) =>
+    `${all[0]}xercises ${numbers.replace(/\d\d/g, name)}`)
+  line = line.replace(/\[Exercise (\d\d)\]\([./]*exercises\/README\.md\)/g, (_, n) => `[Exercise ${+n}: ${byNumber(n).title}](site:${byNumber(n).link})`)
   return line.replace(/\[((?:exercise|এক্সারসাইজ) (\d\d))\]\([./]*exercises\/README\.md\)/g, (_, text, n) =>
     `[${text}](site:${exercises.find((e) => e.n === n).link})`)
 }
 
 // Overview tables read better as cards with pictures.
 function decorate(file, text) {
-  const folder = { 'lessons/README.md': 'lessons', 'theory/README.md': 'theory' }[file]
+  const folder = { 'basics/README.md': 'basics', 'lessons/README.md': 'lessons', 'theory/README.md': 'theory' }[file]
   if (folder) return text.replace(/(\n\|.*)+\n/, `\n<Gallery folder="${folder}" />\n`)
   const role = { 'interview/ai-engineer-prep.md': 'AI engineer', 'interview/ml-engineer-prep.md': 'ML engineer' }[file]
   if (role) return text.replace('## Can you explain these?', `**Quicker:** [the job prep tool](site:/prep) finds your weakest topics and runs the questions for you.\n\n## Can you explain these?`)
@@ -111,11 +118,42 @@ function decorate(file, text) {
   return text
 }
 
+// A task becomes an editor. Its answer stays below, as a fold-out.
+function addTasks(file, text) {
+  findTasks(text).forEach(({ whole, title, mode, starter, goal, more }, i) => {
+    const spec = encodeURIComponent(JSON.stringify({ mode, starter, goal }))
+    const prompt = whole.slice(whole.indexOf('\n'), whole.indexOf('```'))
+    text = text.replace(whole, () => `### Your turn: ${title}\n${prompt}\n<Task id="${path.basename(file, '.md')}-${i + 1}" spec="${spec}" />\n\n${more}`)
+  })
+  return text
+}
+
+// One page for each week, where the steps are shown one at a time.
+const weekSources = {}
+function writeWeeks() {
+  fs.mkdirSync(path.join(out, 'week'), { recursive: true })
+  for (const file of fs.readdirSync(path.join(repo, 'roadmap')).filter((f) => /^phase-/.test(f))) {
+    for (const [, n, title] of fs.readFileSync(path.join(repo, 'roadmap', file), 'utf8').matchAll(/^## Week (\d+): (.+)$/gm)) {
+      weekSources[`week/${n}.md`] = `roadmap/${file}`
+      fs.writeFileSync(path.join(out, `week/${n}.md`), `---
+layout: page
+title: "Week ${n}: ${title}"
+description: "Week ${n} of 36, one step at a time: what to do, how to do it, and when it is done."
+sidebar: false
+aside: false
+---
+
+<Week :n="${n}" />
+`)
+    }
+  }
+}
+
 fs.rmSync(out, { recursive: true, force: true })
 for (const [from, to] of pages) {
   if (from === 'README.md') continue
   let inCode = false
-  const text = decorate(from, fs.readFileSync(path.join(repo, from), 'utf8')).split('\n').map((line) => {
+  const text = addTasks(from, decorate(from, fs.readFileSync(path.join(repo, from), 'utf8'))).split('\n').map((line) => {
     if (/^\s*```/.test(line)) inCode = !inCode
     return inCode ? line : enrich(toExercise(line)).replace(/\]\(([^)\s]+)\)/g, (_, href) => `](${rewrite(href, from)})`)
   }).join('\n')
@@ -127,9 +165,10 @@ for (const [from, to] of pages) {
 fs.cpSync(path.join(site, 'custom'), out, { recursive: true })
 fs.cpSync(path.join(site, 'public'), path.join(out, 'public'), { recursive: true })
 writeExercises()
+writeWeeks()
 for (const file of fs.readdirSync(path.join(repo, 'figures')).filter((f) => f.endsWith('.svg'))) {
   fs.mkdirSync(path.join(out, 'public/figures'), { recursive: true })
   fs.copyFileSync(path.join(repo, 'figures', file), path.join(out, 'public/figures', file))
 }
-fs.writeFileSync(path.join(out, 'sources.json'), JSON.stringify(Object.fromEntries([...pages].map(([a, b]) => [b, a]))))
+fs.writeFileSync(path.join(out, 'sources.json'), JSON.stringify({ ...Object.fromEntries([...pages].map(([a, b]) => [b, a])), ...weekSources }))
 console.log(`${pages.size - 1} pages copied`)
