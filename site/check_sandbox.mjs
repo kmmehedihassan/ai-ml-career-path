@@ -4,6 +4,7 @@ import path from 'node:path'
 import { loadPyodide, version } from 'pyodide'
 import { EXAMPLES } from './.vitepress/theme/examples.js'
 import { PUZZLES } from './.vitepress/theme/puzzles.js'
+import { clean, findTasks, sqlText } from './tasks.mjs'
 
 const site = import.meta.dirname
 const theme = path.join(site, '.vitepress/theme')
@@ -17,10 +18,10 @@ fs.mkdirSync(packageCacheDir, { recursive: true })
 const python = await loadPyodide({ packageCacheDir, packageBaseUrl: `https://cdn.jsdelivr.net/pyodide/v${version}/full/`, stdout: () => {} })
 python.runPython(fs.readFileSync(path.join(theme, 'sandbox.py'), 'utf8'))
 
-async function run(code, earlier = '', answers = []) {
+async function run(code, earlier = '', answers = [], shell = false) {
   await python.loadPackagesFromImports(`${code}\n${earlier}`, { messageCallback: () => {} })
   let printed = ''
-  const result = JSON.parse(python.globals.get('run_program')(code, earlier, JSON.stringify(answers), 1, (text) => { printed += text }))
+  const result = JSON.parse(python.globals.get('run_program')(code, earlier, JSON.stringify(answers), 1, (text) => { printed += text }, false, shell))
   return { ...result, printed }
 }
 const sql = (code) => JSON.parse(python.globals.get('run_sql')(code))
@@ -44,13 +45,43 @@ for (const folder of ['lessons', 'theory', 'interview']) {
       }
       const shell = isShell(block)
       const code = shell ? plain(block) : block
-      const { error, needs_input, printed } = await run(code, shell ? earlier : '')
+      const { error, needs_input, printed } = await run(code, shell ? earlier : '', [], shell)
       const expected = lines(block.split('\n').filter((l) => !isCode(l)).join('\n'))
       if (error) problems.push(`${where}\n${error.text}`)
       else if (needs_input) problems.push(`${where}\nasks a question`)
       else if (shell && lines(printed) !== expected) problems.push(`${where}\nexpected:\n${expected}\nprinted:\n${lines(printed)}`)
       if (shell) earlier += `${code}\n`
     }
+  }
+}
+// The basics use plain programs, with what they print in a text block below.
+async function shown(mode, code) {
+  if (mode === 'sql') {
+    const { error, tables } = sql(code)
+    return error ? { error } : { printed: sqlText(tables) }
+  }
+  return run(code, '', ['Mina', '20', '5'])
+}
+for (const file of fs.readdirSync(path.join(repo, 'basics')).filter((f) => /^\d/.test(f)).sort()) {
+  let text = fs.readFileSync(path.join(repo, 'basics', file), 'utf8')
+  const tasks = findTasks(text)
+  if (tasks.length !== (text.match(/^### Your turn:/gm) || []).length) problems.push(`basics/${file}: a task is not complete`)
+  for (const task of tasks) {
+    count++
+    text = text.replace(task.whole, '')
+    const where = `basics/${file}, ${task.title}`
+    const answer = await shown(task.mode, task.answer)
+    if (answer.error || clean(answer.printed) !== clean(task.goal)) problems.push(`${where}: the answer gives\n${answer.error?.text ?? answer.printed}\nand not\n${task.goal}`)
+    const start = await shown(task.mode, task.starter)
+    if (!start.error && clean(start.printed) === clean(task.goal)) problems.push(`${where}: is solved already`)
+  }
+  for (const [, info, code, goal] of text.matchAll(/^```(python|sql|python error)\n([\s\S]*?)^```\n+(?:It prints:\n+)?(?:```text\n([\s\S]*?)^```)?/gm)) {
+    count++
+    const { error, printed, needs_input } = await shown(info, code)
+    const where = `basics/${file}: ${code.split('\n')[0]}`
+    if (Boolean(error) !== (info === 'python error')) problems.push(`${where}\n${error?.text ?? 'should stop with an error'}`)
+    else if (needs_input) problems.push(`${where}\nasks too many questions`)
+    else if (goal !== undefined && clean(printed) !== clean(goal)) problems.push(`${where}\nexpected:\n${goal}\nprinted:\n${printed}`)
   }
 }
 for (const example of EXAMPLES) {
@@ -74,5 +105,5 @@ for (const puzzle of PUZZLES) {
   if (new Set(puzzle.options).size !== 4) problems.push(`puzzle ${puzzle.id}: needs four different options`)
 }
 
-console.log(problems.length ? problems.join('\n\n') : `All ${count} code blocks, examples and puzzles run in the sandbox`)
+console.log(problems.length ? problems.join('\n\n') : `All ${count} code blocks, tasks, examples and puzzles run in the sandbox`)
 process.exit(problems.length ? 1 : 0)
