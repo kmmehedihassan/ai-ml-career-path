@@ -14,6 +14,7 @@ const CHECKS = ['The answer was in my first two sentences', 'I gave an example o
 const INTRO = { text: 'Tell me about yourself.', q: 'Tell me about yourself.', seconds: 90, topic: 'Introduction',
   a: `<p>Present, then past, then why here, in under 90 seconds. End with this job. <a href="${withBase('/interview/07-behavioural#your-one-minute-introduction')}">See an example</a>.</p>` }
 
+const ready = ref(false)        // a choice made before the page is awake would be lost, so wait
 const role = ref('ai')
 const size = ref(5)
 const aloud = ref(true)
@@ -139,6 +140,7 @@ const day = (ms) => new Date(ms).toLocaleDateString('en', { day: 'numeric', mont
 onMounted(() => {
   history.value = read('mock:history', [])
   role.value = read('prep', null)?.role || 'ai'
+  ready.value = true
 })
 onBeforeUnmount(release)
 </script>
@@ -146,19 +148,19 @@ onBeforeUnmount(release)
 <template>
   <div class="mock">
     <form v-if="stage === 'setup'" class="finder mock-setup" @submit.prevent="begin">
-      <fieldset>
+      <fieldset :disabled="!ready">
         <legend>Which job?</legend>
         <label v-for="(r, id) in data.roles" :key="id"><input v-model="role" type="radio" name="mock-role" :value="id"><span>{{ r.name }}</span></label>
       </fieldset>
-      <fieldset>
+      <fieldset :disabled="!ready">
         <legend>How long?</legend>
         <label v-for="[n, name] in SIZES" :key="n"><input v-model.number="size" type="radio" name="mock-size" :value="n"><span>{{ name }}</span></label>
       </fieldset>
       <div class="mock-options">
-        <label><input v-model="aloud" type="checkbox"> Read the questions aloud</label>
-        <label><input v-model="record" type="checkbox"> Record my answers, so I can listen back</label>
+        <label><input v-model="aloud" type="checkbox" :disabled="!ready"> Read the questions aloud</label>
+        <label><input v-model="record" type="checkbox" :disabled="!ready"> Record my answers, so I can listen back</label>
         <p>Recordings stay on your device, and each one is deleted when you move to the next question.</p>
-        <button type="submit" class="solid">Start the interview</button>
+        <button type="submit" class="solid" :disabled="!ready">Start the interview</button>
       </div>
     </form>
 

@@ -9,6 +9,7 @@ import { read, write } from './store.js'
 import Doel from './Doel.vue'
 
 const ROUND = 5
+const ready = ref(false)        // a choice made before the page is awake would be lost, so wait
 const level = ref('easy')
 const solved = ref({})        // id -> true or false, for the last guess
 const round = ref([])
@@ -62,6 +63,7 @@ function watchIt() {
 }
 
 onMounted(() => {
+  ready.value = true
   solved.value = read('puzzles', {})
   level.value = data.levels.find(([id]) => count(id) < size(id))?.[0] || 'tricky'
   start()
@@ -72,7 +74,7 @@ onMounted(() => {
   <div class="predict">
     <div class="finder predict-levels">
       <div class="finder-row" role="radiogroup" aria-label="Level">
-        <label v-for="[id, name] in data.levels" :key="id"><input v-model="level" type="radio" name="level" :value="id" @change="start"><span>{{ name }} {{ count(id) }}/{{ size(id) }}</span></label>
+        <label v-for="[id, name] in data.levels" :key="id"><input v-model="level" type="radio" name="level" :disabled="!ready" :value="id" @change="start"><span>{{ name }} {{ count(id) }}/{{ size(id) }}</span></label>
       </div>
     </div>
 

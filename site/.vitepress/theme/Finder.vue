@@ -57,15 +57,15 @@ onMounted(() => {
 
 <template>
   <form class="finder" aria-label="Find where to start" @change="save" @submit.prevent>
-    <fieldset>
+    <fieldset :disabled="!now">
       <legend>Where are you now?</legend>
       <label v-for="[id, text] in levels" :key="id"><input v-model="code" type="radio" name="code" :value="id"><span>{{ text }}</span></label>
     </fieldset>
-    <fieldset>
+    <fieldset :disabled="!now">
       <legend>What do you want to do?</legend>
       <label v-for="[id, text] in goals" :key="id"><input v-model="goal" type="radio" name="goal" :value="id"><span>{{ text }}</span></label>
     </fieldset>
-    <fieldset>
+    <fieldset :disabled="!now">
       <legend>Hours you can study each week</legend>
       <label v-for="h in [5, 10, 15, 20]" :key="h"><input v-model.number="hours" type="radio" name="hours" :value="h"><span>{{ h }}</span></label>
     </fieldset>

@@ -6,6 +6,7 @@ import { read, write } from './store.js'
 import Quiz from './Quiz.vue'
 
 const LEVELS = ['Not yet', 'Roughly', 'Yes, out loud']
+const ready = ref(false)        // a choice made before the page is awake would be lost, so wait
 const role = ref('ai')
 const days = ref(7)
 const rated = ref({ ai: {}, ml: {} })    // skill title -> 0, 1 or 2
@@ -35,6 +36,7 @@ function tick(step) {
 }
 
 onMounted(() => {
+  ready.value = true
   const saved = read('prep', null)
   if (saved) { role.value = saved.role; days.value = saved.days; rated.value = { ai: {}, ml: {}, ...saved.rated } }
   checked.value = Object.fromEntries(Object.values(data.roles).map((r) => [r.page, read(`checks:${r.page}`, [])]))
@@ -44,11 +46,11 @@ onMounted(() => {
 <template>
   <div class="prep">
     <form class="finder prep-choice" aria-label="Your interview" @change="save" @submit.prevent>
-      <fieldset>
+      <fieldset :disabled="!ready">
         <legend>Which job?</legend>
         <label v-for="(r, id) in data.roles" :key="id"><input v-model="role" type="radio" name="role" :value="id"><span>{{ r.name }}</span></label>
       </fieldset>
-      <fieldset>
+      <fieldset :disabled="!ready">
         <legend>Days until the interview</legend>
         <label v-for="d in [3, 7, 14]" :key="d"><input v-model.number="days" type="radio" name="days" :value="d"><span>{{ d }}</span></label>
       </fieldset>
@@ -65,7 +67,7 @@ onMounted(() => {
         <div><strong v-html="s.title" /><span v-html="s.rest" /></div>
         <div class="finder-row" role="radiogroup" :aria-label="s.title">
           <label v-for="(text, level) in LEVELS" :key="text">
-            <input type="radio" :name="role + s.title" :checked="s.level === level" @change="rate(s.title, level)"><span>{{ text }}</span>
+            <input type="radio" :name="role + s.title" :disabled="!ready" :checked="s.level === level" @change="rate(s.title, level)"><span>{{ text }}</span>
           </label>
         </div>
       </li>
