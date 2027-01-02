@@ -144,4 +144,4 @@ Under an hour is a good first goal.
 
 </details>
 
-**Back to:** [all basics](README.md)
+**Next:** [A page for your model](22-a-page-for-your-model.md)
