@@ -2,11 +2,11 @@
 
 **English** | [বাংলা](README.bn.md)
 
-**Read it on the website:** [kmmehedihassan.github.io/ai-ml-career-path](https://kmmehedihassan.github.io/ai-ml-career-path/), with search, a quiz and a week-by-week tracker. The [Today page](https://kmmehedihassan.github.io/ai-ml-career-path/today) gives you three small things a day, and a mango tree that grows when you practise.
+**Read it on the website:** [kmmehedihassan.github.io/ai-ml-career-path](https://kmmehedihassan.github.io/ai-ml-career-path/), where you see one step at a time, run the code in the page and get your tasks checked. The [Today page](https://kmmehedihassan.github.io/ai-ml-career-path/today) gives you three small things a day, and a mango tree that grows when you practise.
 
-A free path from "I can use a computer" to "I can pass an AI or ML engineering interview". It has a 36-week roadmap, 15 short lessons, 18 simple theory pages, 20 auto-graded coding exercises, 4 runnable example projects, a career guide and 124 interview questions with answers.
+A free path from "I can use a computer" to "I can pass an AI or ML engineering interview". It has a 36-week roadmap with clear steps, 21 lessons on the basics, 15 deeper lessons, 18 simple theory pages, 20 auto-graded coding exercises, 4 runnable example projects, a career guide and 124 interview questions with answers.
 
-You don't need a paid course, a GPU or a maths degree to start. You do need about 10 hours a week and the patience to get stuck often.
+Everything you need is here, so you don't need another course, a GPU or a maths degree to start. You do need about 10 hours a week and the patience to get stuck often.
 
 ## Start here
 
@@ -28,6 +28,7 @@ You don't need a paid course, a GPU or a maths degree to start. You do need abou
 | Folder | What it gives you |
 | --- | --- |
 | [`roadmap/`](roadmap/README.md) | The plan with daily steps for all 36 weeks, [project briefs](roadmap/projects.md), [free resources](roadmap/resources.md) and [study habits](roadmap/study-habits.md) |
+| [`basics/`](basics/README.md) | Python, Git, SQL, pandas, scikit-learn, PyTorch, APIs and Docker **from zero**, with tasks that check themselves |
 | [`lessons/`](lessons/README.md) | Gradient descent, attention, RAG and more, worked by hand with small numbers |
 | [`career/`](career/roles.md) | Roles explained, how careers grow, and how to get a first job |
 | [`theory/`](theory/README.md) | The ideas behind ML and AI in plain words: one everyday picture and one worked example each |

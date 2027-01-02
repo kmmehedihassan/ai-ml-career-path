@@ -33,6 +33,19 @@ The blue line is what you can really do. The red line is how it feels. They are 
 
 When you reach a dip, don't change the plan. Slow down and keep going.
 
+## How a step looks
+
+Every week is a short list of steps, and each step has the same four parts:
+
+| Part | Example from week 1 |
+| --- | --- |
+| **What** to do, and how long it takes | Learn, 1 hour: [Your first program](basics/01-your-first-program.md) |
+| **How** to do it | Press Try it under each example, run it, and change one thing |
+| **Done when** you can do this | Both tasks are solved |
+| **Kind** | Learn, Practise, Build, Explain, or Apply |
+
+On the [website](https://kmmehedihassan.github.io/ai-ml-career-path/) you see one step at a time, with a button that opens it and a button for the next one. So you never have to wonder what comes now.
+
 ## What depends on what
 
 You don't need everything before you start the next thing. Follow the arrows.
@@ -62,7 +75,7 @@ Evaluation feeds into everything after it. It is the skill that most beginners s
 
 ![Bar chart of a ten-hour week: 4 hours learning, 5 hours building, 1 hour explaining](figures/study-week.svg)
 
-1. **Learn (4 hours).** Watch or read **one** resource. Keep a pencil in your hand.
+1. **Learn (4 hours).** Read the week's lessons here, and run every example. Keep a pencil in your hand.
 2. **Build (5 hours).** Close it, and make the thing yourself.
 3. **Explain (1 hour).** Write five lines as if to a friend. Where you get stuck is what to review.
 
