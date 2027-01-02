@@ -18,6 +18,7 @@ import Home from './Home.vue'
 import Layout from './Layout.vue'
 import LessonStart from './LessonStart.vue'
 import Mock from './Mock.vue'
+import Movie from './Movie.vue'
 import Offline from './Offline.vue'
 import Part from './Part.vue'
 import Play from './Play.vue'
@@ -66,7 +67,7 @@ export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app }) {
-    for (const [name, component] of Object.entries({ Account, Cv, Diagram, Exercise, ExerciseList, Fig, Finder, Gallery, Guess, Home, LessonStart, Mock, Offline, Part, Play, Predict, Prep, Quiz, Sandbox, SelfCheck, Task, Today, Week, WithAccount })) app.component(name, component)
+    for (const [name, component] of Object.entries({ Account, Cv, Diagram, Exercise, ExerciseList, Fig, Finder, Gallery, Guess, Home, LessonStart, Mock, Movie, Offline, Part, Play, Predict, Prep, Quiz, Sandbox, SelfCheck, Task, Today, Week, WithAccount })) app.component(name, component)
     if (!import.meta.env.SSR) startAccount()
   },
   setup() {

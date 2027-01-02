@@ -67,7 +67,7 @@ source: ${GITHUB}/blob/main/exercises/starter/${e.name}.py
 
 function rewrite(href, from) {
   if (href.startsWith('site:')) return href.slice(5)
-  const own = href.match(/\/ai-ml-career-path\/((?:today|sandbox|predict|mock|offline|play|quiz|prep|cv|account|privacy)(?:#.+)?)$/)
+  const own = href.match(/\/ai-ml-career-path\/((?:today|sandbox|predict|mock|offline|play|quiz|prep|cv|watch|account|privacy)(?:#.+)?)$/)
   if (own && href.startsWith(SITE) && from !== 'PROGRESS.md') return `/${own[1]}`
   if (/^(https?:|mailto:|#)/.test(href)) return href
   const [target, hash] = href.split('#')
@@ -93,6 +93,8 @@ function enrich(line) {
   if (figure) return `${figure[1]}<Fig name="${figure[3]}" ratio="${ratio(figure[3])}" alt="${figure[2].replace(/"/g, '&quot;')}" />`
   const demo = line.match(/^\*\*Play with it:\*\* \[(.+)\]\(\S+\/play#([\w-]+)\)$/)
   if (demo) return `<Play name="${demo[2]}" title="${demo[1]}" />`
+  const movie = line.match(/^\*\*Watch it move:\*\* \[(.+)\]\(\S+\/watch#([\w-]+)\)$/)
+  if (movie) return `<Movie name="${movie[2]}" title="${movie[1]}" />`
   return line
 }
 
