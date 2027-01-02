@@ -168,5 +168,6 @@ export default defineConfig({
     }
     fs.writeFileSync(path.join(outDir, 'offline.json'), JSON.stringify({ build: hash.digest('hex').slice(0, 12), bytes, files: files.map((f) => f.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')) }))
   },
-  vite: { worker: { format: 'es' }, build: { chunkSizeWarningLimit: 2000 } },
+  // Whose site is this? GitHub tells us when it builds. See theme/account-config.js.
+  vite: { define: { __OWNER__: JSON.stringify(process.env.GITHUB_REPOSITORY_OWNER || 'kmmehedihassan') }, worker: { format: 'es' }, build: { chunkSizeWarningLimit: 2000 } },
 })
