@@ -9,8 +9,8 @@ Start applying in week 31, not in week 36. Early interviews are practice, and re
 **The idea:** one real user teaches you more than a thousand rows of data.
 
 - [ ] **Learn, 1 h:** [Which role fits you?](../career/roles.md)
-  - **How:** Read all five, and then three real job posts for the one you like
-  - **Done when:** you chose **one** target
+  - **How:** Choose one. Then paste three real job posts into part 3 of the [CV tool](https://kmmehedihassan.github.io/ai-ml-career-path/cv), and see what you miss
+  - **Done when:** you chose **one** target, and know your two biggest gaps
 - [ ] **Practise, 2 h:** Talk to two people about a boring task in their work
   - **How:** Ask "How did you do it last time?" and not "Would you use an app for this?"
   - **Done when:** one of them showed you the task
@@ -21,7 +21,7 @@ Start applying in week 31, not in week 36. Early interviews are practice, and re
   - **How:** A script or a form is fine. It may be ugly
   - **Done when:** it does the task once
 - [ ] **Apply, 2 h:** Write your [CV](../templates/cv.md), and send two applications
-  - **How:** One page. Each line says what you built and what it changed
+  - **How:** One page. Repair each line in part 2 of the [CV tool](https://kmmehedihassan.github.io/ai-ml-career-path/cv)
   - **Done when:** two are sent, and written in your [application tracker](../templates/application-tracker.csv)
 
 **Move on when:** a real person has said "yes, I would use that".
@@ -30,7 +30,10 @@ Start applying in week 31, not in week 36. Early interviews are practice, and re
 
 **The idea:** ugly and used beats beautiful and unfinished.
 
-- [ ] **Build, 7 h:** Finish a version your user can try
+- [ ] **Learn, 2 h:** [A page for your model](../basics/22-a-page-for-your-model.md)
+  - **How:** Run the [chat page example](../examples/chat_page/README.md) first, and break it on purpose
+  - **Done when:** the page says something useful when the server is off
+- [ ] **Build, 5 h:** Finish a version your user can try
   - **How:** Each day ask: what is the smallest thing that is still missing? Do only that
   - **Done when:** it works on their device, and not only on yours
 - [ ] **Practise, 1 h:** Watch them use it, without helping
