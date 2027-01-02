@@ -1,0 +1,19 @@
+rules_version = '2';
+
+// Each person has one document, and nobody else can read or change it.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /progress/{person} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == person;
+      }
+      allow get, delete: if isOwner();
+      allow create, update: if isOwner()
+        && request.resource.data.keys().hasOnly(['data', 'saved'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() <= 900000
+        && request.resource.data.saved == request.time;
+    }
+    // Everything else is closed. No list, no search, no other collections.
+  }
+}

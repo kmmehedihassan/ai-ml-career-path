@@ -11,3 +11,6 @@ site/pages/
 site/.vitepress/cache/
 site/.vitepress/dist/
 market/jobs.json
+firebase-debug.log
+firestore-debug.log
+.firebaserc
