@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask the shop</title>
+  <style>
+    body { max-width: 560px; margin: 40px auto; padding: 0 16px; font: 17px/1.6 system-ui, sans-serif; }
+    #messages { min-height: 200px; }
+    #messages p { padding: 10px 14px; border-radius: 12px; background: #eef3fc; white-space: pre-wrap; }
+    #messages .me { margin-left: 20%; background: #1d3fa8; color: #fff; }
+    #messages .trouble { background: #fde7ea; }
+    form { display: flex; gap: 8px; }
+    input { flex: 1; min-width: 0; padding: 10px; font: inherit; }
+    button { padding: 10px 18px; font: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Ask the shop</h1>
+  <div id="messages" aria-live="polite"></div>
+  <form id="form">
+    <input id="question" aria-label="Your question" placeholder="When are you open?" maxlength="500" required>
+    <button id="send">Send</button>
+  </form>
+  <script type="module" src="chat.js"></script>
+</body>
+</html>
