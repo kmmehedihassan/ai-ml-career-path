@@ -106,6 +106,10 @@ export default {
       topics.push({ name, cards })
     }
     const roles = { ai: prep(inline, 'AI engineer', 'ai-engineer-prep'), ml: prep(inline, 'ML engineer', 'ml-engineer-prep') }
-    return { roles, phases: phases(inline), topics, exercises: JSON.parse(text('exercises.json')), cards: { lessons: cards('lessons'), theory: cards('theory') } }
+    // "Tell me about a failure", with what the interviewer wants to hear.
+    const behaviour = [...text('interview/07-behavioural.md').split('## Common questions')[1].split(/^## /m)[0].matchAll(/^\| (.+?) \| (.+?) \| (.+?) \|$/gm)].slice(1)
+      .filter(([, q]) => !/^-+$/.test(q))
+      .map(([, q, want, avoid]) => ({ text: q, q: inline(q), a: block(`**They want to see:** ${want}\n\n**Avoid:** ${avoid}\n\nTell it as a story: a short situation, then what **you** did, then the result.`) }))
+    return { behaviour, roles, phases: phases(inline), topics, exercises: JSON.parse(text('exercises.json')), cards: { lessons: cards('lessons'), theory: cards('theory') } }
   },
 }

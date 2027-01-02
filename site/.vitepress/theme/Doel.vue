@@ -3,7 +3,7 @@
 import { ref } from 'vue'
 import { lines, pick } from './doel.js'
 
-const props = defineProps({ mood: { type: String, default: 'happy' }, size: { type: Number, default: 120 }, quiet: Boolean, says: String })
+const props = defineProps({ mood: { type: String, default: 'happy' }, size: { type: Number, default: 120 }, quiet: Boolean, tie: Boolean, says: String })
 const emit = defineEmits(['talk'])
 const hop = ref(false)
 let last = ''
@@ -25,6 +25,7 @@ function poke() {
       <path class="doel-light doel-belly" d="M92 62c5 18-6 35-27 35-15 0-23-8-24-16 12 6 38 4 51-19z" />
       <circle class="doel-dark" cx="76" cy="42" r="26" />
       <g class="doel-wing"><path class="doel-feather" d="M28 64c8-15 32-14 39 2-5 18-29 21-39-2z" /><path class="doel-light" d="M35 69c8 4 18 5 26 1-5 7-18 9-26-1z" /></g>
+      <g v-if="tie" class="doel-tie"><path d="M84 63h9l2 5-4 4h-5l-4-4z" /><path d="M86 72h5l5 15-7 7-7-7z" /></g>
       <circle class="doel-cheek" cx="72" cy="52" r="5" />
       <g v-if="mood === 'sleep'" class="doel-line"><path d="M77 40c3 4 9 4 12 0" /></g>
       <g v-else-if="mood === 'cheer'" class="doel-line"><path d="M77 42c3-6 9-6 12 0" /></g>
