@@ -26,26 +26,17 @@ Still unsure? Don't wait to decide. Weeks 1 to 20 of the [roadmap](../roadmap/RE
 
 ## What employers ask for
 
-One analysis of 3,449 AI engineer postings on a single job board (May 2026) found these mentioned most:
+Counted from open jobs at the start of January 2027: 332 for AI engineers, and 227 for ML engineers.
 
-| Skill | Share of postings |
-| --- | --- |
-| Python | 71% |
-| LLMs | 66% |
-| RAG | 40% |
-| Machine learning | 38% |
-| AWS | 37% |
-| APIs | 33% |
-| CI/CD | 24% |
-| PyTorch | 23% |
-| SQL | 19% |
-| Docker | 18% |
+![How often each skill is mentioned. AI engineer posts lead in agents, APIs and web code. ML engineer posts lead in Python, and in PyTorch or TensorFlow](../figures/market-skills.svg)
 
-![Bar chart of the skills in the table above](../figures/skills-in-job-posts.svg)
+- **Both** must keep a system working in production, and prove its quality with evaluation.
+- **An AI engineer** builds software around a model: APIs 66%, web code 45%, PyTorch only 5%.
+- **An ML engineer** builds the model: PyTorch or TensorFlow 47%, and a degree is mentioned twice as often.
 
-Source: [InterviewStack.io posting analysis](https://dev.to/gnana_6392e836fd500a957dc/ai-engineer-skills-companies-want-in-2026-3449-posting-analysis-5f9l). It covers one board, so treat it as a hint and not the whole market.
+**The uncomfortable part:** only about one title in 25 is for juniors. So don't search for "junior AI engineer" alone. See the side doors below.
 
-**The uncomfortable part:** only 6% of those postings were entry level. So don't search for "junior AI engineer" alone. See the side doors below.
+[What the market asks for](market.md) has all the numbers, what they can't tell you, and what it looks like from Bangladesh.
 
 ## Side doors into the field
 
@@ -72,4 +63,4 @@ From senior onward there are two ladders: technical (staff) and people (manager)
 
 **On pay:** figures differ hugely by country, company and year, so this guide doesn't quote any. Check recent postings and salary sites for your own city and for the remote market you are targeting.
 
-Next: [the roadmap](../roadmap/README.md) or [getting hired](getting-hired.md).
+Next: [the roadmap](../roadmap/README.md), or [eight pieces of work that make your CV stronger](cv-works.md).
