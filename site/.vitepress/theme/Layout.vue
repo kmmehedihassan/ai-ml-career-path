@@ -5,6 +5,7 @@ import { useData, withBase } from 'vitepress'
 import CodeDrawer from './CodeDrawer.vue'
 import Doel from './Doel.vue'
 import Focus from './Focus.vue'
+import StepBar from './StepBar.vue'
 
 const { page } = useData()
 const report = computed(() => 'https://github.com/kmmehedihassan/ai-ml-career-path/issues/new?' + new URLSearchParams({ template: 'confusing.md', title: `Unclear: ${page.value.title}` }))
@@ -12,6 +13,8 @@ const report = computed(() => 'https://github.com/kmmehedihassan/ai-ml-career-pa
 
 <template>
   <DefaultTheme.Layout>
+    <template #doc-before><StepBar /></template>
+    <template #doc-footer-before><StepBar end /></template>
     <template #doc-after>
       <p v-if="page.relativePath" class="unclear">Something unclear on this page? <a :href="report" target="_blank" rel="noopener">Tell us which part</a>. বাংলাতেও লিখতে পারেন। You need a free GitHub account.</p>
     </template>
