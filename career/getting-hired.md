@@ -14,7 +14,7 @@ Certificates answer none of these well. Projects, clear writing and a good conve
 
 ## Your portfolio
 
-Three projects are enough if each one is finished. Choose from the [project briefs](../roadmap/projects.md): one classic ML, one LLM system, and one capstone that solves a real person's problem.
+Three projects are enough if each one is finished. Choose from [eight pieces of work](cv-works.md), which are matched to what job posts ask for. Not sure which? The [CV tool](https://kmmehedihassan.github.io/ai-ml-career-path/cv) picks three for you.
 
 Each project's README should answer these, in this order ([template](../templates/project-readme.md)):
 
@@ -41,6 +41,8 @@ Write bullets as **what you built + how + what changed**:
 | Good knowledge of machine learning | Trained a churn model that reached 0.31 average precision against a 0.12 baseline, and found a leaking column that had inflated earlier results |
 
 The numbers above are examples. Use only your own, and only ones you can explain. Interviewers ask about every line.
+
+Repair your own lines in the [CV tool](https://kmmehedihassan.github.io/ai-ml-career-path/cv). It says what is missing in each one, and compares your CV with a job post.
 
 No paid experience yet? Put projects first, then education. Freelance jobs, open-source fixes, teaching and university research all count.
 
