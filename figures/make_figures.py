@@ -8,6 +8,7 @@ Curves come from real calculations. The few that only illustrate an idea say
 so inside the picture.
 """
 
+import json
 import math
 import sys
 from dataclasses import replace
@@ -148,13 +149,6 @@ def forgetting_curve(ax):
     note(ax, 9.2, 47, "Reviewed on days 1, 7 and 21", weight=600)
     ax.set(ylim=(0, 104), xlim=(0, 30), xlabel="Days", ylabel="Remembered, %", yticks=[0, 50, 100])
     ax.set_title("Each review makes the memory last longer (an illustration)")
-
-
-@figure(7.2, 4.0)
-def skills_in_job_posts(ax):
-    bars(ax, ["Python", "LLMs", "RAG", "Machine learning", "AWS", "APIs", "CI/CD", "PyTorch", "SQL", "Docker"],
-         [71, 66, 40, 38, 37, 33, 24, 23, 19, 18], fmt="{:g}%", height=0.55)
-    ax.set_title("Skills named in 3,449 AI engineer job posts, May 2026")
 
 
 # --------------------------------------------------------------------- lessons
@@ -1254,6 +1248,54 @@ def watch_service(ax):
     for i, (k, v, c) in enumerate([("How many?", "4", "blue"), ("How slow?", "2.4 s", "blue"), ("Errors?", "25%", "red")]):
         box(ax, 49, 16 - i * 6.5, 23, 5.4, "", edge=c)
         note(ax, 51, 18.7 - i * 6.5, k, va="center"), note(ax, 70, 18.7 - i * 6.5, v, c, va="center", ha="right", weight=600, fontsize=14)
+
+
+@figure(7.4, 2.3)
+def page_parts(ax):
+    canvas(ax)
+    for x, w, t, d, c in [(1.5, 17, "The page", "in the visitor's browser", "blue"), (28.5, 17, "Your server", "keeps the key secret", "blue"), (55.5, 17, "The model", "slow, costs money", "rule")]:
+        box(ax, x, 6, w, 11, "", edge=c)
+        note(ax, x + w / 2, 13.2, t, ha="center", va="center", weight=600, fontsize=13), note(ax, x + w / 2, 9.4, d, "soft", ha="center", va="center", fontsize=10.5)
+    for x in (18.9, 45.9):
+        arrow(ax, x, 13.5, x + 9.2, 13.5, "blue"), arrow(ax, x + 9.2, 9.5, x, 9.5, "red")
+    note(ax, 23.5, 18.5, "question", "blue", ha="center", weight=600, fontsize=11), note(ax, 23.5, 3, "word by word", "red", ha="center", weight=600, fontsize=11)
+
+
+# ---------------------------------------------------------------- the job market, from market/results.json
+
+def _market():
+    return json.loads((HERE.parent / "market" / "results.json").read_text(encoding="utf-8"))
+
+
+@figure(8.6, 7.4)
+def market_skills(ax):
+    ai, ml = _market()["ai"]["skills"], _market()["ml"]["skills"]
+    names = [n for n in ai if ai[n] >= 13 or ml[n] >= 20]
+    ys = np.arange(len(names))[::-1]
+    for y, n in zip(ys, names):
+        ax.plot([ai[n], ml[n]], [y, y], color=C["rule"], lw=4, zorder=1, solid_capstyle="round")
+    dots(ax, [ml[n] for n in names], ys, "gold", 80, marker="s")
+    dots(ax, [ai[n] for n in names], ys, "blue", 110)
+    ax.set_yticks(ys, names, color=C["text"])
+    ax.set(xlim=(0, 92), ylim=(-0.8, len(names) + 0.4), xlabel="Share of job posts that mention it, %")
+    ax.grid(axis="x"), ax.grid(False, axis="y")
+    ax.spines["left"].set_visible(False)
+    dots(ax, [50], [len(names) - 0.1], "blue", 110), note(ax, 51.5, len(names) - 0.1, "AI engineer", va="center", weight=600)
+    dots(ax, [70], [len(names) - 0.1], "gold", 80, marker="s"), note(ax, 71.5, len(names) - 0.1, "ML engineer", va="center", weight=600)
+
+
+@figure(7.4, 3.4)
+def market_years(ax):
+    years = {int(k): v for k, v in _market()["ai"]["years"].items()}
+    xs = list(range(1, 11))
+    values = [years.get(x, 0) for x in xs[:-1]] + [sum(v for k, v in years.items() if k >= 10)]
+    ax.bar(xs, values, width=0.62, color=[C["blue"] if x <= 3 else C["rule"] for x in xs])
+    for x, v in zip(xs, values):
+        note(ax, x, v + 1.2, str(v), ha="center", weight=600 if x <= 3 else 400)
+    ax.set_xticks(xs, [*map(str, xs[:-1]), "10+"])
+    ax.set(ylim=(0, max(values) * 1.16), yticks=[], xlabel="Years of experience the post asks for")
+    ax.grid(False)
+    ax.set_title(f"{sum(values[:3])} of {sum(values)} posts that name a number ask for 3 years or less")
 
 
 if __name__ == "__main__":
