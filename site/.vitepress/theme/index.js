@@ -6,6 +6,7 @@ import '@fontsource/hind-siliguri/600.css'
 import '@fontsource/baloo-da-2/600.css'
 import '@fontsource/baloo-da-2/700.css'
 import './style.css'
+import Account from './Account.vue'
 import Cv from './Cv.vue'
 import Diagram from './Diagram.vue'
 import ExerciseList from './ExerciseList.vue'
@@ -23,6 +24,8 @@ import Quiz from './Quiz.vue'
 import Task from './Task.vue'
 import Today from './Today.vue'
 import Week from './Week.vue'
+import WithAccount from './WithAccount.vue'
+import { account, startAccount, watchAccount } from './account.js'
 import { load, practised } from './habit.js'
 import { startOffline } from './offline.js'
 import { read, write } from './store.js'
@@ -59,12 +62,21 @@ export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app }) {
-    for (const [name, component] of Object.entries({ Cv, Diagram, Exercise, ExerciseList, Fig, Finder, Gallery, Home, Mock, Offline, Play, Predict, Prep, Quiz, Sandbox, Task, Today, Week })) app.component(name, component)
+    for (const [name, component] of Object.entries({ Account, Cv, Diagram, Exercise, ExerciseList, Fig, Finder, Gallery, Home, Mock, Offline, Play, Predict, Prep, Quiz, Sandbox, Task, Today, Week, WithAccount })) app.component(name, component)
+    if (!import.meta.env.SSR) startAccount()
   },
   setup() {
     const route = useRoute()
     const run = () => nextTick(() => restoreChecklists(route.data.relativePath))
-    onMounted(() => { load(); run(); startOffline() })
-    watch(() => route.path, run)
+    onMounted(() => {
+      load(); run(); startOffline(); watchAccount()
+      // Another tab ticked something. Without this, a tick here would undo it.
+      addEventListener('storage', (e) => { if (e.key?.startsWith('career-path:')) { load(); run() } })
+    })
+    watch(() => route.path, () => {
+      // A new page is a good moment to show what came from another device.
+      if (account.news) location.reload()
+      else run()
+    })
   },
 }
