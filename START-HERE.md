@@ -75,7 +75,7 @@ Evaluation feeds into everything after it. It is the skill that most beginners s
 
 ![Bar chart of a ten-hour week: 4 hours learning, 5 hours building, 1 hour explaining](figures/study-week.svg)
 
-1. **Learn (4 hours).** Read the week's lessons here, and run every example. Keep a pencil in your hand.
+1. **Learn (4 hours).** Read the week's lessons here. They show one small part at a time. Guess what each example prints before you look, and then run it. Keep a pencil in your hand.
 2. **Build (5 hours).** Close it, and make the thing yourself.
 3. **Explain (1 hour).** Write five lines as if to a friend. Where you get stuck is what to review.
 

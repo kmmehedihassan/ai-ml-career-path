@@ -4,10 +4,13 @@ Twenty-two short lessons on the tools you need, from your first line of Python t
 
 **How to use a lesson**
 
-1. **Read** one small part.
-2. **Run** the example on the [website](https://kmmehedihassan.github.io/ai-ml-career-path/basics/), with the button under it. Change something, and guess what happens.
-3. **Solve** the "Your turn" tasks. The website checks your answer.
-4. **Say** the answers to the three questions at the end out loud.
+1. **Read** one small part. The [website](https://kmmehedihassan.github.io/ai-ml-career-path/basics/) shows one part at a time.
+2. **Guess** what the code prints, and only then look. A wrong guess teaches more than a fast look.
+3. **Run** it with the button under it, and change something.
+4. **Solve** the "Your turn" tasks. The website checks your answer.
+5. **Say** the answers to the three questions at the end out loud. What you missed comes back the next day.
+
+**বাংলায়:** [লেসন ১](bn/01-your-first-program.md), [লেসন ২](bn/02-decisions.md) আর [লেসন ৩](bn/03-loops.md) বাংলায় পড়তে পারেন।
 
 New here? Start with lesson 1. Knew it already? Do only its "Your turn" tasks. If they are easy, go on.
 
