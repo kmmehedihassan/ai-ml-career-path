@@ -23,9 +23,9 @@ const KINDS = [
   ['Explain', 'Say it in your own words. Where you stop is what to review.'],
 ]
 const SHELVES = [
-  ['Learn', [['Basics, from zero', '/basics/', 'Python, Git, SQL, pandas, PyTorch, web'], ['Lessons', '/lessons/', 'The big ideas, worked out by hand'], ['Theory', '/theory/', 'The same ideas as everyday pictures'], ['Free videos and courses', '/roadmap/resources', 'Extra, if you like a second teacher']]],
+  ['Learn', [['Basics, from zero', '/basics/', 'Python, Git, SQL, pandas, PyTorch, web'], ['Lessons', '/lessons/', 'The big ideas, worked out by hand'], ['Theory', '/theory/', 'The same ideas as everyday pictures'], ['Watch how AI works', '/watch', 'Ten short animations'], ['Free videos and courses', '/roadmap/resources', 'Extra, if you like a second teacher']]],
   ['Practise', [['Today', '/today', 'Three small things, and a mango tree'], ['Sandbox', '/sandbox', 'Write and run any Python or SQL'], ['Guess the output', '/predict', '34 puzzles, then watch the code run'], ['Coding exercises', '/exercises/', '20 exercises with tests'], ['Ideas you can move', '/play', 'Seven demos with sliders'], ['Quiz', '/quiz', 'All questions, by topic']]],
-  ['Get the job', [['What the market asks for', '/career/market', '332 open AI engineer jobs, counted'], ['Make your CV stronger', '/cv', 'Your next three works, and better words'], ['Short job prep', '/prep', 'A plan for 3, 7 or 14 days'], ['Mock interview', '/mock', 'Answer out loud, against the clock'], ['Interview questions', '/interview/', '124 questions with answers'], ['Getting hired', '/career/getting-hired', 'CV, portfolio and applications'], ['Use it offline', '/offline', 'Everything on your phone, without internet']]],
+  ['Get the job', [['What the market asks for', '/career/market', '332 open AI engineer jobs, counted'], ['Make your CV stronger', '/cv', 'Your next three works, and better words'], ['Short job prep', '/prep', 'A plan for 3, 7 or 14 days'], ['Mock interview', '/mock', 'Answer out loud, against the clock'], ['Interview questions', '/interview/', '130 questions with answers'], ['Getting hired', '/career/getting-hired', 'CV, portfolio and applications'], ['Use it offline', '/offline', 'Everything on your phone, without internet']]],
 ]
 
 const wide = ref(true)        // on a phone, the long lists start closed

@@ -40,6 +40,7 @@ const sidebar = [
     { text: 'Sandbox', link: '/sandbox' },
     { text: 'Guess the output', link: '/predict' },
     { text: 'Ideas you can move', link: '/play' },
+    { text: 'Watch how AI works', link: '/watch' },
     { text: 'Quiz', link: '/quiz' },
     { text: 'Runnable examples', link: '/examples/' },
     { text: 'First API', link: '/examples/first_api/' },
@@ -47,6 +48,7 @@ const sidebar = [
     { text: 'Mini RAG', link: '/examples/mini_rag/' },
     { text: 'Model API', link: '/examples/model_api/' },
     { text: 'Chat page', link: '/examples/chat_page/' },
+    { text: 'MCP server', link: '/examples/mcp_server/' },
   ] },
   section('Coding exercises', 'exercises'),
   { text: 'Make your CV stronger', link: '/cv' },
@@ -116,11 +118,12 @@ export default defineConfig({
     nav: [
       { text: 'Today', link: '/today' },
       { text: 'My path', link: '/#path', activeMatch: '/week/' },
-      { text: 'Learn', activeMatch: '/(start|roadmap|basics|lessons|theory)', items: [
+      { text: 'Learn', activeMatch: '/(start|roadmap|basics|lessons|theory|watch)', items: [
         { text: 'How it works', link: '/start' },
         { text: 'Basics, from zero', link: '/basics/' },
         { text: 'Lessons', link: '/lessons/' },
         { text: 'Theory', link: '/theory/' },
+        { text: 'Watch how AI works', link: '/watch' },
         { text: 'The plan on one page', link: '/roadmap/' },
       ] },
       { text: 'Practice', activeMatch: '/(sandbox|predict|exercises|play|quiz)', items: [

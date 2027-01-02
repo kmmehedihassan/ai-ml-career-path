@@ -4,7 +4,7 @@
 
 **Read it on the website:** [kmmehedihassan.github.io/ai-ml-career-path](https://kmmehedihassan.github.io/ai-ml-career-path/), where you see one step at a time, run the code in the page and get your tasks checked. The [Today page](https://kmmehedihassan.github.io/ai-ml-career-path/today) gives you three small things a day, and a mango tree that grows when you practise.
 
-A free path from "I can use a computer" to "I can pass an AI or ML engineering interview". It has a 36-week roadmap with clear steps, 22 lessons on the basics, 15 deeper lessons, 18 simple theory pages, 20 auto-graded coding exercises, 5 runnable example projects, a career guide and 124 interview questions with answers.
+A free path from "I can use a computer" to "I can pass an AI or ML engineering interview". It has a 36-week roadmap with clear steps, 22 lessons on the basics, 20 deeper lessons, 18 simple theory pages, 20 auto-graded coding exercises, 6 runnable example projects, a career guide and 130 interview questions with answers.
 
 Everything you need is here, so you don't need another course, a GPU or a maths degree to start. You do need about 10 hours a week and the patience to get stuck often.
 
@@ -33,12 +33,13 @@ Everything you need is here, so you don't need another course, a GPU or a maths 
 | [`career/`](career/roles.md) | Roles explained, [what 332 open AI engineer jobs ask for](career/market.md), [eight works for your CV](career/cv-works.md), and how to get a first job |
 | [CV tool](https://kmmehedihassan.github.io/ai-ml-career-path/cv) | Finds your next three works, repairs your CV lines, and compares you with a job post |
 | [`theory/`](theory/README.md) | The ideas behind ML and AI in plain words: one everyday picture and one worked example each |
+| [Watch how AI works](https://kmmehedihassan.github.io/ai-ml-career-path/watch) | Ten short animations: RAG, agents, MCP, context, batching and more |
 | [Guess the output](https://kmmehedihassan.github.io/ai-ml-career-path/predict) | 34 small puzzles. Guess what the code prints, then watch it run line by line |
 | [Mock interview](https://kmmehedihassan.github.io/ai-ml-career-path/mock) | Hear a question, answer out loud against the clock, and listen to yourself |
 | [Offline](https://kmmehedihassan.github.io/ai-ml-career-path/offline) | Save the whole website on your phone, with Python, and learn without internet |
 | [Sandbox](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox) | Write and run any Python or SQL in your browser. Every code block in the lessons opens there with one click |
 | [`exercises/`](exercises/README.md) | 20 exercises with tests that mark your work. [Do them in your browser](https://kmmehedihassan.github.io/ai-ml-career-path/exercises/), or on your computer |
-| [`examples/`](examples/README.md) | A first API, an honest ML project, a RAG system with evaluation, a model API and a chat page |
+| [`examples/`](examples/README.md) | A first API, an honest ML project, a RAG system with evaluation, a model API, an MCP server and a chat page |
 | [`interview/`](interview/README.md) | Questions with hidden answers, five system designs, a [mock interview kit](interview/11-mock-interviews.md) and behavioural prep |
 | [`login/`](login/README.md) | How accounts work, the rules that protect them, and how to set them up |
 | [`market/`](market/README.md) | The scripts that count the open jobs, so you can repeat it |
