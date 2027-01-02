@@ -23,7 +23,7 @@ TOPICS = {
     "scenarios": "09-scenarios.md",
 }
 # These topics come from the "Check yourself" part of each page.
-PAGE_TOPICS = ("lessons", "theory")
+PAGE_TOPICS = ("basics", "lessons", "theory")
 CHECK = re.compile(
     r"^## Check yourself\n(?P<q>.*?)<details>\s*<summary>Answers</summary>(?P<a>.*?)</details>",
     re.M | re.S,
