@@ -98,6 +98,8 @@ Starting is easy. Coming back is the skill. Open the [Today page](https://kmmehe
 
 ## When you get stuck
 
+**Code does something strange?** Paste it into the [sandbox](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox) and press **Step through**. Watch the line where a variable stops being what you expected.
+
 1. Read the last line of the error out loud.
 2. Make the smallest example that still fails.
 3. Ask an AI assistant to **explain** the error, not to fix it.

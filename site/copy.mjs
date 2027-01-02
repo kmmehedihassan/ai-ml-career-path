@@ -65,7 +65,7 @@ source: ${GITHUB}/blob/main/exercises/starter/${e.name}.py
 
 function rewrite(href, from) {
   if (href.startsWith('site:')) return href.slice(5)
-  const own = href.match(/\/ai-ml-career-path\/((?:today|sandbox)(?:#.+)?)$/)
+  const own = href.match(/\/ai-ml-career-path\/((?:today|sandbox|predict|mock|offline)(?:#.+)?)$/)
   if (own && href.startsWith(SITE) && from !== 'PROGRESS.md') return `/${own[1]}`
   if (/^(https?:|mailto:|#)/.test(href)) return href
   const [target, hash] = href.split('#')
