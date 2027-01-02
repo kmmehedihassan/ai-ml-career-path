@@ -1,5 +1,7 @@
 import fs from 'node:fs'
+import { createHash } from 'node:crypto'
 import path from 'node:path'
+import { gzipSync } from 'node:zlib'
 import { defineConfig } from 'vitepress'
 import taskLists from 'markdown-it-task-lists'
 
@@ -35,6 +37,7 @@ const sidebar = [
   section('Theory', 'theory', ['memory-tricks']),
   { text: 'Practice', collapsed: true, items: [
     { text: 'Sandbox', link: '/sandbox' },
+    { text: 'Guess the output', link: '/predict' },
     { text: 'Ideas you can move', link: '/play' },
     { text: 'Quiz', link: '/quiz' },
     { text: 'Runnable examples', link: '/examples/' },
@@ -45,10 +48,12 @@ const sidebar = [
   ] },
   section('Coding exercises', 'exercises'),
   { text: 'Short job prep', link: '/prep' },
+  { text: 'Mock interview', link: '/mock' },
   section('Interviews', 'interview', ['ai-engineer-prep', 'ml-engineer-prep']),
   section('Career', 'career', ['roles', 'getting-hired']),
   section('Reference and templates', 'reference', ['glossary', 'cheatsheet']),
   { text: 'My progress', link: '/progress' },
+  { text: 'Use it offline', link: '/offline' },
   { text: 'বাংলা', collapsed: true, items: [
     { text: 'শুরু', link: '/bangla' },
     { text: 'প্রথম সাত দিন', link: '/roadmap/bn/first-week' },
@@ -56,8 +61,8 @@ const sidebar = [
   ] },
 ]
 // The career folder has no overview page; templates sit with the reference.
-sidebar[9].items.shift()
-sidebar[10].items.push({ text: 'Templates', link: '/templates/' })
+sidebar[10].items.shift()
+sidebar[11].items.push({ text: 'Templates', link: '/templates/' })
 
 // Make the same heading anchors as GitHub, so shared links work in both places.
 const slugify = (s) =>
@@ -74,6 +79,8 @@ export default defineConfig({
   ignoreDeadLinks: [/^http:\/\/127\.0\.0\.1/],
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/ai-ml-career-path/icon.svg' }],
+    ['link', { rel: 'manifest', href: '/ai-ml-career-path/manifest.webmanifest' }],
+    ['link', { rel: 'apple-touch-icon', href: '/ai-ml-career-path/icon-full.png' }],
     ['meta', { name: 'theme-color', content: '#1d3fa8' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:image', content: URL + 'share.png' }],
@@ -108,14 +115,16 @@ export default defineConfig({
         { text: 'Lessons', link: '/lessons/' },
         { text: 'Theory', link: '/theory/' },
       ] },
-      { text: 'Practice', activeMatch: '/(sandbox|exercises|play|quiz)', items: [
+      { text: 'Practice', activeMatch: '/(sandbox|predict|exercises|play|quiz)', items: [
         { text: 'Sandbox: Python and SQL', link: '/sandbox' },
+        { text: 'Guess the output', link: '/predict' },
         { text: 'Coding exercises', link: '/exercises/' },
         { text: 'Ideas you can move', link: '/play' },
         { text: 'Quiz', link: '/quiz' },
       ] },
-      { text: 'Job prep', activeMatch: '/(prep|interview|career)', items: [
+      { text: 'Job prep', activeMatch: '/(prep|mock|interview|career)', items: [
         { text: 'Short prep: 3 to 14 days', link: '/prep' },
+        { text: 'Mock interview', link: '/mock' },
         { text: 'Interview questions', link: '/interview/' },
         { text: 'Getting hired', link: '/career/getting-hired' },
       ] },
@@ -138,5 +147,19 @@ export default defineConfig({
   // Tell search engines and screen readers which pages are in Bangla.
   transformHtml: (html, id, { pageData }) =>
     pageData.frontmatter.lang === 'bn' ? html.replace('<html lang="en"', '<html lang="bn"') : html,
+  // The list of files for offline use, with the size a visitor would download.
+  buildEnd({ outDir }) {
+    const files = fs.readdirSync(outDir, { recursive: true, withFileTypes: true }).filter((f) => f.isFile())
+      .map((f) => path.relative(outDir, path.join(f.parentPath, f.name)).replaceAll(path.sep, '/'))
+      .filter((f) => !/^(offline\.json|sitemap\.xml|share\.png|sw\.js|hashmap\.json|vp-icons\.css|404\.html|\.nojekyll)$/.test(f)).sort()
+    const hash = createHash('sha256')
+    let bytes = 0
+    for (const f of files) {
+      const body = fs.readFileSync(path.join(outDir, f))
+      hash.update(f).update(body)
+      bytes += gzipSync(body).length
+    }
+    fs.writeFileSync(path.join(outDir, 'offline.json'), JSON.stringify({ build: hash.digest('hex').slice(0, 12), bytes, files: files.map((f) => f.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')) }))
+  },
   vite: { worker: { format: 'es' }, build: { chunkSizeWarningLimit: 2000 } },
 })
