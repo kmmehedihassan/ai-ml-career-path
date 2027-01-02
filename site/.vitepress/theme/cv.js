@@ -9,11 +9,11 @@ export const SKILLS = {
   'Watching it in production': ['Logs, traces and alerts', '/lessons/15-planning-and-tracing'],
   'Clear writing and speaking': ['Something you wrote that helped people', '/career/cv-works#work-8-something-useful-in-public'],
   'Evaluation': ['A test set with scores', '/lessons/10-llm-evaluation'],
-  'Tool calling or MCP': ['A model that calls your functions', '/lessons/15-planning-and-tracing'],
+  'Tool calling or MCP': ['A model that calls your functions', '/lessons/18-mcp'],
   'TypeScript or JavaScript': ['A web page that you built', '/basics/22-a-page-for-your-model'],
   'React or front end': ['A web page that you built', '/basics/22-a-page-for-your-model'],
   'RAG or retrieval': ['Answers from your own documents', '/lessons/09-rag'],
-  'Prompting or context engineering': ['Prompts that you tested and improved', '/lessons/14-calling-an-llm-api'],
+  'Prompting or context engineering': ['Prompts that you tested and improved', '/lessons/16-context-engineering'],
   'Working directly with customers': ['Work for a real person or business', '/career/cv-works#work-6-one-real-customer'],
   'Cost and speed': ['A system you made cheaper or faster', '/theory/13-how-an-llm-is-served'],
   'Cloud': ['Something online, on AWS, Google Cloud or Azure', '/basics/21-going-live'],
@@ -25,7 +25,7 @@ export const SKILLS = {
   'SQL': ['Questions answered with SQL', '/basics/11-sql'],
   'Tests and CI/CD': ['Tests that run on every push', '/basics/18-a-solid-api'],
   'LangChain or LangGraph': ['A project with one of them', '/lessons/11-agents'],
-  'AI coding tools': ['Code written with an assistant, and checked by you', '/sandbox'],
+  'AI coding tools': ['Code written with an assistant, and checked by you', '/lessons/20-ai-coding-tools'],
 }
 
 // The order is the order to do them in. `needs`: it builds on one of these.

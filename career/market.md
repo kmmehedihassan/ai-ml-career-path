@@ -68,8 +68,10 @@ What to do with that:
 
 | If the posts you like ask for | Learn it here | Prove it with |
 | --- | --- | --- |
-| Agents, tools, MCP | [Lesson 11](../lessons/11-agents.md), [lesson 15](../lessons/15-planning-and-tracing.md) | [Work 2](cv-works.md#work-2-an-agent-with-a-brake) |
-| Evaluation, RAG | [Lesson 9](../lessons/09-rag.md), [lesson 10](../lessons/10-llm-evaluation.md) | [Work 1](cv-works.md#work-1-an-assistant-that-can-prove-its-answers) |
+| Agents, tools, MCP | [Lesson 11](../lessons/11-agents.md), [lesson 15](../lessons/15-planning-and-tracing.md), [lesson 18](../lessons/18-mcp.md) | [Work 2](cv-works.md#work-2-an-agent-with-a-brake) |
+| Evaluation, RAG | [Lesson 9](../lessons/09-rag.md), [lesson 10](../lessons/10-llm-evaluation.md), [lesson 17](../lessons/17-better-search.md) | [Work 1](cv-works.md#work-1-an-assistant-that-can-prove-its-answers) |
+| Prompting, context engineering | [Lesson 16](../lessons/16-context-engineering.md) | [Work 2](cv-works.md#work-2-an-agent-with-a-brake) |
+| AI coding tools | [Lesson 20](../lessons/20-ai-coding-tools.md) | A true story about a mistake you caught |
 | Production, APIs, Docker, monitoring | [Basics 18](../basics/18-a-solid-api.md) to 21 | [Work 3](cv-works.md#work-3-a-service-that-stays-up) |
 | TypeScript, React | [Basics 22](../basics/22-a-page-for-your-model.md) | [Work 4](cv-works.md#work-4-a-page-that-people-can-use) |
 | Cost and speed | [How an LLM is served](../theory/13-how-an-llm-is-served.md) | [Work 5](cv-works.md#work-5-half-the-cost-the-same-quality) |
