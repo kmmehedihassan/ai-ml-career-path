@@ -62,7 +62,8 @@ def build(only=""):
                 continue
             fig, axes = plt.subplots(1, panels, figsize=size, **grid)
             draw(axes)
-            fig.tight_layout(w_pad=2.2)
+            if not draw.__code__.co_names[:1] == ("canvas",):
+                fig.tight_layout(w_pad=2.2)
             fig.savefig(HERE / f"{name}{mode}.svg", metadata={"Date": None})
             plt.close(fig)
 
@@ -825,6 +826,434 @@ def bandit(ax):
 def fairness_groups(ax):
     bars(ax, ["Group A", "Group B"], [80, 50], ["blue", "red"], "{:g}%")
     ax.set_title("Good customers who were approved: same model, unequal chances")
+
+
+# ---------------------------------------------------------------- the basics: diagrams
+# One unit is a tenth of an inch, so sizes on the page are easy to guess.
+
+def canvas(ax, title=""):
+    w, h = ax.figure.get_size_inches()
+    plain(ax)
+    ax.set(xlim=(0, w * 10), ylim=(0, h * 10))
+    ax.set_position([0, 0, 1, 1])
+    if title:
+        note(ax, 1.5, h * 10 - 1.2, title, weight=600, fontsize=13, va="top")
+
+
+def box(ax, x, y, w, h, text="", fill="wash", edge="rule", colour="text", size=12, mono=False, **kw):
+    from matplotlib.patches import FancyBboxPatch
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.7",
+                                facecolor=C.get(fill, fill), edgecolor=C[edge], linewidth=1.6, zorder=2))
+    kw.setdefault("linespacing", 1.25)
+    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", color=C[colour], zorder=4,
+            fontsize=size - 1.5 if mono else size, **({"family": "DejaVu Sans Mono"} if mono else {}), **kw)
+
+
+def arrow(ax, x1, y1, x2, y2, colour="soft", bend=0, **kw):
+    ax.annotate("", (x2, y2), (x1, y1), zorder=3, arrowprops=dict(
+        arrowstyle="-|>,head_width=0.28,head_length=0.55", color=C[colour], lw=1.8, shrinkA=0, shrinkB=0,
+        connectionstyle=f"arc3,rad={bend}", **kw))
+
+
+def table(ax, x, y, rows, widths, height=3, marks=(), head=True, size=11):
+    """Draw a small table downwards from (x, y). marks holds (row, column) pairs to light up."""
+    for r, row in enumerate(rows):
+        left = x
+        for c, (value, w) in enumerate(zip(row, widths)):
+            lit = (r, c) in marks or (r, None) in marks
+            ax.add_patch(plt.Rectangle((left, y - height * (r + 1)), w, height, zorder=2, linewidth=1.2, edgecolor=C["rule"],
+                                       facecolor=C["marker"] if lit else C["wash"] if head and r == 0 else C["page"]))
+            note(ax, left + w / 2, y - height * (r + 0.5), value, ha="center", va="center", fontsize=size, zorder=4,
+                 weight=600 if head and r == 0 else 400)
+            left += w
+
+
+@figure(7.2, 2.5)
+def top_to_bottom(ax):
+    canvas(ax)
+    for i, (line, out) in enumerate([('print("Wake up")', "Wake up"), ('print("Drink tea")', "Drink tea"), ('print("Write code")', "Write code")]):
+        y = 17 - i * 7.5
+        box(ax, 7, y, 30, 5.2, line, mono=True)
+        note(ax, 3, y + 2.6, str(i + 1), "soft", va="center", weight=600, fontsize=14)
+        arrow(ax, 38.5, y + 2.6, 46, y + 2.6)
+        box(ax, 47.5, y, 20, 5.2, out, fill="marker", edge="marker")
+        if i < 2:
+            arrow(ax, 22, y - 0.2, 22, y - 2.1, "red")
+
+
+@figure(7.2, 2.3)
+def variable_boxes(ax):
+    canvas(ax)
+    for x, name, value in [(5, "name", '"Mina"'), (28, "age", "20"), (51, "city", '"Khulna"')]:
+        ax.add_patch(plt.Polygon([(x, 12), (x - 2, 15.5), (x + 18, 15.5), (x + 16, 12)], closed=True, facecolor=C["wash"], edgecolor=C["blue"], lw=1.6, zorder=2))
+        box(ax, x, 2, 16, 10, "", edge="blue")
+        box(ax, x + 2.5, 3.2, 11, 3.6, name, fill="marker", edge="marker", size=12, weight=600)
+        note(ax, x + 8, 19, value, ha="center", va="center", fontsize=14)
+        arrow(ax, x + 8, 17.4, x + 8, 9, "red")
+
+
+@figure(7.2, 2.9)
+def if_branch(ax):
+    canvas(ax)
+    box(ax, 2, 11, 15, 7, "mark = 64", mono=True)
+    ax.add_patch(plt.Polygon([(23, 14.5), (32, 21), (41, 14.5), (32, 8)], closed=True, facecolor=C["marker"], edgecolor=C["marker"], zorder=2))
+    note(ax, 32, 14.5, "mark >= 50 ?", ha="center", va="center", zorder=4, weight=600)
+    arrow(ax, 17.5, 14.5, 22.6, 14.5)
+    box(ax, 46, 20, 14, 6, "Passed", edge="blue")
+    box(ax, 46, 3, 14, 6, "Try again", edge="red")
+    arrow(ax, 32, 21.5, 45.5, 23, "blue", -0.25)
+    arrow(ax, 32, 7.5, 45.5, 6, "red", 0.25)
+    note(ax, 34.5, 25, "True", "blue", weight=600), note(ax, 34, 2.4, "False", "red", weight=600)
+    box(ax, 62, 11.5, 9, 6, "The end", size=11)
+    arrow(ax, 60.5, 23, 66.5, 18, "soft", -0.3), arrow(ax, 60.5, 6, 66.5, 11, "soft", 0.3)
+
+
+@figure(7.2, 2.9)
+def loop_circle(ax):
+    canvas(ax)
+    for i, f in enumerate(["mango", "banana", "lychee"]):
+        box(ax, 2, 19 - i * 7, 13, 5, f, fill="marker" if i == 1 else "wash", edge="marker" if i == 1 else "rule")
+    arrow(ax, 15.8, 14.5, 23, 14.5)
+    box(ax, 24, 11.5, 17, 6, "take the next one")
+    box(ax, 48, 11.5, 21, 6, "run the lines inside", edge="blue")
+    arrow(ax, 41.5, 16, 47.5, 16, "blue")
+    arrow(ax, 58, 18, 33, 18, "red", 0.35)
+    note(ax, 45.5, 24.2, "go back", "red", ha="center", weight=600)
+    arrow(ax, 32.5, 11, 32.5, 6.2)
+    box(ax, 23, 1, 19, 5, "none left: go on")
+
+
+@figure(7.2, 2.2)
+def function_machine(ax):
+    canvas(ax)
+    for y, v, n in [(13, "4", "width"), (4, "3", "height")]:
+        box(ax, 7, y, 6, 5, v, fill="marker", edge="marker", size=15, weight=600)
+        note(ax, 15, y + 2.5, n, "soft", va="center")
+        arrow(ax, 20.5, y + 2.5, 27, 12.5 if y > 8 else 9.5)
+    box(ax, 28, 4, 20, 14, "", edge="blue")
+    note(ax, 38, 14, "area", "blue", ha="center", va="center", weight=600, fontsize=15)
+    note(ax, 38, 8.8, "width * height", ha="center", va="center", family="DejaVu Sans Mono", fontsize=10.5)
+    arrow(ax, 48.8, 11, 56, 11, "red")
+    note(ax, 52.3, 12.5, "return", "red", ha="center", weight=600, fontsize=11)
+    box(ax, 57, 8.2, 8, 5.6, "12", fill="marker", edge="marker", size=15, weight=600)
+
+
+@figure(7.2, 3.0)
+def list_and_dict(ax):
+    canvas(ax)
+    note(ax, 2, 27, "A list keeps an order", weight=600), note(ax, 42, 27, "A dictionary finds by name", weight=600)
+    for i, n in enumerate(["Asha", "Babul", "Chitra"]):
+        box(ax, 2 + i * 11.5, 13, 10.5, 7, n, edge="blue")
+        note(ax, 7.2 + i * 11.5, 9.8, str(i), "red", ha="center", weight=600, fontsize=14)
+    note(ax, 2, 4.2, "queue[1] is Babul", "soft")
+    for i, (k, v) in enumerate([("tea", "15"), ("coffee", "60"), ("juice", "80")]):
+        y = 19 - i * 6
+        box(ax, 42, y, 12, 4.8, k, fill="marker", edge="marker", weight=600)
+        arrow(ax, 54.8, y + 2.4, 59.4, y + 2.4)
+        box(ax, 60, y, 9, 4.8, v, edge="blue")
+    note(ax, 42, 2, 'price["coffee"] is 60', "soft")
+
+
+@figure(7.4, 2.6)
+def error_anatomy(ax):
+    canvas(ax)
+    box(ax, 1.5, 2, 48, 22, "")
+    mono = dict(family="DejaVu Sans Mono", fontsize=9.6, va="center", zorder=4)
+    for y, t in [(21, "Traceback (most recent call last):"), (17.4, '  File "main.py", line 4'), (14, "    print(average([]))"),
+                 (10.6, '  File "main.py", line 2, in average'), (4.8, "ZeroDivisionError: division by zero")]:
+        note(ax, 3, y, t, **mono)
+    ax.add_patch(plt.Rectangle((2.3, 3), 46.4, 3.7, color=C["marker"], zorder=3))
+    ax.add_patch(plt.Rectangle((2.3, 8.8), 46.4, 3.6, color=C["wash"], zorder=3))
+    for y, t, n, c in [(4.8, "What went wrong", "1", "red"), (10.6, "Where", "2", "blue"), (16, "How it got there", "3", "soft")]:
+        arrow(ax, 54, y, 50.3, y, c)
+        note(ax, 55, y, f"{n}. {t}", c, va="center", weight=600)
+
+
+@figure(7.2, 2.2)
+def file_flow(ax):
+    canvas(ax)
+    box(ax, 2, 3, 16, 14, "day,taka\nSat,300\nSun,280", edge="rule", size=11), note(ax, 10, 19.5, "sales.csv", "soft", ha="center", va="center", weight=600)
+    arrow(ax, 19, 9.5, 26, 9.5, "blue"), note(ax, 22.4, 11.2, "read", "blue", ha="center", weight=600, fontsize=11)
+    box(ax, 27, 3, 19, 14, "day: Sat, taka: 300\nday: Sun, taka: 280", fill="marker", edge="marker", size=11), note(ax, 36.5, 19.5, "rows in Python", "soft", ha="center", va="center", weight=600)
+    arrow(ax, 47, 9.5, 54, 9.5, "red"), note(ax, 50.4, 11.2, "write", "red", ha="center", weight=600, fontsize=11)
+    box(ax, 55, 3, 15, 14, "tea: 580\ncake: 450", edge="rule", size=11), note(ax, 62.5, 19.5, "report.json", "soft", ha="center", va="center", weight=600)
+
+
+@figure(7.2, 2.0)
+def regex_match(ax):
+    canvas(ax)
+    note(ax, 2, 17, "The shape:", "soft", va="center")
+    box(ax, 15, 14.7, 8, 4.6, "01", fill="marker", edge="marker", mono=True), box(ax, 24, 14.7, 20, 4.6, r"\d{9}", edge="blue", mono=True)
+    note(ax, 46, 17, "nine digits", "blue", va="center", weight=600)
+    x = 2
+    for ch in "Call 01712345678 before 9 pm":
+        inside = 10.4 <= x - 0.01 < 10.4 + 11 * 2.1
+        box(ax, x, 3.5, 1.95, 5, ch, fill="marker" if inside else "page", edge="marker" if inside else "rule", size=12)
+        x += 2.1
+    arrow(ax, 20, 14.2, 20, 9.2, "red")
+
+
+@figure(7.2, 2.7)
+def class_blueprint(ax):
+    canvas(ax)
+    box(ax, 2, 4, 22, 18, "", fill="page", edge="blue")
+    note(ax, 13, 19, "Account", "blue", ha="center", va="center", weight=600, fontsize=14)
+    note(ax, 13, 11.3, "owner\nbalance\nwithdraw()", ha="center", va="center", linespacing=1.5)
+    note(ax, 13, 24.6, "class: the blueprint", "soft", ha="center", va="center")
+    note(ax, 55, 24.6, "objects: the real things", "soft", ha="center", va="center")
+    for y, o, b in [(13.5, "Asha", "500"), (3.5, "Babul", "200")]:
+        box(ax, 41, y, 28, 8.5, f"owner: {o}\nbalance: {b}", fill="marker", edge="marker")
+        arrow(ax, 24.8, 13, 40.2, y + 4.2, "red")
+
+
+@figure(7.2, 1.9)
+def self_arrow(ax):
+    canvas(ax)
+    for x, t, c in [(8, "asha", "marker"), (20, ".withdraw(", None), (37.5, "100", "marker"), (44.6, ")", None)]:
+        if c:
+            box(ax, x, 12, 11 if t == "asha" else 6, 5, t, fill=c, edge=c, mono=True, size=14)
+        else:
+            note(ax, x - 0.3, 14.5, t, va="center", family="DejaVu Sans Mono", fontsize=12.5)
+    for x, t, w in [(18, "self", 9), (45, "amount", 12)]:
+        box(ax, x, 1.5, w, 5, t, fill="page", edge="blue", mono=True, size=14)
+    note(ax, 1, 4, "def withdraw(", va="center", family="DejaVu Sans Mono", fontsize=11.5)
+    arrow(ax, 13.5, 11.5, 21, 7, "red"), arrow(ax, 40.5, 11.5, 49, 7, "red")
+
+
+@figure(7.4, 2.2)
+def git_places(ax):
+    canvas(ax)
+    for x, t, d in [(1.5, "Your folder", "what you edit"), (21, "Staging", "the open parcel"), (40.5, "History", "all your saves"), (60, "GitHub", "for everybody")]:
+        box(ax, x, 5, 12.5, 9, "", fill="marker" if t == "History" else "wash", edge="marker" if t == "History" else "rule")
+        note(ax, x + 6.25, 10.8, t, ha="center", va="center", weight=600)
+        note(ax, x + 6.25, 7.4, d, "text" if t == "History" else "soft", ha="center", va="center", fontsize=10)
+    for x, t in [(14.4, "git add"), (33.9, "git commit"), (53.4, "git push")]:
+        arrow(ax, x, 9.5, x + 6, 9.5, "red")
+        note(ax, x + 3, 16.4, t, "red", ha="center", va="center", weight=600, fontsize=11)
+
+
+@figure(7.2, 2.2)
+def git_branches(ax):
+    canvas(ax)
+    ax.plot([6, 66], [6, 6], color=C["blue"], zorder=1, lw=3)
+    ax.plot([21, 29, 43, 51], [6, 15, 15, 6], color=C["red"], zorder=1, lw=3)
+    for x, y, c in [(8, 6, "blue"), (21, 6, "blue"), (36, 6, "blue"), (51, 6, "blue"), (64, 6, "blue"), (29, 15, "red"), (43, 15, "red")]:
+        dots(ax, x, y, c, 190)
+    note(ax, 8, 1, "main", "blue", ha="center", weight=600), note(ax, 36, 18, "add-hints", "red", ha="center", weight=600)
+    note(ax, 51, 1, "merge", "soft", ha="center")
+
+
+@figure(7.4, 2.9)
+def sql_select(ax):
+    canvas(ax)
+    rows = [["name", "department", "salary"], ["Asha", "AI", "90000"], ["Dipa", "Support", "50000"], ["Babul", "AI", "90000"], ["Galib", "Sales", "58000"]]
+    table(ax, 2, 24.5, rows, [9, 13, 10], 4, {(1, 0), (1, 2), (3, 0), (3, 2)})
+    note(ax, 2, 26.3, "employees", "soft", fontsize=11)
+    arrow(ax, 35.5, 14.5, 43.5, 14.5, "red")
+    table(ax, 45, 20.5, [["name", "salary"], ["Asha", "90000"], ["Babul", "90000"]], [12, 14], 4, {(1, None), (2, None)})
+    note(ax, 45, 3.6, "WHERE keeps the AI rows.\nSELECT keeps two columns.", "soft", fontsize=11, va="center")
+
+
+@figure(7.4, 2.9)
+def sql_group(ax):
+    canvas(ax)
+    names = ["AI", "Sales", "AI", "Support", "Sales", "AI", "Support", "Sales"]
+    look = {"AI": ("blue", "page"), "Sales": ("red", "page"), "Support": ("gold", "page")}
+    def chip(x, y, n, w=9):
+        box(ax, x, y, w, 2.7, n, fill=look[n][0], edge=look[n][0], colour="page", size=10, weight=600)
+    for i, n in enumerate(names):
+        chip(2, 23 - i * 3.1, n)
+    arrow(ax, 13, 13, 20, 13)
+    for x, n, k in [(22, "AI", 3), (32.5, "Sales", 3), (43, "Support", 2)]:
+        for i in range(k):
+            chip(x, 8 + i * 3.1, n)
+    note(ax, 37, 4, "GROUP BY department", "soft", ha="center", fontsize=11)
+    arrow(ax, 53.5, 13, 58.5, 13)
+    table(ax, 59.5, 19, [["", "COUNT"], ["AI", "3"], ["Sales", "3"], ["Support", "2"]], [7.5, 6.5], 3.2, size=9.5)
+
+
+@figure(7.6, 3.5)
+def sql_joins(ax):
+    canvas(ax)
+    table(ax, 2, 30, [["id", "name"], ["1", "Zara"], ["2", "Omar"], ["4", "Rafi"]], [4, 8], 3.6)
+    table(ax, 25, 30, [["customer_id", "amount"], ["1", "500"], ["1", "250"], ["2", "300"]], [11, 8], 3.6)
+    note(ax, 2, 31.5, "customers", "soft", fontsize=11), note(ax, 25, 31.5, "orders", "soft", fontsize=11)
+    for a, b in [(1, 1), (1, 2), (2, 3)]:
+        ax.plot([14.3, 24.7], [30 - 3.6 * (a + .5), 30 - 3.6 * (b + .5)], color=C["blue"], lw=2, zorder=1)
+    note(ax, 15, 15.6, "no order", "red", fontsize=11, weight=600, va="center")
+    note(ax, 52, 31.5, "INNER JOIN", weight=600, fontsize=11), note(ax, 52, 16.2, "LEFT JOIN", weight=600, fontsize=11)
+    table(ax, 52, 30.6, [["Zara", "500"], ["Zara", "250"], ["Omar", "300"]], [10, 10], 3.3, head=False)
+    table(ax, 52, 15.3, [["Zara", "500"], ["Zara", "250"], ["Omar", "300"], ["Rafi", "NULL"]], [10, 10], 3.3, {(3, None)}, head=False)
+    note(ax, 2, 7, "INNER keeps only rows with a partner.\nLEFT also keeps Rafi, with an empty place.", "soft", fontsize=11, va="center")
+
+
+@figure(7.4, 2.5)
+def sql_window(ax):
+    canvas(ax)
+    rows = [["Asha", "90"], ["Babul", "90"], ["Chitra", "70"]]
+    note(ax, 2, 22, "GROUP BY: 3 rows become 1", weight=600), note(ax, 42, 22, "Window: 3 rows stay 3", weight=600)
+    table(ax, 2, 18.5, rows, [9, 6], 4, head=False)
+    arrow(ax, 18, 12.5, 23, 12.5)
+    table(ax, 24, 14.5, [["max", "90"]], [6, 6], 4, {(0, None)}, head=False)
+    table(ax, 42, 18.5, rows, [9, 6], 4, head=False)
+    table(ax, 57, 18.5, [["1"], ["1"], ["3"]], [7], 4, {(0, 0), (1, 0), (2, 0)}, head=False)
+    note(ax, 60.5, 4, "RANK", "soft", ha="center", fontsize=11)
+
+
+@figure(7.4, 2.5)
+def vectorised(ax):
+    canvas(ax)
+    note(ax, 2, 22, "A loop: one by one", weight=600), note(ax, 40, 22, "An array: all at once", weight=600)
+    for i, v in enumerate([100, 250, 80]):
+        y = 15 - i * 5.6
+        box(ax, 2, y, 8, 4.4, str(v)), arrow(ax, 10.6, y + 2.2, 18.4, y + 2.2, "red")
+        note(ax, 14.5, y + 3, "× 2", "red", ha="center", fontsize=10.5)
+        box(ax, 19, y, 8, 4.4, str(v * 2), fill="marker", edge="marker")
+        box(ax, 40, y, 8, 4.4, str(v), edge="blue"), box(ax, 60, y, 8, 4.4, str(v * 2), fill="marker", edge="marker")
+    arrow(ax, 50, 11.5, 58, 11.5, "blue", mutation_scale=24)
+    note(ax, 54, 14, "× 2", "blue", ha="center", weight=600, fontsize=14)
+
+
+@figure(7.2, 2.7)
+def numpy_axis(ax):
+    canvas(ax)
+    rows = [["70", "80"], ["90", "60"], ["50", "40"]]
+    table(ax, 22, 24, rows, [9, 9], 4.3, head=False, size=13)
+    arrow(ax, 31, 10.5, 31, 7.6, "red")
+    table(ax, 22, 7, [["70", "60"]], [9, 9], 4.3, {(0, None)}, head=False, size=13)
+    arrow(ax, 41, 17.5, 46, 17.5, "blue")
+    table(ax, 47, 24, [["75"], ["75"], ["45"]], [9], 4.3, {(0, 0), (1, 0), (2, 0)}, head=False, size=13)
+    note(ax, 20.5, 5, "axis=0", "red", ha="right", va="center", weight=600, fontsize=14)
+    note(ax, 20.5, 2.2, "one for each column", "soft", ha="right", va="center", fontsize=10.5)
+    note(ax, 57.5, 18.8, "axis=1", "blue", va="center", weight=600, fontsize=14)
+    note(ax, 57.5, 16, "one for each row", "soft", va="center", fontsize=10.5)
+
+
+@figure(7.4, 2.8)
+def groupby(ax):
+    canvas(ax)
+    data = [("tea", 600), ("cake", 720), ("tea", 525), ("cake", 480), ("tea", 450)]
+    table(ax, 2, 24, [["item", "income"]] + [[a, str(b)] for a, b in data], [7, 9], 3.5)
+    for (name, y, total) in [("tea", 22, 1575), ("cake", 9.5, 1200)]:
+        part = [[a, str(b)] for a, b in data if a == name]
+        arrow(ax, 19, 13.5, 26, y - len(part) * 1.75, "soft")
+        table(ax, 27, y, part, [7, 9], 3.5, head=False)
+        arrow(ax, 44, y - len(part) * 1.75, 51, y - len(part) * 1.75, "red")
+        table(ax, 52, y - len(part) * 1.75 + 1.75, [[name, f"{total:,}"]], [7, 9], 3.5, {(0, None)}, head=False)
+    for x, t in [(10, ""), (35, "split"), (47.5, "sum"), (60, "combine")]:
+        note(ax, x, 26, t, "soft", ha="center", va="center", weight=600)
+
+
+@figure(7.4, 2.7)
+def fit_predict(ax):
+    canvas(ax)
+    box(ax, 2, 15.5, 20, 8, "old examples X\nwith answers y")
+    arrow(ax, 22.8, 19.5, 30.5, 19.5, "blue")
+    box(ax, 31, 15.5, 12, 8, "fit", fill="blue", edge="blue", colour="page", size=16, weight=600)
+    arrow(ax, 37, 15, 37, 11.2)
+    box(ax, 2, 3, 20, 8, "new examples\nwithout answers")
+    arrow(ax, 22.8, 7, 30.5, 7, "red")
+    box(ax, 31, 3, 12, 8, "predict", fill="red", edge="red", colour="page", size=14, weight=600)
+    arrow(ax, 43.8, 7, 51.5, 7, "red")
+    box(ax, 52, 3, 18, 8, "guesses", fill="marker", edge="marker", size=14, weight=600)
+    note(ax, 46, 19.5, "learns once,\nand remembers", "soft", va="center")
+
+
+@figure(7.4, 2.9)
+def training_loop(ax):
+    canvas(ax)
+    steps = [("1. clear", "zero_grad()"), ("2. guess", "model(x)"), ("3. measure", "loss_fn()"), ("4. blame", "backward()"), ("5. step", "step()")]
+    for i, (name, code) in enumerate(steps):
+        x = 1.5 + i * 14.5
+        box(ax, x, 8, 12.3, 10, "", fill="marker" if i == 3 else "wash", edge="marker" if i == 3 else "rule")
+        note(ax, x + 6.15, 14.6, name, ha="center", va="center", weight=600)
+        note(ax, x + 6.15, 10.8, code, "text" if i == 3 else "soft", ha="center", va="center", fontsize=8.6, family="DejaVu Sans Mono")
+        if i < 4:
+            arrow(ax, x + 12.5, 13, x + 14.3, 13, "blue")
+    ax.plot([65.6, 65.6, 7.6], [7.6, 4, 4], color=C["red"], lw=1.8)
+    arrow(ax, 7.6, 4, 7.6, 7.6, "red")
+    note(ax, 37, 1.2, "again, with the next batch", "red", ha="center", weight=600, fontsize=11)
+    note(ax, 1.5, 24, "The same five lines train every network", weight=600, fontsize=13)
+
+
+@figure(7.4, 2.6)
+def transfer(ax):
+    canvas(ax)
+    box(ax, 1.5, 7, 9, 9, "photo")
+    for i, t in enumerate(["edges", "textures", "shapes", "objects"]):
+        box(ax, 14 + i * 10.3, 5, 7.9, 13, t, edge="blue", size=10.5)
+        arrow(ax, 11 if i == 0 else 11.9 + i * 10.3, 11.5, 13.8 + i * 10.3, 11.5)
+    arrow(ax, 53.2, 11.5, 56, 11.5, "red")
+    box(ax, 56.5, 6.5, 15, 10, "ripe or\nunripe?", fill="marker", edge="marker", weight=600)
+    ax.plot([14, 52.8], [20, 20], color=C["blue"], lw=2), ax.plot([56.5, 71.5], [20, 20], color=C["red"], lw=2)
+    note(ax, 34, 21, "borrowed, and locked", "blue", ha="center", weight=600), note(ax, 64, 21, "new: learns", "red", ha="center", weight=600)
+
+
+@figure(7.4, 2.5)
+def api_guards(ax):
+    canvas(ax)
+    box(ax, 1, 11, 9.5, 6, "request", size=11)
+    for i, (q, code, who) in enumerate([("Valid?", "422", ""), ("Who?", "401", ""), ("Exists?", "404", "")]):
+        x = 15 + i * 14.5
+        box(ax, x, 9.5, 10, 9, q, edge="blue", weight=600)
+        arrow(ax, x - 4, 14, x - 0.5, 14, "blue")
+        arrow(ax, x + 5, 9, x + 5, 5.8, "red")
+        note(ax, x + 5, 3.6, code, "red", ha="center", va="center", weight=600, fontsize=14)
+    arrow(ax, 54.5, 14, 58, 14, "blue")
+    box(ax, 58.5, 9.5, 14, 9, "the work\n200", fill="marker", edge="marker", weight=600)
+    note(ax, 15, 21, "yes, go on", "blue", weight=600, fontsize=11), note(ax, 1, 3.6, "no, say why", "red", va="center", weight=600, fontsize=11)
+
+
+@figure(7.4, 2.4)
+def docker_words(ax):
+    canvas(ax)
+    for x, t, d in [(2, "Dockerfile", "the recipe"), (28, "Image", "the frozen meal")]:
+        box(ax, x, 6, 16, 11, "", edge="blue")
+        note(ax, x + 8, 13, t, ha="center", va="center", weight=600, fontsize=13), note(ax, x + 8, 9.3, d, "soft", ha="center", va="center", fontsize=11)
+    arrow(ax, 18.8, 11.5, 27.2, 11.5, "red"), note(ax, 23, 13, "build", "red", ha="center", weight=600, fontsize=11)
+    for y in (16.3, 9.2, 2.1):
+        box(ax, 54, y, 17, 5.6, "container", fill="marker", edge="marker")
+        arrow(ax, 44.8, 11.5, 53.2, y + 2.8, "red")
+    note(ax, 47, 17.6, "run", "red", ha="center", weight=600, fontsize=11)
+
+
+@figure(7.4, 2.9)
+def docker_layers(ax):
+    canvas(ax)
+    for i, (t, c, lit) in enumerate([("python:3.12-slim", "once", 0), ("your list of libraries", "sometimes", 0), ("pip install: slow", "sometimes", 0), ("your code", "all day long", 1)]):
+        y = 3 + i * 6
+        box(ax, 2, y, 34, 5.2, t, fill="marker" if lit else "wash", edge="marker" if lit else "rule", weight=600 if lit else 400)
+        note(ax, 39, y + 2.6, "changes " + c, "red" if lit else "soft", va="center", weight=600 if lit else 400)
+    ax.plot([68.5, 68.5], [3, 20.2], color=C["blue"], lw=2)
+    note(ax, 70.2, 11.6, "from memory", "blue", va="center", ha="center", rotation=90, weight=600, fontsize=11)
+
+
+@figure(7.4, 2.2)
+def ci_line(ax):
+    canvas(ax)
+    for x, w, t in [(1.5, 11, "you push"), (18, 15, "a fresh\ncomputer"), (38.5, 14, "install\nand test")]:
+        box(ax, x, 7, w, 8, t, edge="blue", size=12)
+        if x < 38:
+            arrow(ax, x + w + 0.7, 11, x + w + 4.9, 11)
+    arrow(ax, 53.2, 12, 57.6, 16, "soft"), arrow(ax, 53.2, 10, 57.6, 6, "red")
+    box(ax, 58, 13, 14.5, 6.5, "all pass: merge", fill="marker", edge="marker", size=11, weight=600)
+    box(ax, 58, 2.5, 14.5, 6.5, "one fails: stop", fill="page", edge="red", size=11, weight=600)
+
+
+@figure(7.4, 2.5)
+def watch_service(ax):
+    canvas(ax)
+    box(ax, 1.5, 8, 13, 9, "your\nservice", edge="blue", weight=600)
+    arrow(ax, 15.2, 12.5, 20.3, 12.5)
+    box(ax, 21, 4, 21, 17, "")
+    for i, (t, bad) in enumerate([("200    80 ms", 0), ("200    95 ms", 0), ("500    20 ms", 1), ("200  2400 ms", 0)]):
+        if bad:
+            ax.add_patch(plt.Rectangle((21.9, 17 - i * 4 - 0.3), 19.2, 3.4, color=C["marker"], zorder=3))
+        note(ax, 31.5, 17 - i * 4 + 1.3, t, ha="center", va="center", family="DejaVu Sans Mono", fontsize=10, zorder=4)
+    arrow(ax, 42.8, 12.5, 48, 12.5)
+    for i, (k, v, c) in enumerate([("How many?", "4", "blue"), ("How slow?", "2.4 s", "blue"), ("Errors?", "25%", "red")]):
+        box(ax, 49, 16 - i * 6.5, 23, 5.4, "", edge=c)
+        note(ax, 51, 18.7 - i * 6.5, k, va="center"), note(ax, 70, 18.7 - i * 6.5, v, c, va="center", ha="right", weight=600, fontsize=14)
 
 
 if __name__ == "__main__":

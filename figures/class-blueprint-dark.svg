@@ -1,0 +1,929 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="194.4pt" viewBox="0 0 518.4 194.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 194.4 
+L 518.4 194.4 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #141c30"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 0 194.4 
+L 518.4 194.4 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #141c30"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="patch_3">
+    <path d="M 19.44 165.6 
+L 167.76 165.6 
+Q 172.8 165.6 172.8 160.56 
+L 172.8 41.04 
+Q 172.8 36 167.76 36 
+L 19.44 36 
+Q 14.4 36 14.4 41.04 
+L 14.4 160.56 
+Q 14.4 165.6 19.44 165.6 
+z
+" clip-path="url(#p28de93218d)" style="fill: #141c30; stroke: #5b82f0; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 300.24 97.2 
+L 491.76 97.2 
+Q 496.8 97.2 496.8 92.16 
+L 496.8 41.04 
+Q 496.8 36 491.76 36 
+L 300.24 36 
+Q 295.2 36 295.2 41.04 
+L 295.2 92.16 
+Q 295.2 97.2 300.24 97.2 
+z
+" clip-path="url(#p28de93218d)" style="fill: #8a7420; stroke: #8a7420; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 300.24 169.2 
+L 491.76 169.2 
+Q 496.8 169.2 496.8 164.16 
+L 496.8 113.04 
+Q 496.8 108 491.76 108 
+L 300.24 108 
+Q 295.2 108 295.2 113.04 
+L 295.2 164.16 
+Q 295.2 169.2 300.24 169.2 
+z
+" clip-path="url(#p28de93218d)" style="fill: #8a7420; stroke: #8a7420; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <!-- Account -->
+    <g style="fill: #5b82f0" transform="translate(67.783125 61.905) scale(0.14 -0.14)">
+     <defs>
+      <path id="HindSiliguri-SemiBold-24" d="M 1600 1824 
+L 1542 1638 
+L 2758 1638 
+L 2701 1830 
+Q 2483 2522 2345 2992 
+Q 2208 3462 2176 3584 
+L 2150 3712 
+Q 2093 3392 1600 1824 
+z
+M 1024 0 
+L 179 0 
+L 1638 4314 
+L 2682 4314 
+L 4141 0 
+L 3270 0 
+L 2963 979 
+L 1331 979 
+L 1024 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-SemiBold-46" d="M 2765 141 
+Q 2426 -58 1920 -58 
+Q 1171 -58 707 416 
+Q 243 890 243 1613 
+Q 250 2323 707 2809 
+Q 1165 3296 1958 3296 
+Q 2432 3296 2765 3117 
+L 2765 2438 
+Q 2445 2643 2035 2643 
+Q 1587 2643 1312 2361 
+Q 1037 2080 1030 1613 
+Q 1043 1152 1308 870 
+Q 1574 589 2029 589 
+Q 2426 589 2765 806 
+L 2765 141 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-SemiBold-52" d="M 3373 1632 
+Q 3373 896 2960 422 
+Q 2547 -51 1805 -51 
+Q 1069 -51 656 409 
+Q 243 870 243 1587 
+Q 243 2330 672 2813 
+Q 1101 3296 1805 3296 
+Q 2554 3296 2963 2825 
+Q 3373 2355 3373 1632 
+z
+M 1050 1613 
+Q 1050 1165 1248 864 
+Q 1446 563 1811 563 
+Q 2189 563 2381 857 
+Q 2573 1152 2573 1606 
+Q 2573 2074 2387 2371 
+Q 2202 2669 1805 2669 
+Q 1440 2669 1245 2368 
+Q 1050 2067 1050 1613 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-SemiBold-58" d="M 3200 0 
+L 2426 0 
+L 2426 531 
+Q 2170 -32 1427 -32 
+Q 934 -32 659 249 
+Q 384 531 384 1050 
+L 384 3245 
+L 1152 3245 
+L 1152 1229 
+Q 1152 922 1302 762 
+Q 1453 602 1715 602 
+Q 2048 602 2237 826 
+Q 2426 1050 2426 1504 
+L 2426 3245 
+L 3200 3245 
+L 3200 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-SemiBold-51" d="M 3232 0 
+L 2464 0 
+L 2464 1997 
+Q 2464 2317 2310 2480 
+Q 2157 2643 1894 2643 
+Q 1594 2643 1389 2409 
+Q 1184 2176 1184 1741 
+L 1184 0 
+L 416 0 
+L 416 3245 
+L 1184 3245 
+L 1184 2688 
+Q 1459 3283 2182 3283 
+Q 2669 3283 2950 2988 
+Q 3232 2694 3232 2157 
+L 3232 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-SemiBold-57" d="M 2208 77 
+Q 1984 -32 1632 -32 
+Q 582 -32 582 1030 
+L 582 2669 
+L 96 2669 
+L 96 3245 
+L 582 3245 
+L 582 4026 
+L 1350 4026 
+L 1350 3245 
+L 2157 3245 
+L 2157 2669 
+L 1350 2669 
+L 1350 1018 
+Q 1350 813 1459 707 
+Q 1568 602 1760 602 
+Q 2003 602 2208 736 
+L 2208 77 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#HindSiliguri-SemiBold-24"/>
+     <use xlink:href="#HindSiliguri-SemiBold-46" transform="translate(67.40625 0)"/>
+     <use xlink:href="#HindSiliguri-SemiBold-46" transform="translate(114.40625 0)"/>
+     <use xlink:href="#HindSiliguri-SemiBold-52" transform="translate(161.40625 0)"/>
+     <use xlink:href="#HindSiliguri-SemiBold-58" transform="translate(217.90625 0)"/>
+     <use xlink:href="#HindSiliguri-SemiBold-51" transform="translate(274.40625 0)"/>
+     <use xlink:href="#HindSiliguri-SemiBold-57" transform="translate(330.90625 0)"/>
+    </g>
+   </g>
+   <g id="text_2">
+    <!-- owner -->
+    <g style="fill: #e8edfa" transform="translate(77.147812 86.964) scale(0.12 -0.12)">
+     <defs>
+      <path id="HindSiliguri-Regular-52" d="M 3322 1613 
+Q 3322 890 2912 416 
+Q 2502 -58 1786 -58 
+Q 1088 -58 681 412 
+Q 275 883 275 1600 
+Q 275 2323 694 2806 
+Q 1114 3290 1786 3290 
+Q 2522 3290 2922 2816 
+Q 3322 2342 3322 1613 
+z
+M 800 1606 
+Q 800 1101 1069 745 
+Q 1338 390 1786 390 
+Q 2272 390 2534 739 
+Q 2797 1088 2797 1606 
+Q 2797 2144 2547 2493 
+Q 2298 2842 1786 2842 
+Q 1325 2842 1062 2483 
+Q 800 2125 800 1606 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-Regular-5a" d="M 1779 0 
+L 1158 0 
+L 160 3245 
+L 698 3245 
+L 1011 2170 
+Q 1178 1606 1290 1187 
+Q 1402 768 1434 627 
+L 1466 493 
+Q 1562 902 1933 2176 
+L 2240 3245 
+L 2778 3245 
+L 3091 2176 
+L 3571 486 
+Q 3661 864 4064 2176 
+L 4390 3245 
+L 4909 3245 
+L 3885 0 
+L 3264 0 
+L 2957 1062 
+L 2509 2682 
+Q 2413 2272 2074 1062 
+L 1779 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-Regular-51" d="M 3027 0 
+L 2522 0 
+L 2522 2099 
+Q 2522 2458 2339 2646 
+Q 2157 2835 1862 2835 
+Q 1498 2835 1232 2553 
+Q 966 2272 966 1773 
+L 966 0 
+L 467 0 
+L 467 3245 
+L 966 3245 
+L 966 2682 
+Q 1254 3290 1990 3290 
+Q 2464 3290 2745 3002 
+Q 3027 2714 3027 2234 
+L 3027 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-Regular-48" d="M 2835 166 
+Q 2458 -32 1914 -32 
+Q 1178 -32 726 419 
+Q 275 870 275 1613 
+Q 275 2387 678 2835 
+Q 1082 3283 1715 3283 
+Q 2323 3283 2681 2892 
+Q 3040 2502 3040 1786 
+Q 3040 1581 3008 1408 
+L 794 1408 
+Q 851 928 1158 672 
+Q 1466 416 1965 416 
+Q 2509 416 2835 640 
+L 2835 166 
+z
+M 1715 2842 
+Q 1350 2842 1094 2579 
+Q 838 2317 794 1830 
+L 2534 1830 
+L 2534 1958 
+Q 2534 2362 2316 2602 
+Q 2099 2842 1715 2842 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-Regular-55" d="M 966 0 
+L 461 0 
+L 467 3245 
+L 966 3245 
+L 966 2675 
+Q 1222 3277 1850 3277 
+Q 1965 3277 2029 3264 
+L 2029 2765 
+Q 1894 2810 1754 2810 
+Q 1414 2810 1190 2496 
+Q 966 2182 966 1773 
+L 966 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#HindSiliguri-Regular-52"/>
+     <use xlink:href="#HindSiliguri-Regular-5a" transform="translate(56.203125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-51" transform="translate(135.40625 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-48" transform="translate(189.40625 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-55" transform="translate(241.609375 0)"/>
+    </g>
+    <!-- balance -->
+    <g style="fill: #e8edfa" transform="translate(73.68 117.216562) scale(0.12 -0.12)">
+     <defs>
+      <path id="HindSiliguri-Regular-45" d="M 992 0 
+L 486 0 
+L 486 4525 
+L 992 4525 
+L 992 2758 
+Q 1344 3296 1978 3296 
+Q 2592 3296 2982 2825 
+Q 3373 2355 3373 1594 
+Q 3373 909 3005 429 
+Q 2637 -51 1990 -51 
+Q 1338 -51 992 480 
+L 992 0 
+z
+M 992 1645 
+Q 992 998 1270 704 
+Q 1549 410 1946 410 
+Q 2336 410 2592 736 
+Q 2848 1062 2848 1587 
+Q 2848 2189 2582 2512 
+Q 2317 2835 1914 2835 
+Q 1568 2835 1280 2547 
+Q 992 2259 992 1645 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-Regular-44" d="M 1459 390 
+Q 1805 390 2009 585 
+Q 2214 781 2214 1082 
+L 2214 1498 
+L 1651 1498 
+Q 1242 1498 1037 1338 
+Q 832 1178 832 934 
+Q 832 691 992 540 
+Q 1152 390 1459 390 
+z
+M 2221 384 
+Q 1971 -32 1312 -32 
+Q 858 -32 579 237 
+Q 301 506 301 915 
+Q 301 1382 656 1641 
+Q 1011 1901 1626 1901 
+L 2214 1901 
+L 2214 2067 
+Q 2214 2451 2041 2646 
+Q 1869 2842 1459 2842 
+Q 941 2842 538 2566 
+L 538 3072 
+Q 902 3296 1498 3296 
+Q 2720 3296 2720 2054 
+L 2720 0 
+L 2221 0 
+L 2221 384 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-Regular-4f" d="M 998 0 
+L 493 0 
+L 493 4525 
+L 998 4525 
+L 998 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-Regular-46" d="M 2701 115 
+Q 2394 -70 1946 -70 
+Q 1178 -70 726 419 
+Q 275 909 275 1613 
+Q 275 2304 726 2803 
+Q 1178 3302 1958 3302 
+Q 2374 3302 2701 3123 
+L 2701 2643 
+Q 2406 2842 2010 2842 
+Q 1459 2842 1129 2486 
+Q 800 2131 800 1606 
+Q 806 1082 1120 733 
+Q 1434 384 2010 384 
+Q 2381 384 2701 595 
+L 2701 115 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#HindSiliguri-Regular-45"/>
+     <use xlink:href="#HindSiliguri-Regular-44" transform="translate(57 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-4f" transform="translate(106.203125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-44" transform="translate(129.5 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-51" transform="translate(178.703125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-46" transform="translate(232.703125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-48" transform="translate(279.796875 0)"/>
+    </g>
+    <!-- withdraw() -->
+    <g style="fill: #e8edfa" transform="translate(65.213437 145.278188) scale(0.12 -0.12)">
+     <defs>
+      <path id="HindSiliguri-Regular-4c" d="M 998 0 
+L 493 0 
+L 493 3245 
+L 998 3245 
+L 998 0 
+z
+M 979 4499 
+Q 1075 4403 1075 4262 
+Q 1075 4122 979 4029 
+Q 883 3936 742 3936 
+Q 602 3936 509 4029 
+Q 416 4122 416 4262 
+Q 416 4403 509 4499 
+Q 602 4595 742 4595 
+Q 883 4595 979 4499 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-Regular-57" d="M 2093 83 
+Q 1882 -32 1619 -32 
+Q 659 -32 659 947 
+L 659 2835 
+L 141 2835 
+L 141 3245 
+L 659 3245 
+L 659 4051 
+L 1165 4051 
+L 1165 3245 
+L 2061 3245 
+L 2061 2835 
+L 1165 2835 
+L 1165 934 
+Q 1165 416 1651 416 
+Q 1901 416 2093 563 
+L 2093 83 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-Regular-4b" d="M 3027 0 
+L 2522 0 
+L 2522 2099 
+Q 2522 2451 2339 2643 
+Q 2157 2835 1862 2835 
+Q 1504 2835 1235 2560 
+Q 966 2285 966 1773 
+L 966 0 
+L 467 0 
+L 467 4525 
+L 966 4525 
+L 966 2682 
+Q 1254 3290 1990 3290 
+Q 2458 3290 2742 3002 
+Q 3027 2714 3027 2221 
+L 3027 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-Regular-47" d="M 800 1587 
+Q 800 1062 1056 736 
+Q 1312 410 1702 410 
+Q 2099 410 2377 704 
+Q 2656 998 2656 1645 
+Q 2656 2259 2368 2547 
+Q 2080 2835 1734 2835 
+Q 1331 2835 1065 2512 
+Q 800 2189 800 1587 
+z
+M 3162 0 
+L 2656 0 
+L 2656 480 
+Q 2310 -51 1658 -51 
+Q 1011 -51 643 429 
+Q 275 909 275 1594 
+Q 275 2355 665 2825 
+Q 1056 3296 1670 3296 
+Q 2304 3296 2656 2752 
+L 2656 4525 
+L 3162 4525 
+L 3162 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-Regular-b" d="M 2048 -1254 
+L 1485 -1254 
+Q 461 51 461 1670 
+Q 461 2451 723 3193 
+Q 986 3936 1440 4525 
+L 1997 4525 
+Q 992 3168 992 1645 
+Q 992 109 2048 -1254 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-Regular-c" d="M 499 -1254 
+L -64 -1254 
+Q 992 109 992 1645 
+Q 992 3181 -13 4525 
+L 550 4525 
+Q 1005 3936 1267 3193 
+Q 1530 2451 1530 1670 
+Q 1530 58 499 -1254 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#HindSiliguri-Regular-5a"/>
+     <use xlink:href="#HindSiliguri-Regular-4c" transform="translate(79.203125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-57" transform="translate(102.5 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-4b" transform="translate(139.40625 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-47" transform="translate(193.40625 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-55" transform="translate(250.109375 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-44" transform="translate(282.703125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-5a" transform="translate(331.90625 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-b" transform="translate(411.109375 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-c" transform="translate(442.109375 0)"/>
+    </g>
+   </g>
+   <g id="text_3">
+    <!-- class: the blueprint -->
+    <g style="fill: #a9b4d0" transform="translate(45.372187 20.97) scale(0.12 -0.12)">
+     <defs>
+      <path id="HindSiliguri-Regular-56" d="M 2419 864 
+Q 2419 448 2128 205 
+Q 1837 -38 1331 -38 
+Q 742 -38 378 160 
+L 378 653 
+Q 806 397 1299 397 
+Q 1594 397 1747 512 
+Q 1901 627 1901 826 
+Q 1901 1056 1731 1184 
+Q 1562 1312 1165 1472 
+Q 800 1613 579 1824 
+Q 358 2035 358 2394 
+Q 358 2797 662 3037 
+Q 966 3277 1421 3277 
+Q 1926 3277 2234 3136 
+L 2234 2656 
+Q 1939 2835 1427 2835 
+Q 1171 2835 1020 2716 
+Q 870 2598 870 2413 
+Q 870 2298 915 2211 
+Q 960 2125 1091 2041 
+Q 1222 1958 1283 1929 
+Q 1344 1901 1549 1811 
+Q 1958 1645 2188 1433 
+Q 2419 1222 2419 864 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-Regular-1d" d="M 1126 2432 
+Q 1126 2272 1017 2166 
+Q 909 2061 749 2061 
+Q 589 2061 483 2166 
+Q 378 2272 378 2432 
+Q 378 2586 483 2694 
+Q 589 2803 749 2803 
+Q 909 2803 1017 2694 
+Q 1126 2586 1126 2432 
+z
+M 1017 633 
+Q 1126 525 1126 365 
+Q 1126 205 1017 99 
+Q 909 -6 749 -6 
+Q 589 -6 483 99 
+Q 378 205 378 365 
+Q 378 525 483 633 
+Q 589 742 749 742 
+Q 909 742 1017 633 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-Regular-3" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-Regular-58" d="M 2989 0 
+L 2483 0 
+L 2483 563 
+Q 2227 -38 1466 -38 
+Q 986 -38 707 246 
+Q 429 531 429 1011 
+L 429 3245 
+L 934 3245 
+L 934 1139 
+Q 934 787 1113 601 
+Q 1293 416 1600 416 
+Q 2003 416 2243 697 
+Q 2483 979 2483 1459 
+L 2483 3245 
+L 2989 3245 
+L 2989 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-Regular-53" d="M 966 -1261 
+L 467 -1261 
+L 467 3245 
+L 966 3245 
+L 966 2752 
+Q 1306 3296 1971 3296 
+Q 2618 3296 2986 2825 
+Q 3354 2355 3354 1651 
+Q 3354 902 2966 425 
+Q 2579 -51 1958 -51 
+Q 1318 -51 966 493 
+L 966 -1261 
+z
+M 966 1619 
+Q 966 998 1254 704 
+Q 1542 410 1894 410 
+Q 2304 410 2566 733 
+Q 2829 1056 2829 1651 
+Q 2829 2182 2573 2508 
+Q 2317 2835 1926 2835 
+Q 1536 2835 1251 2550 
+Q 966 2266 966 1619 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#HindSiliguri-Regular-46"/>
+     <use xlink:href="#HindSiliguri-Regular-4f" transform="translate(47.09375 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-44" transform="translate(70.390625 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-56" transform="translate(119.59375 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-56" transform="translate(160.796875 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-1d" transform="translate(202 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-3" transform="translate(225.5 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-57" transform="translate(248.09375 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-4b" transform="translate(285 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-48" transform="translate(339 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-3" transform="translate(391.203125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-45" transform="translate(413.796875 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-4f" transform="translate(470.796875 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-58" transform="translate(494.09375 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-48" transform="translate(548.09375 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-53" transform="translate(600.296875 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-55" transform="translate(657 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-4c" transform="translate(689.59375 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-51" transform="translate(712.890625 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-57" transform="translate(766.890625 0)"/>
+    </g>
+   </g>
+   <g id="text_4">
+    <!-- objects: the real things -->
+    <g style="fill: #a9b4d0" transform="translate(337.835625 20.97) scale(0.12 -0.12)">
+     <defs>
+      <path id="HindSiliguri-Regular-4d" d="M 998 -352 
+Q 998 -774 777 -1011 
+Q 557 -1248 166 -1248 
+Q -45 -1248 -294 -1152 
+L -294 -704 
+Q -51 -806 141 -806 
+Q 499 -806 499 -339 
+L 499 3245 
+L 998 3245 
+L 998 -352 
+z
+M 979 4499 
+Q 1075 4403 1075 4262 
+Q 1075 4122 979 4029 
+Q 883 3936 742 3936 
+Q 602 3936 509 4029 
+Q 416 4122 416 4262 
+Q 416 4403 509 4499 
+Q 602 4595 742 4595 
+Q 883 4595 979 4499 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-Regular-4a" d="M 3085 262 
+Q 3085 -480 2675 -854 
+Q 2266 -1229 1619 -1229 
+Q 1030 -1229 614 -1030 
+L 614 -525 
+Q 1024 -762 1574 -762 
+Q 2042 -762 2310 -512 
+Q 2579 -262 2579 269 
+L 2579 634 
+Q 2259 83 1626 83 
+Q 1069 83 675 492 
+Q 282 902 282 1632 
+Q 282 2355 646 2822 
+Q 1011 3290 1600 3290 
+Q 2266 3290 2579 2707 
+L 2579 3245 
+L 3085 3245 
+L 3085 262 
+z
+M 806 1645 
+Q 806 1101 1075 816 
+Q 1344 531 1683 531 
+Q 2035 531 2307 803 
+Q 2579 1075 2579 1613 
+Q 2579 2234 2316 2534 
+Q 2054 2835 1709 2835 
+Q 1293 2835 1049 2505 
+Q 806 2176 806 1645 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#HindSiliguri-Regular-52"/>
+     <use xlink:href="#HindSiliguri-Regular-45" transform="translate(56.203125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-4d" transform="translate(113.203125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-48" transform="translate(136 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-46" transform="translate(188.203125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-57" transform="translate(235.296875 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-56" transform="translate(272.203125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-1d" transform="translate(313.40625 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-3" transform="translate(336.90625 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-57" transform="translate(359.5 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-4b" transform="translate(396.40625 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-48" transform="translate(450.40625 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-3" transform="translate(502.609375 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-55" transform="translate(525.203125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-48" transform="translate(557.796875 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-44" transform="translate(610 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-4f" transform="translate(659.203125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-3" transform="translate(682.5 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-57" transform="translate(705.09375 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-4b" transform="translate(742 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-4c" transform="translate(796 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-51" transform="translate(819.296875 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-4a" transform="translate(873.296875 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-56" transform="translate(928.203125 0)"/>
+    </g>
+   </g>
+   <g id="patch_6">
+    <path d="M 178.56 100.8 
+Q 234 83.88 287.542633 67.539066 
+" style="fill: none; stroke: #e8566b; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 280.249283 66.251961 
+L 287.542633 67.539066 
+L 282.210871 72.679291 
+z
+" style="fill: #e8566b; stroke: #e8566b; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 178.56 100.8 
+Q 234 119.88 287.564215 138.314438 
+" style="fill: none; stroke: #e8566b; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 282.416884 132.989536 
+L 287.564215 138.314438 
+L 280.230042 139.343757 
+z
+" style="fill: #e8566b; stroke: #e8566b; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <!-- owner: Asha -->
+    <g style="fill: #e8edfa" transform="translate(364.23 58.660313) scale(0.12 -0.12)">
+     <defs>
+      <path id="HindSiliguri-Regular-24" d="M 1395 1818 
+L 1312 1574 
+L 2842 1574 
+L 2758 1824 
+L 2086 3898 
+Q 2010 3622 1395 1818 
+z
+M 781 0 
+L 224 0 
+L 1728 4314 
+L 2445 4314 
+L 3923 0 
+L 3366 0 
+L 2989 1133 
+L 1165 1133 
+L 781 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#HindSiliguri-Regular-52"/>
+     <use xlink:href="#HindSiliguri-Regular-5a" transform="translate(56.203125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-51" transform="translate(135.40625 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-48" transform="translate(189.40625 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-55" transform="translate(241.609375 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-1d" transform="translate(274.203125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-3" transform="translate(297.703125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-24" transform="translate(320.296875 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-56" transform="translate(385.09375 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-4b" transform="translate(426.296875 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-44" transform="translate(480.296875 0)"/>
+    </g>
+    <!-- balance: 500 -->
+    <g style="fill: #e8edfa" transform="translate(363.73125 82.904063) scale(0.12 -0.12)">
+     <defs>
+      <path id="HindSiliguri-Regular-18" d="M 2970 1306 
+Q 2970 685 2563 317 
+Q 2157 -51 1453 -51 
+Q 819 -51 378 166 
+L 378 666 
+Q 787 422 1370 422 
+Q 2445 422 2445 1325 
+Q 2445 1690 2195 1891 
+Q 1946 2093 1549 2093 
+Q 1082 2093 582 1869 
+L 582 4186 
+L 2682 4186 
+L 2682 3744 
+L 1082 3744 
+L 1082 2490 
+Q 1370 2554 1581 2554 
+Q 2221 2554 2595 2214 
+Q 2970 1875 2970 1306 
+z
+" transform="scale(0.015625)"/>
+      <path id="HindSiliguri-Regular-13" d="M 3206 2106 
+Q 3206 1126 2822 537 
+Q 2438 -51 1728 -51 
+Q 1069 -51 672 537 
+Q 275 1126 275 2106 
+Q 275 3091 675 3664 
+Q 1075 4237 1728 4237 
+Q 2406 4237 2806 3664 
+Q 3206 3091 3206 2106 
+z
+M 1069 3325 
+Q 794 2893 794 2105 
+Q 794 1318 1062 873 
+Q 1331 429 1728 429 
+Q 2170 429 2429 864 
+Q 2688 1299 2688 2106 
+Q 2688 2906 2416 3331 
+Q 2144 3757 1728 3757 
+Q 1344 3757 1069 3325 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#HindSiliguri-Regular-45"/>
+     <use xlink:href="#HindSiliguri-Regular-44" transform="translate(57 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-4f" transform="translate(106.203125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-44" transform="translate(129.5 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-51" transform="translate(178.703125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-46" transform="translate(232.703125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-48" transform="translate(279.796875 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-1d" transform="translate(332 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-3" transform="translate(355.5 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-18" transform="translate(378.09375 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-13" transform="translate(429 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-13" transform="translate(483.40625 0)"/>
+    </g>
+   </g>
+   <g id="text_6">
+    <!-- owner: Babul -->
+    <g style="fill: #e8edfa" transform="translate(362.346562 130.660313) scale(0.12 -0.12)">
+     <defs>
+      <path id="HindSiliguri-Regular-25" d="M 2067 0 
+L 493 0 
+L 493 4314 
+L 1792 4314 
+Q 2458 4314 2858 4006 
+Q 3258 3699 3258 3181 
+Q 3258 2810 3050 2538 
+Q 2842 2266 2515 2195 
+Q 2874 2138 3126 1872 
+Q 3379 1606 3379 1152 
+Q 3379 634 3036 317 
+Q 2694 0 2067 0 
+z
+M 1792 3872 
+L 1011 3872 
+L 1011 2400 
+L 1702 2400 
+Q 2221 2400 2470 2617 
+Q 2720 2835 2720 3181 
+Q 2720 3482 2486 3677 
+Q 2253 3872 1792 3872 
+z
+M 1894 1958 
+L 1011 1958 
+L 1011 442 
+L 1990 442 
+Q 2400 442 2621 630 
+Q 2842 819 2842 1184 
+Q 2842 1549 2595 1753 
+Q 2349 1958 1894 1958 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#HindSiliguri-Regular-52"/>
+     <use xlink:href="#HindSiliguri-Regular-5a" transform="translate(56.203125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-51" transform="translate(135.40625 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-48" transform="translate(189.40625 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-55" transform="translate(241.609375 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-1d" transform="translate(274.203125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-3" transform="translate(297.703125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-25" transform="translate(320.296875 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-44" transform="translate(377.390625 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-45" transform="translate(426.59375 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-58" transform="translate(483.59375 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-4f" transform="translate(537.59375 0)"/>
+    </g>
+    <!-- balance: 200 -->
+    <g style="fill: #e8edfa" transform="translate(363.82125 154.904063) scale(0.12 -0.12)">
+     <defs>
+      <path id="HindSiliguri-Regular-15" d="M 2886 0 
+L 243 0 
+L 243 429 
+Q 2227 1926 2227 2925 
+Q 2227 3322 1996 3536 
+Q 1766 3750 1376 3750 
+Q 870 3750 378 3373 
+L 378 3878 
+Q 832 4230 1421 4230 
+Q 1984 4230 2368 3904 
+Q 2752 3578 2752 2976 
+Q 2752 1843 941 442 
+L 2886 442 
+L 2886 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#HindSiliguri-Regular-45"/>
+     <use xlink:href="#HindSiliguri-Regular-44" transform="translate(57 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-4f" transform="translate(106.203125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-44" transform="translate(129.5 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-51" transform="translate(178.703125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-46" transform="translate(232.703125 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-48" transform="translate(279.796875 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-1d" transform="translate(332 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-3" transform="translate(355.5 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-15" transform="translate(378.09375 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-13" transform="translate(427.5 0)"/>
+     <use xlink:href="#HindSiliguri-Regular-13" transform="translate(481.90625 0)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p28de93218d">
+   <rect x="0" y="0" width="518.4" height="194.4"/>
+  </clipPath>
+ </defs>
+</svg>
