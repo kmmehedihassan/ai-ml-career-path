@@ -62,10 +62,10 @@ async function shown(mode, code) {
   }
   return run(code, '', ['Mina', '20', '5'])
 }
-for (const file of fs.readdirSync(path.join(repo, 'basics')).filter((f) => /^\d/.test(f)).sort()) {
+for (const file of fs.readdirSync(path.join(repo, 'basics'), { recursive: true }).filter((f) => /^(bn\/)?\d/.test(f)).sort()) {
   let text = fs.readFileSync(path.join(repo, 'basics', file), 'utf8')
   const tasks = findTasks(text)
-  if (tasks.length !== (text.match(/^### Your turn:/gm) || []).length) problems.push(`basics/${file}: a task is not complete`)
+  if (tasks.length !== (text.match(/^### (Your turn|আপনার পালা):/gm) || []).length) problems.push(`basics/${file}: a task is not complete`)
   for (const task of tasks) {
     count++
     text = text.replace(task.whole, '')
@@ -75,7 +75,7 @@ for (const file of fs.readdirSync(path.join(repo, 'basics')).filter((f) => /^\d/
     const start = await shown(task.mode, task.starter)
     if (!start.error && clean(start.printed) === clean(task.goal)) problems.push(`${where}: is solved already`)
   }
-  for (const [, info, code, goal] of text.matchAll(/^```(python|sql|python error)\n([\s\S]*?)^```\n+(?:It prints:\n+)?(?:```text\n([\s\S]*?)^```)?/gm)) {
+  for (const [, info, code, goal] of text.matchAll(/^```(python|sql|python error)\n([\s\S]*?)^```\n+(?:(?:It prints|এটি ছাপবে):\n+)?(?:```text\n([\s\S]*?)^```)?/gm)) {
     count++
     const { error, printed, needs_input } = await shown(info, code)
     const where = `basics/${file}: ${code.split('\n')[0]}`
