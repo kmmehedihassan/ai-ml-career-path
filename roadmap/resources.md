@@ -1,6 +1,8 @@
 # Free resources
 
-Short on purpose. For each topic, take **one** main resource and finish it. Checked in January 2027; sites change, so please report anything that is no longer free.
+**You don't need any of these to follow the roadmap.** The [basics](../basics/README.md), [lessons](../lessons/README.md) and [theory pages](../theory/README.md) cover every week. Come here when you want videos, a second explanation or more depth.
+
+For each topic, take **one** resource and finish it. Checked in January 2027; sites change, so please report anything that is no longer free.
 
 ## Foundations
 

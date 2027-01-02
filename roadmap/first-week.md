@@ -6,17 +6,17 @@ The hardest part is starting. This plan needs about an hour and a half a day and
 
 | Day | Do | Finished when |
 | --- | --- | --- |
-| **1** | Install [Python](https://www.python.org/downloads/) and [VS Code](https://code.visualstudio.com/). Run `print("hello")` from a file | You ran a file you wrote |
-| **2** | CS50P week 0: functions and variables | A script greets you by name |
-| **3** | CS50P week 1: conditions | A script says whether a number is even |
-| **4** | CS50P week 2: loops | A script prints a times table |
+| **1** | Read [your first program](../basics/01-your-first-program.md), and run its examples in the page | Both "Your turn" tasks are solved |
+| **2** | Install [Python](https://www.python.org/downloads/) and [VS Code](https://code.visualstudio.com/). Write a file that greets you by name | You ran a file you wrote |
+| **3** | Read [decisions](../basics/02-decisions.md) | A script says whether a number is even |
+| **4** | Read [loops](../basics/03-loops.md) | A script prints a times table |
 | **5** | Build a number-guessing game without a tutorial | You can play it and win |
-| **6** | Create a GitHub account. Do the first section of [Learn Git Branching](https://learngitbranching.js.org/). Push your game | Your game has a public link |
+| **6** | Create a GitHub account. Follow parts 1 to 5 of [Git and the terminal](../basics/10-git.md). Push your game | Your game has a public link |
 | **7** | Rest. Then write five lines: what you learned, and what confused you | It is in your [progress file](../PROGRESS.md) |
 
-CS50P is [here](https://cs50.harvard.edu/python/), and free to take.
+**Like videos better?** [CS50P](https://cs50.harvard.edu/python/) weeks 0 to 2, from Harvard, cover the same days. It is free, and optional.
 
-**Can't install anything today?** Write your code in the [sandbox](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox) on this site. It runs Python in your browser, even on a phone. Start with [say hello](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox#example=hello) on day 2 and [a times table](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox#example=table) on day 4. Still install Python this week if you can, because day 6 needs files on a computer.
+**Can't install anything today?** Skip day 2, and write your code in the [sandbox](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox) on this site. It runs Python in your browser, even on a phone. Start with [say hello](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox#example=hello) on day 2 and [a times table](https://kmmehedihassan.github.io/ai-ml-career-path/sandbox#example=table) on day 4. Still install Python this week if you can, because day 6 needs files on a computer.
 
 ## The number-guessing game
 

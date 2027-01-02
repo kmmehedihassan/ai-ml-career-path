@@ -11,7 +11,7 @@ You are ready if you can do these without help:
 - [ ] Use Git with a team
 - [ ] Write a SQL query with a join and a GROUP BY
 
-Missing one? Spend a week on it first.
+Missing one? Do its "Your turn" tasks in the [basics](../basics/README.md) first.
 
 ## The plan
 

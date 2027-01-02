@@ -1,6 +1,6 @@
 # The 36-week roadmap
 
-This page is the map. For **what to do each day**, open a phase:
+This page is the map. For **what to do next**, open a phase, or let the [website](https://kmmehedihassan.github.io/ai-ml-career-path/) show you one step at a time:
 
 | Weeks | Phase | At the end you can |
 | --- | --- | --- |
@@ -19,19 +19,19 @@ Want the ideas behind the code? Each phase has matching [theory pages](../theory
 
 **First time here?** Read [Start here](../START-HERE.md), then do [your first seven days](first-week.md). **Already a developer?** See the [12-week fast track](fast-track.md). **Struggling to keep going?** Read [study habits](study-habits.md).
 
-Links and prices are in [resources.md](resources.md). Project briefs are in [projects.md](projects.md).
+Every lesson you need is in this repo. Extra courses, if you like a second teacher, are in [resources.md](resources.md). Project briefs are in [projects.md](projects.md).
 
 ## Phase 1: Foundations (weeks 1–8)
 
 | Week | Learn | Build | You can move on when |
 | --- | --- | --- | --- |
-| 1 | Variables, conditions, loops ([CS50P, Harvard's free Python course](https://cs50.harvard.edu/python/), weeks 0–2) | A number-guessing game | You can write a loop without looking it up |
-| 2 | Exceptions, libraries, tests (CS50P 3–5) | [Exercise 01](../exercises/README.md) | You know why tests exist |
-| 3 | Files, regular expressions (CS50P 6–7) | A script that tidies a messy folder | You can read and write CSV and JSON |
-| 4 | Classes (CS50P 8) | A command-line expense tracker | You can explain `self` |
-| 5 | Git and the terminal | Put weeks 1–4 on GitHub | You can branch, merge and fix a conflict |
-| 6 | SQL: joins, grouping, window functions | [Exercise 02](../exercises/README.md) | You can explain LEFT and INNER JOIN |
-| 7 | NumPy and pandas; vectors and matrices | [Project 1](projects.md#project-1-answer-a-question-with-data) | You know what shape `X @ w` has |
+| 1 | Variables, conditions, loops ([basics 1](../basics/01-your-first-program.md) to 3) | A number-guessing game | You can write a loop without looking it up |
+| 2 | Functions, lists, dictionaries, errors, tests ([basics 4](../basics/04-functions.md) to 6) | [Exercise 01](../exercises/README.md) | You know why tests exist |
+| 3 | Files, regular expressions ([basics 7](../basics/07-files.md) and 8) | A script that tidies a messy folder | You can read and write CSV and JSON |
+| 4 | Classes ([basics 9](../basics/09-classes.md)) | A command-line expense tracker | You can explain `self` |
+| 5 | Git and the terminal ([basics 10](../basics/10-git.md)) | Put weeks 1–4 on GitHub | You can branch, merge and fix a conflict |
+| 6 | SQL: joins, grouping, window functions ([basics 11](../basics/11-sql.md) and 12) | [Exercise 02](../exercises/README.md) | You can explain LEFT and INNER JOIN |
+| 7 | NumPy and pandas ([basics 13](../basics/13-numpy.md) and 14); vectors and matrices | [Project 1](projects.md#project-1-answer-a-question-with-data) | You know what shape `X @ w` has |
 | 8 | Derivatives, probability ([Lesson 1](../lessons/01-maths-you-need.md)); type hints, Pydantic, FastAPI ([Lesson 13](../lessons/13-python-for-backends.md)) | Your [first API](../examples/first_api/README.md), with no model | You can explain a slope, and bad input gets a clear error |
 
 **How much maths do you need?** Enough to read a formula and say what each part does. Learn the rest when a topic asks for it. Many beginners quit because they try to finish all the maths first.
@@ -46,7 +46,7 @@ Links and prices are in [resources.md](resources.md). Project briefs are in [pro
 | 10 | Linear regression and gradient descent ([Lesson 2](../lessons/02-gradient-descent.md)) | Exercise 05 | You can explain the learning rate |
 | 11 | Logistic regression, regularisation | Exercise 06 | You know what L2 does to weights |
 | 12 | Metrics: precision, recall, F1, ROC AUC ([Lesson 3](../lessons/03-metrics.md)) | Exercise 03 | You can choose a metric for a rare disease test |
-| 13 | Trees, random forests, gradient boosting ([Lesson 5](../lessons/05-trees-and-boosting.md)) | Exercise 07 | You can compare bagging and boosting |
+| 13 | Trees, random forests, gradient boosting ([Lesson 5](../lessons/05-trees-and-boosting.md)); [scikit-learn](../basics/15-scikit-learn.md) | Exercise 07 | You can compare bagging and boosting |
 | 14 | Clustering, PCA | Exercise 08 | You can say when k-means fails |
 | 15–16 | scikit-learn pipelines, cross-validation, error analysis | Read the [churn example](../examples/tabular_ml/README.md), then [Project 2](projects.md#project-2-a-prediction-model-you-can-trust) | You beat a baseline and can say where the model fails |
 
@@ -56,9 +56,9 @@ Links and prices are in [resources.md](resources.md). Project briefs are in [pro
 
 | Week | Learn | Build | You can move on when |
 | --- | --- | --- | --- |
-| 17 | Neurons, backpropagation ([Lesson 6](../lessons/06-neural-networks.md), then Karpathy, lecture 1) | Exercise 14, a tiny autograd | You can do backprop by hand on a small graph |
-| 18 | PyTorch: tensors, datasets, the training loop | Train on FashionMNIST | You can write the loop from memory |
-| 19 | Overfitting, dropout, normalisation, transfer learning | Fine-tune an image model on your own photos | You can read a loss curve |
+| 17 | Neurons, backpropagation ([Lesson 6](../lessons/06-neural-networks.md)) | Exercise 14, a tiny autograd | You can do backprop by hand on a small graph |
+| 18 | PyTorch: tensors, datasets, the training loop ([basics 16](../basics/16-pytorch.md)) | Train on FashionMNIST | You can write the loop from memory |
+| 19 | Transfer learning, augmentation, reading mistakes ([basics 17](../basics/17-your-own-photos.md)) | Fine-tune an image model on your own photos | You can read a loss curve |
 | 20 | Softmax, attention, transformers ([Lesson 8](../lessons/08-attention.md)) | Exercises 09 and 10 | You can explain attention without equations |
 
 No GPU? Google Colab and Kaggle both offer free notebooks with limited GPU time.
@@ -82,10 +82,10 @@ Low budget? Small open models run on a laptop with a tool such as Ollama. Hosted
 
 | Week | Learn | Build | You can move on when |
 | --- | --- | --- | --- |
-| 27 | A model behind your API ([Lesson 12](../lessons/12-shipping.md)) | Read the [model API](../examples/model_api/README.md), then wrap Project 2 or 3 in one | Bad input returns a clear error |
-| 28 | Docker | Put the API in a container | It runs on another computer |
-| 29 | Tests, GitHub Actions, logging | Exercise 19; tests run on every push | A broken change is caught before release |
-| 30 | Cloud basics, monitoring, drift | Exercises 17 and 18, then [Project 5](projects.md#project-5-ship-and-monitor-a-service) | You would know within an hour if it broke |
+| 27 | A model behind your API ([Lesson 12](../lessons/12-shipping.md), [basics 18](../basics/18-a-solid-api.md)) | Read the [model API](../examples/model_api/README.md), then wrap Project 2 or 3 in one | Bad input returns a clear error |
+| 28 | Docker ([basics 19](../basics/19-docker.md)) | Put the API in a container | It runs on another computer |
+| 29 | Tests, GitHub Actions ([basics 20](../basics/20-automatic-checks.md)) | Exercise 19; tests run on every push | A broken change is caught before release |
+| 30 | Going online, monitoring, drift ([basics 21](../basics/21-going-live.md)) | Exercises 17 and 18, then [Project 5](projects.md#project-5-ship-and-monitor-a-service) | You would know within an hour if it broke |
 
 Learn **one** cloud. The ideas carry over to the others.
 

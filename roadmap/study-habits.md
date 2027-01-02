@@ -47,7 +47,7 @@ If English isn't your first language:
 
 ## With a slow connection or an old laptop
 
-- On the website, [save everything once](https://kmmehedihassan.github.io/ai-ml-career-path/offline) on good Wi-Fi, about 16 MB. Lessons, quiz, sandbox and exercises then work without internet, also on a phone.
+- On the website, [save everything once](https://kmmehedihassan.github.io/ai-ml-career-path/offline) on good Wi-Fi, about 18 MB. Lessons, quiz, sandbox and exercises then work without internet, also on a phone.
 - The exercises and lessons here work offline once you have cloned the repo and installed the packages.
 - Use Kaggle or Colab notebooks for deep learning, so the heavy work runs on their machines.
 - Download videos on good Wi-Fi where the site allows it.
