@@ -2,6 +2,8 @@
 
 Reading answers feels like progress. Saying them to another person **is** progress. Find a friend, swap roles and use these scripts.
 
+**Nobody around?** The [mock interview room](https://kmmehedihassan.github.io/ai-ml-career-path/mock) on the website asks the questions, runs the clock and lets you listen back.
+
 ## Rules
 
 - Use a timer, keep cameras on and don't help.

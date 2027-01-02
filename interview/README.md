@@ -2,6 +2,8 @@
 
 **Interview soon?** Use the short prep for your role: [AI engineer](ai-engineer-prep.md) or [ML engineer](ml-engineer-prep.md). Each has a self-check, twelve questions, and plans for 3, 7 or 14 days.
 
+Want to practise talking? Try a [mock interview](https://kmmehedihassan.github.io/ai-ml-career-path/mock), alone and out loud.
+
 New to programming? Warm up with the [starter questions](00-starter.md) first.
 
 ## What the rounds look like
