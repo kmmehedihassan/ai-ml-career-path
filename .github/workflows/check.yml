@@ -39,6 +39,9 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - run: npm ci
         working-directory: site
+      - name: Test the CV tool
+        run: node check_cv.mjs
+        working-directory: site
       - name: Run every "Try it" block in the website's Python
         run: node check_sandbox.mjs
         working-directory: site
