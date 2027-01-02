@@ -33,6 +33,7 @@ const sidebar = [
   { text: 'Start here', link: '/start' },
   section('Roadmap', 'roadmap', ['first-week', 'phase-1-foundations', 'phase-2-machine-learning', 'phase-3-deep-learning',
     'phase-4-llms-rag-agents', 'phase-5-ship-it', 'phase-6-get-hired', 'fast-track', 'study-habits', 'projects', 'resources']),
+  section('Basics, from zero', 'basics'),
   section('Lessons', 'lessons'),
   section('Theory', 'theory', ['memory-tricks']),
   { text: 'Practice', collapsed: true, items: [
@@ -61,8 +62,8 @@ const sidebar = [
   ] },
 ]
 // The career folder has no overview page; templates sit with the reference.
-sidebar[10].items.shift()
-sidebar[11].items.push({ text: 'Templates', link: '/templates/' })
+sidebar[11].items.shift()
+sidebar[12].items.push({ text: 'Templates', link: '/templates/' })
 
 // Make the same heading anchors as GitHub, so shared links work in both places.
 const slugify = (s) =>
@@ -100,8 +101,8 @@ export default defineConfig({
         if (info === 'mermaid') return `<Diagram code="${encodeURIComponent(tokens[i].content)}" />`
         const html = fence(tokens, i, options, env, self)
         // Code on these pages runs in the sandbox. "python no-run" marks the few blocks that can't.
-        const runs = /^(python|sql)$/.test(info) && /^(lessons|theory|interview)\//.test(env.relativePath)
-        return runs ? html.replace(/<\/div>\s*$/, `<button type="button" class="try-code" data-lang="${info}">Try it</button></div>`) : html
+        const runs = /^(python|sql|python error)$/.test(info) && /^(basics|lessons|theory|interview)\//.test(env.relativePath)
+        return runs ? html.replace(/<\/div>\s*$/, `<button type="button" class="try-code" data-lang="${info.split(' ')[0]}">Try it</button></div>`) : html
       }
     },
   },
@@ -109,11 +110,13 @@ export default defineConfig({
     logo: '/icon.svg',
     nav: [
       { text: 'Today', link: '/today' },
-      { text: 'Start here', link: '/start' },
-      { text: 'Learn', activeMatch: '/(roadmap|lessons|theory)/', items: [
-        { text: 'Roadmap', link: '/roadmap/' },
+      { text: 'My path', link: '/#path', activeMatch: '/week/' },
+      { text: 'Learn', activeMatch: '/(start|roadmap|basics|lessons|theory)', items: [
+        { text: 'How it works', link: '/start' },
+        { text: 'Basics, from zero', link: '/basics/' },
         { text: 'Lessons', link: '/lessons/' },
         { text: 'Theory', link: '/theory/' },
+        { text: 'The plan on one page', link: '/roadmap/' },
       ] },
       { text: 'Practice', activeMatch: '/(sandbox|predict|exercises|play|quiz)', items: [
         { text: 'Sandbox: Python and SQL', link: '/sandbox' },

@@ -19,7 +19,9 @@ import Play from './Play.vue'
 import Predict from './Predict.vue'
 import Prep from './Prep.vue'
 import Quiz from './Quiz.vue'
+import Task from './Task.vue'
 import Today from './Today.vue'
+import Week from './Week.vue'
 import { load, practised } from './habit.js'
 import { startOffline } from './offline.js'
 import { read, write } from './store.js'
@@ -56,7 +58,7 @@ export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app }) {
-    for (const [name, component] of Object.entries({ Diagram, Exercise, ExerciseList, Fig, Finder, Gallery, Home, Mock, Offline, Play, Predict, Prep, Quiz, Sandbox, Today })) app.component(name, component)
+    for (const [name, component] of Object.entries({ Diagram, Exercise, ExerciseList, Fig, Finder, Gallery, Home, Mock, Offline, Play, Predict, Prep, Quiz, Sandbox, Task, Today, Week })) app.component(name, component)
   },
   setup() {
     const route = useRoute()
