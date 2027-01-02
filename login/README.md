@@ -2,7 +2,7 @@
 
 Visitors can sign in with Google or an email, and their progress follows them to every device. It runs on [Firebase](https://firebase.google.com), on the free plan, without a credit card.
 
-Until you finish the setup below, the website hides everything about accounts.
+**This site is already set up.** The steps below are for your own copy. Until you finish them, a copy of this site hides everything about accounts.
 
 ## Set it up, once (about 10 minutes)
 
@@ -17,7 +17,7 @@ Until you finish the setup below, the website hides everything about accounts.
 1. In the menu, open **Authentication** and press **Get started**.
 2. Under **Sign-in method**, enable **Email/Password**. Leave "Email link" off.
 3. Press **Add new provider**, choose **Google**, enable it, choose your email as support email, and save.
-4. Under **Settings**, **Authorized domains**, add `kmmehedihassan.github.io`.
+4. Under **Settings**, **Authorized domains**, add your site's address, such as `kmmehedihassan.github.io`.
 
 **3. Make the database**
 
@@ -32,7 +32,7 @@ Until you finish the setup below, the website hides everything about accounts.
 
 1. Press the gear next to "Project overview", and then **Project settings**.
 2. Under **Your apps**, press the `</>` button. Name it `website`. You don't need Firebase Hosting.
-3. It shows a `firebaseConfig`. Copy the part in curly brackets into [`site/.vitepress/theme/account-config.js`](../site/.vitepress/theme/account-config.js), in place of `null`:
+3. It shows a `firebaseConfig`. Copy the part in curly brackets into [`site/.vitepress/theme/account-config.js`](../site/.vitepress/theme/account-config.js), in place of the one that is there, and change `owner` to your GitHub name:
 
 ```js
 const config = {
