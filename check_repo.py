@@ -39,12 +39,34 @@ def outline(path):
     return found
 
 
+def check_plan():
+    """Every step says what, how and when it is done, and each week adds up to ten hours."""
+    errors, hours = [], {}
+    digits = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+    for page in [*sorted((ROOT / "roadmap").glob("phase-*.md")), ROOT / "roadmap/bn/phase-1-foundations.md"]:
+        bangla = page.parent.name == "bn"
+        how, done = ("**কীভাবে:**", "**শেষ হবে যখন:**") if bangla else ("**How:**", "**Done when:**")
+        for week in re.split(r"^## (?=Week|সপ্তাহ)", page.read_text(encoding="utf-8"), flags=re.M)[1:]:
+            number = int(re.match(r"\S+ (\d+)", week)[1].translate(digits))
+            times = [int(h.translate(digits)) for h in re.findall(r"^- \[ \] \*\*\S+, (\d+) (?:h|ঘণ্টা):\*\* ", week, re.M)]
+            steps = week.count("\n- [ ] ")
+            if not (len(times) == steps == week.count(f"\n  - {how}") == week.count(f"\n  - {done}")):
+                errors.append(f"{page.name}: week {number} has an incomplete step")
+            if sum(times) != 10:
+                errors.append(f"{page.name}: week {number} adds up to {sum(times)} hours")
+            if hours.setdefault(number, times) != times:
+                errors.append(f"week {number}: the Bangla plan has other hours")
+    return errors
+
+
 def main():
     errors = []
     pages = [p for p in ROOT.rglob("*.md") if not any(
         part in (".venv", ".pytest_cache", "node_modules", "site") for part in p.parts)]
     for page in pages:
-        for link in LINK.findall(page.read_text(encoding="utf-8")):
+        # Code such as rows[0](x) only looks like a link.
+        text = re.sub(r"^```.*?^```", "", page.read_text(encoding="utf-8"), flags=re.M | re.S)
+        for link in LINK.findall(text):
             name, _, anchor = link.partition("#")
             target = (page.parent / name).resolve() if name else page
             where = page.relative_to(ROOT)
@@ -71,6 +93,8 @@ def main():
             questions, answers = quiz.load_page(page)
             if not questions or len(questions) != len(answers):
                 errors.append(f"{page.name}: {len(questions)} questions, {len(answers)} answers")
+
+    errors += check_plan()
 
     solutions = sorted((ROOT / "exercises" / "solutions").glob("ex*.py"))
     for solution in solutions:

@@ -24,3 +24,13 @@ The website is built from these same Markdown files. To preview it: `cd site && 
 Translations are very welcome, starting with [Bangla](README.bn.md).
 
 Write simply. Many readers use English as a second language.
+
+## Tasks inside a lesson
+
+In the [basics](basics/README.md), a part called `### Your turn: ...` becomes an editor on the website. Write it in this order: the task, the starting code, `It should print:` with the goal in a `text` block, and one answer inside `<details><summary>Show one answer</summary>`.
+
+`node site/check_sandbox.mjs` runs the answer and compares it with the goal. It also makes sure that the starting code isn't right already.
+
+## Steps in the roadmap
+
+Each step needs four things: a kind with its hours (`**Learn, 2 h:**`), what to do, a `**How:**` line and a `**Done when:**` line. A week adds up to 10 hours, and the Bangla plan has the same hours. `python check_repo.py` checks this.
