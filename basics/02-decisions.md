@@ -1,5 +1,7 @@
 # Decisions
 
+**English** | [বাংলা](bn/02-decisions.md)
+
 > **In one line:** `if` lets a program choose what to do.
 
 **Level:** easy. **Time:** 40 minutes. **You need:** [your first program](01-your-first-program.md).

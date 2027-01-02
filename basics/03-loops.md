@@ -1,5 +1,7 @@
 # Loops
 
+**English** | [বাংলা](bn/03-loops.md)
+
 > **In one line:** a loop repeats some lines, so you don't have to write them again.
 
 **Level:** easy. **Time:** 60 minutes. **You need:** [decisions](02-decisions.md).

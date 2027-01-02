@@ -1,5 +1,7 @@
 # Your first program
 
+**English** | [বাংলা](bn/01-your-first-program.md)
+
 > **In one line:** a program is a list of instructions, and the computer follows them from top to bottom.
 
 **Level:** easy. **Time:** 45 minutes. **You need:** nothing. Every example runs in your browser.
