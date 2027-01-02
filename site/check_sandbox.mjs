@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { loadPyodide, version } from 'pyodide'
 import { EXAMPLES } from './.vitepress/theme/examples.js'
+import { PUZZLES } from './.vitepress/theme/puzzles.js'
 
 const site = import.meta.dirname
 const theme = path.join(site, '.vitepress/theme')
@@ -59,5 +60,19 @@ for (const example of EXAMPLES) {
   if (Boolean(error) !== (example.id === 'bug')) problems.push(`example ${example.id}: ${error?.text ?? 'should have a bug'}`)
 }
 
-console.log(problems.length ? problems.join('\n\n') : `All ${count} code blocks and examples run in the sandbox`)
+for (const puzzle of PUZZLES) {
+  count++
+  let real
+  if (puzzle.mode === 'sql') {
+    const { error, tables } = sql(puzzle.code)
+    real = error ? 'error' : tables[0].rows.map((row) => row.join(' | ')).join('\n')
+  } else {
+    const { error, printed } = await run(puzzle.code)
+    real = error ? 'error' : printed.trim() || 'nothing'
+  }
+  if (real !== puzzle.options[0]) problems.push(`puzzle ${puzzle.id}: says ${puzzle.options[0]}, but it is ${real}`)
+  if (new Set(puzzle.options).size !== 4) problems.push(`puzzle ${puzzle.id}: needs four different options`)
+}
+
+console.log(problems.length ? problems.join('\n\n') : `All ${count} code blocks, examples and puzzles run in the sandbox`)
 process.exit(problems.length ? 1 : 0)
