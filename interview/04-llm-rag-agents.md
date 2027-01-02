@@ -47,6 +47,33 @@ The maximum number of tokens a model can handle at once, input and output togeth
 
 </details>
 
+### What is context engineering?
+
+<details>
+<summary>Answer</summary>
+
+Deciding what the model sees at each step: rules, tools, documents, conversation and tool results. Prompt engineering writes one good instruction. Context engineering manages the whole window over a long task. The main moves: fetch documents only when they are needed, return less from tools, clear old tool results, summarise before the window is full, and save important facts outside. It matters because models get worse at finding details in a full window, and because every step pays for everything in it ([lesson 16](../lessons/16-context-engineering.md)).
+
+</details>
+
+### Your agent works for ten steps and gets confused after thirty. Why?
+
+<details>
+<summary>Answer</summary>
+
+Look at what fills its context at step thirty. Usually old tool results push out or hide the goal. I would print the context, count the tokens of each part, then clear old results, make tools return less, and compact into a summary that keeps the goal, the decisions, exact names and the open questions. Then I would run the same test tasks again. Also check the other cause: errors add up, so at 95% per step, twenty steps succeed only 36% of the time.
+
+</details>
+
+### Why can the order of a prompt change its cost?
+
+<details>
+<summary>Answer</summary>
+
+Prompt caching reuses the beginning of a prompt, but only up to the first difference. Stable parts go first: rules, tools, documents. What changes goes last. A date or a user's name at the top breaks the cache for everything behind it.
+
+</details>
+
 ### How do you get reliable JSON from an LLM?
 
 <details>
@@ -118,6 +145,24 @@ Ask one question first: **was the right passage in the prompt?**
 - **Yes → generation problem.** Check the prompt, too much irrelevant text, or the model.
 
 Take 30 failures and label each one by cause. Fix the largest group. Changing the prompt at random is the classic beginner mistake.
+
+</details>
+
+### A user asks "And for part-time staff?" and your search finds nonsense. What do you do?
+
+<details>
+<summary>Answer</summary>
+
+The search sees only that half sentence. Before searching, a small model rewrites it into a complete question, using the last messages: "sick leave rules for part-time staff". Questions with two parts are split into two searches. Log the rewritten question, because a bad rewrite is a new way to fail ([lesson 17](../lessons/17-better-search.md)).
+
+</details>
+
+### How do you get reliable data out of messy PDFs?
+
+<details>
+<summary>Answer</summary>
+
+Sort them first: text, scan, or tables. Use the cheapest tool that works for each kind, and a model that reads images only for the difficult ones. Keep table headers with their numbers. Then check by machine: empty pages, characters per page, sums that must add up. A model can misread a digit and still look right, so failed checks go to a person. Measure it alone, on facts that you looked up by hand, because no later step can repair lost text ([lesson 19](../lessons/19-real-documents.md)).
 
 </details>
 
@@ -195,7 +240,7 @@ You describe each tool with a name, purpose and input schema. The model replies 
 <details>
 <summary>Answer</summary>
 
-The Model Context Protocol is an open standard for connecting AI applications to tools and data. Like USB-C: write one server for your database, and any compatible application can use it. It standardises the connection, but you still need authentication, permissions and trust in the servers you connect.
+The Model Context Protocol is an open standard for connecting AI applications to tools and data. Like USB-C: write one server for your database, and any compatible application can use it. A server offers tools, resources and prompts. Since the version of July 2026, every request stands alone, so a server keeps no session. It standardises the connection, but you still need authentication, permissions inside every tool, and trust in the servers you connect ([lesson 18](../lessons/18-mcp.md)).
 
 </details>
 
@@ -279,6 +324,15 @@ If a call triggers an action, give it an id so that a retry can't do it twice. M
 <summary>Answer</summary>
 
 Stream when a **person** is reading. The total time is the same, but they see the first words in under a second instead of waiting for all of it. Don't stream when a **program** reads the output, or when it must be checked before anyone sees it, because you can't validate half an answer. Plan for a stream that breaks midway, and cancel the call when the user leaves.
+
+</details>
+
+### How do you work with AI coding tools, and why should we trust the result?
+
+<details>
+<summary>Answer</summary>
+
+I say what I want and how I will check it, ask for a plan first, and go in small steps with tests after each one. I read the whole change before I commit it. I look especially at changed tests, hidden errors, unknown packages and secrets. The code has my name on it, so I must be able to explain every line. Then tell a true story about a mistake you caught ([lesson 20](../lessons/20-ai-coding-tools.md)).
 
 </details>
 
