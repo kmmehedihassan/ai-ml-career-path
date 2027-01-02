@@ -20,6 +20,7 @@ async function install() {
 <template>
   <div class="offline">
     <div class="today-hello"><Doel quiet :mood="offline.saved && !old ? 'cheer' : 'happy'" :size="118" /><p class="bubble" aria-live="polite">{{ say }}</p></div>
+    <div class="offline-box">
     <template v-if="offline.able">
       <div v-if="offline.busy" class="offline-bar">
         <progress :max="offline.total || 1" :value="offline.done" aria-label="Saving" />
@@ -33,6 +34,7 @@ async function install() {
       <p v-if="offline.problem" role="status"><strong>{{ offline.problem }}</strong></p>
       <p v-if="size && !offline.saved && !offline.busy">About {{ size }} MB. On mobile data, you may want to wait for Wi-Fi.</p>
     </template>
-    <p v-else>This browser can’t save the site. Try a newer one, and not a private window.</p>
+    <p v-else-if="offline.checked">This browser can’t save the site. Try a newer one, and not a private window.</p>
+    </div>
   </div>
 </template>

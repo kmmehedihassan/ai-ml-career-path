@@ -4,14 +4,28 @@ import { withBase } from 'vitepress'
 import { run } from './python.js'
 import { read, write } from './store.js'
 
-export const offline = reactive({ able: false, saved: null, latest: null, busy: false, done: 0, total: 0, problem: '', install: null, installed: false })
-const list = async () => (await fetch(withBase('/offline.json'), { cache: 'no-store' })).json()
+export const offline = reactive({ checked: false, able: false, saved: null, latest: null, busy: false, done: 0, total: 0, problem: '', install: null, installed: false })
+const list = async () => (await fetch(withBase(`/offline.json?at=${Date.now()}`), { cache: 'no-store' })).json()
+
+// One dropped file should not end the whole download.
+async function get(url) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const answer = await fetch(url, { signal: AbortSignal.timeout(30000) })
+      if (answer.ok) return answer
+      throw new Error(`${answer.status} ${url}`)
+    } catch (error) {
+      if (attempt === 4) throw error
+      await new Promise((go) => setTimeout(go, attempt * 1500))
+    }
+  }
+}
 
 export async function startOffline() {
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); offline.install = e })
   addEventListener('appinstalled', () => { offline.install = null; offline.installed = true })
   offline.installed = matchMedia('(display-mode: standalone)').matches
-  if (!('serviceWorker' in navigator) || !('caches' in window) || import.meta.env.DEV) return
+  if (!('serviceWorker' in navigator) || !('caches' in window) || import.meta.env.DEV) { offline.checked = true; return }
   try {
     await navigator.serviceWorker.register(withBase('/sw.js'), { scope: withBase('/') })
     offline.able = true
@@ -19,6 +33,7 @@ export async function startOffline() {
     offline.latest = await list()
     await tidy(offline.latest)
   } catch { /* no connection, or storage is blocked */ }
+  offline.checked = true
 }
 
 // After an update, files of the old version are only taking up space.
@@ -47,9 +62,7 @@ export async function saveAll() {
     await Promise.all(Array.from({ length: 6 }, async () => {
       while (waiting.length) {
         const url = waiting.pop()
-        const answer = await fetch(url)
-        if (!answer.ok) throw new Error(url)
-        await cache.put(url, answer)
+        await cache.put(url, await get(url))
         offline.done++
       }
     }))

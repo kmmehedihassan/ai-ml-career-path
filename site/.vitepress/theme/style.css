@@ -585,6 +585,7 @@ button:disabled { opacity: .5; cursor: default; }
 
 /* Offline, and the line under each page */
 .offline { margin: 20px 0; }
+.offline-box { min-height: 128px; }      /* so nothing jumps when the button appears */
 .offline-bar { display: flex; gap: 14px; align-items: center; margin: 18px 0; font-variant-numeric: tabular-nums; }
 .offline-bar progress { flex: 1; max-width: 420px; height: 14px; accent-color: #1d3fa8; }
 .unclear { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--text-soft); font-size: 15px; line-height: 1.6; }
