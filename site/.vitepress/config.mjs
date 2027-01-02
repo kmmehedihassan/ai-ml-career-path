@@ -60,6 +60,9 @@ const sidebar = [
   { text: 'বাংলা', collapsed: true, items: [
     { text: 'শুরু', link: '/bangla' },
     { text: 'প্রথম সাত দিন', link: '/roadmap/bn/first-week' },
+    { text: 'লেসন ১: প্রথম প্রোগ্রাম', link: '/basics/bn/01-your-first-program' },
+    { text: 'লেসন ২: সিদ্ধান্ত নেওয়া', link: '/basics/bn/02-decisions' },
+    { text: 'লেসন ৩: Loop', link: '/basics/bn/03-loops' },
     { text: 'সপ্তাহ ১ থেকে ৮', link: '/roadmap/bn/phase-1-foundations' },
   ] },
 ]
