@@ -11,7 +11,7 @@ const open = ref(false)
 const close = ref(null)
 let opener
 
-const quiet = computed(() => /\/(predict|mock|offline)$/.test(route.path))   // opens when asked, but shows no button
+const quiet = computed(() => /\/(predict|mock|offline|ai-ml-career-path\/|week\/\d+)$/.test(route.path))   // opens when asked, but shows no button
 const offered = computed(() => !/\/(sandbox|today)$/.test(route.path))
 
 function show() {

@@ -1,152 +1,89 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
-import { data } from './content.data.js'
-import { read, write } from './store.js'
-import { currentWeek, habit, load, practised } from './habit.js'
+import { currentWeek, habit, hasStep, load, markStep, nextStep } from './habit.js'
 import Doel from './Doel.vue'
 import Finder from './Finder.vue'
-import Gallery from './Gallery.vue'
-import Journey from './Journey.vue'
-import Play from './Play.vue'
-
-const all = data.phases.flatMap((p) => p.weeks)
-const open = ref(1)
-const done = ref([])         // weeks
-const checked = ref({})      // page -> finished steps, shared with the phase pages
-
-const week = computed(() => all[open.value - 1])
-const isDone = computed(() => done.value.includes(open.value))
-const has = (w, step) => (checked.value[w.page] || []).includes(step.key)
-const left = computed(() => week.value.steps.filter((s) => !has(week.value, s)).length)
-
-function saveWeeks(list) {
-  done.value = list
-  write('weeks', list)
-}
-function tickWeek() {
-  saveWeeks(isDone.value ? done.value.filter((n) => n !== open.value) : [...done.value, open.value])
-}
-function tickStep(step) {
-  const page = week.value.page
-  const list = checked.value[page] || []
-  checked.value = { ...checked.value, [page]: has(week.value, step) ? list.filter((k) => k !== step.key) : [...list, step.key] }
-  write(`checks:${page}`, checked.value[page])
-  if (has(week.value, step)) practised('step')
-  if (!left.value && !isDone.value) tickWeek()
-}
+import KindIcon from './KindIcon.vue'
+import PathMap from './PathMap.vue'
+import StepCard from './StepCard.vue'
 
 const poked = ref('')
-const speech = computed(() => poked.value || (habit.days.length
-  ? 'Welcome back! Three small things today?'
-  : 'Hi, I’m Doel. Answer three questions, and I’ll find your first step.'))
+const started = computed(() => habit.ready && (habit.days.length > 0 || habit.weeks.length > 0))
+const week = computed(() => currentWeek.value)
+const step = computed(() => nextStep.value || week.value.steps[0])
+const at = computed(() => week.value.steps.indexOf(step.value) + 1)
+const count = computed(() => week.value.steps.filter((s) => hasStep(week.value, s)).length)
+const speech = computed(() => poked.value || (started.value ? 'Welcome back! I kept your place.' : 'Hi, I’m Doel. You do the steps, and I come along.'))
 
-onMounted(() => {
-  checked.value = Object.fromEntries(data.phases.map((p) => [p.weeks[0].page, read(`checks:${p.weeks[0].page}`, [])]))
-  const finished = all.filter((w) => w.steps.every((s) => has(w, s))).map((w) => w.n)
-  done.value = [...new Set([...read('weeks', []), ...finished])]
-  load()
-  open.value = currentWeek.value.n
-})
-
-const shelves = [
-  ['Today', '/today', 'Three small things a day, a mango tree that grows, and a bird with opinions.'],
-  ['Sandbox', '/sandbox', 'Write and run any Python or SQL. Nothing to install, and it works on a phone.'],
-  ['Guess the output', '/predict', '34 small puzzles. Guess what the code prints, then watch it run line by line.'],
-  ['Lessons', '/lessons/', '15 ideas worked out by hand, with numbers small enough to check on paper.'],
-  ['Theory', '/theory/', '18 topics in plain words, each with an everyday picture and a curve.'],
-  ['Coding exercises', '/exercises/', '20 exercises you write and test right here in the browser, from easy to hard.'],
-  ['Examples', '/examples/', 'Four small projects to read and run, mistakes and trade-offs included.'],
-  ['Short job prep', '/prep', 'Interview soon? Find your weakest topics and get a plan for 3, 7 or 14 days.'],
-  ['Mock interview', '/mock', 'Hear a question, answer out loud against the clock, then listen to yourself.'],
-  ['Interview questions', '/interview/', '124 questions with answers, five system designs and a mock interview kit.'],
-  ['Getting hired', '/career/getting-hired', 'CV, portfolio, finding openings, and what to do when nobody replies.'],
-  ['Offline', '/offline', 'Save the whole site on your phone, with Python, and learn without internet.'],
+const KINDS = [
+  ['Learn', 'Read a short lesson, and run every example in the page.'],
+  ['Practise', 'Small tasks that tell you at once whether you are right.'],
+  ['Build', 'Make the thing yourself. Most of your time goes here.'],
+  ['Explain', 'Say it in your own words. Where you stop is what to review.'],
 ]
+const SHELVES = [
+  ['Learn', [['Basics, from zero', '/basics/', 'Python, Git, SQL, pandas, PyTorch, Docker'], ['Lessons', '/lessons/', 'The big ideas, worked out by hand'], ['Theory', '/theory/', 'The same ideas as everyday pictures'], ['Free videos and courses', '/roadmap/resources', 'Extra, if you like a second teacher']]],
+  ['Practise', [['Today', '/today', 'Three small things, and a mango tree'], ['Sandbox', '/sandbox', 'Write and run any Python or SQL'], ['Guess the output', '/predict', '34 puzzles, then watch the code run'], ['Coding exercises', '/exercises/', '20 exercises with tests'], ['Ideas you can move', '/play', 'Seven demos with sliders'], ['Quiz', '/quiz', 'All questions, by topic']]],
+  ['Get the job', [['Short job prep', '/prep', 'A plan for 3, 7 or 14 days'], ['Mock interview', '/mock', 'Answer out loud, against the clock'], ['Interview questions', '/interview/', '124 questions with answers'], ['Getting hired', '/career/getting-hired', 'CV, portfolio and applications'], ['Use it offline', '/offline', 'Everything on your phone, without internet']]],
+]
+
+onMounted(load)
 </script>
 
 <template>
   <div class="home">
-    <header class="intro">
-      <div>
-        <h1>From your first Python script to your first AI job</h1>
-        <p>A free 36-week plan for beginners, in simple English, with a page in <a :href="withBase('/bangla')">বাংলা</a>. Every week has small steps, so you always know what to do next.</p>
-        <p>New here? <a :href="withBase('/start')">Read how it works</a> in ten minutes, or <a :href="withBase('/sandbox')">write your first program now</a>. Nothing to install.</p>
+    <header class="hero">
+      <div class="hero-words">
+        <h1>From your first line of Python to your first AI job</h1>
+        <p>36 weeks, one clear step at a time. Every lesson is here, the code runs in the page, and it’s free. You don’t need another course.</p>
         <div class="today-hello">
-          <Doel :size="118" @talk="poked = $event" />
-          <div><p class="bubble" aria-live="polite">{{ speech }}</p><a v-if="habit.days.length" class="solid" :href="withBase('/today')">Open today’s practice</a></div>
+          <Doel :size="128" @talk="poked = $event" />
+          <p class="bubble" aria-live="polite">{{ speech }}</p>
         </div>
       </div>
-      <Finder />
+      <section class="next-step" aria-labelledby="next-title">
+        <h2 id="next-title">{{ started ? 'Your next step' : 'Your first step' }}</h2>
+        <p class="next-where"><a :href="withBase(week.link)">Week {{ week.n }}: {{ week.title }}</a>, step {{ at }} of {{ week.steps.length }}</p>
+        <StepCard :step="step" :first="!started" @tick="markStep(week, step)" />
+        <p class="next-other"><template v-if="started && count">{{ count }} of {{ week.steps.length }} steps done this week. </template>Not your level? <a href="#find">Find your week</a></p>
+      </section>
     </header>
 
-    <section class="plan" aria-labelledby="plan-title">
-      <h2 id="plan-title">Your 36 weeks</h2>
-      <p class="plan-lead">{{ done.length ? `${done.length} of 36 weeks done. Saved in this browser.` : 'Choose a week to see its steps. Tick them off as you go.' }}</p>
-      <div class="plan-body">
-        <div class="plan-map">
-          <Journey v-model="open" />
-          <div class="sheet">
-            <div v-for="phase in data.phases" :key="phase.name" class="sheet-row" role="group" :aria-label="phase.name">
-              <span class="sheet-name">{{ phase.name }}</span>
-              <span class="boxes">
-                <button
-                  v-for="w in phase.weeks" :key="w.n" type="button"
-                  :class="['box', { done: done.includes(w.n), open: w.n === open }]"
-                  :aria-pressed="w.n === open"
-                  :aria-label="`Week ${w.n}, ${w.title}${done.includes(w.n) ? ', done' : ''}`"
-                  @click="open = w.n"
-                >{{ w.n }}</button>
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="week">
-          <h3>Week {{ week.n }}: {{ week.title }}</h3>
-          <p v-html="week.idea" />
-          <ul>
-            <li v-for="step in week.steps" :key="step.key">
-              <label><input type="checkbox" :checked="has(week, step)" @change="tickStep(step)"><span v-html="step.html" /></label>
-            </li>
-          </ul>
-          <p class="week-done"><strong>Move on when:</strong> <span v-html="week.done" /></p>
-          <div class="week-actions">
-            <button type="button" :class="isDone ? 'quiet' : 'solid'" @click="tickWeek">{{ isDone ? 'Not done after all' : `Week ${week.n} is done` }}</button>
-            <a :href="withBase(week.link)">Open the full page</a>
-          </div>
-        </div>
+    <section id="path" class="path" aria-labelledby="path-title">
+      <div class="path-head">
+        <h2 id="path-title">The whole way, in 36 weeks</h2>
+        <p>{{ habit.weeks.length ? `${habit.weeks.length} of 36 weeks walked. ` : '' }}You leave the village at dawn, and reach the city at night. Choose any stone to open that week.</p>
       </div>
+      <PathMap />
     </section>
 
-    <section class="method" aria-labelledby="method-title">
-      <h2 id="method-title">How to study, every week</h2>
+    <section class="kinds" aria-labelledby="kinds-title">
+      <h2 id="kinds-title">Every week works the same way</h2>
       <ol>
-        <li><strong>Learn</strong><span class="method-bar" style="--h: 4" /><span>4 hours. Read or watch one thing, with a pencil.</span></li>
-        <li><strong>Build</strong><span class="method-bar" style="--h: 5" /><span>5 hours. Close it, and make the thing yourself.</span></li>
-        <li><strong>Explain</strong><span class="method-bar" style="--h: 1" /><span>1 hour. Write five lines to a friend. Where you get stuck is what to review.</span></li>
+        <li v-for="[kind, text] in KINDS" :key="kind"><KindIcon :kind="kind" :size="56" /><h3>{{ kind }}</h3><p>{{ text }}</p></li>
       </ol>
+      <p>Each step tells you <strong>what</strong> to do, <strong>how</strong> to do it, and <strong>when it’s done</strong>. About ten hours a week. Slower is fine. <a :href="withBase('/start')">Read how it works</a></p>
     </section>
 
-    <section class="try" aria-labelledby="try-title">
-      <h2 id="try-title">See an idea move</h2>
-      <p>Drag the slider to the right. The model gets better at what it studied. What happens on new points?</p>
-      <Play name="overfitting" />
-      <p><a :href="withBase('/play')">Play with six more ideas</a></p>
-    </section>
-
-    <section aria-labelledby="lessons-title">
-      <h2 id="lessons-title">The fifteen lessons</h2>
-      <Gallery folder="lessons" />
+    <section id="find" class="find" aria-labelledby="find-title">
+      <div>
+        <h2 id="find-title">Not a beginner? Find your week</h2>
+        <p>Three questions, and the path above starts in the right place. If you aren’t sure, start one step earlier. An easy week builds confidence.</p>
+        <p>Already write code for a living? There is a <a :href="withBase('/roadmap/fast-track')">12-week fast track</a>.</p>
+        <p>বাংলায় পড়তে চান? <a :href="withBase('/bangla')">এখান থেকে শুরু করুন</a>।</p>
+      </div>
+      <Finder />
     </section>
 
     <section class="shelves" aria-labelledby="shelves-title">
-      <h2 id="shelves-title">Everything inside</h2>
-      <dl>
-        <div v-for="[name, link, text] in shelves" :key="link">
-          <dt><a :href="withBase(link)">{{ name }}</a></dt>
-          <dd>{{ text }}</dd>
-        </div>
-      </dl>
+      <h2 id="shelves-title">Look something up</h2>
+      <div>
+        <section v-for="[name, items] in SHELVES" :key="name">
+          <h3>{{ name }}</h3>
+          <ul><li v-for="[title, link, text] in items" :key="link"><a :href="withBase(link)">{{ title }}</a><span>{{ text }}</span></li></ul>
+        </section>
+      </div>
     </section>
   </div>
 </template>

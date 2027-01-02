@@ -21,7 +21,7 @@ const clock = computed(() => {
   const s = Math.max(0, Math.ceil((ends.value - now.value) / 1000))
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 })
-const hidden = computed(() => route.path.endsWith('/today') && state.value === 'closed')
+const hidden = computed(() => /\/(today|ai-ml-career-path\/)$/.test(route.path) && state.value === 'closed')
 
 function tick() {
   now.value = Date.now()

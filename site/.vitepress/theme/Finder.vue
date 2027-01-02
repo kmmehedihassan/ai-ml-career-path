@@ -31,7 +31,7 @@ const plan = computed(() => {
   const length = Math.ceil(total / hours.value)
   const end = now.value && new Date(now.value.getTime() + length * 7 * 864e5)
   const first = {
-    none: ['Follow your first seven days', '/roadmap/first-week'],
+    none: ['Open week 1', weeks[0].link],
     some: ['Put your code on GitHub in week 5', weeks[4].link],
     job: ['Open the 12-week fast track', '/roadmap/fast-track'],
     ml: [`Open week ${start}: ${weeks[start - 1].title}`, weeks[start - 1].link],
