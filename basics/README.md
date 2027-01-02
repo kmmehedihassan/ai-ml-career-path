@@ -1,6 +1,6 @@
 # Basics: from zero
 
-Twenty-one short lessons on the tools you need, from your first line of Python to an app on the internet. You don't need any other course.
+Twenty-two short lessons on the tools you need, from your first line of Python to an app that people can use. You don't need any other course.
 
 **How to use a lesson**
 
@@ -34,5 +34,6 @@ New here? Start with lesson 1. Knew it already? Do only its "Your turn" tasks. I
 | 19 | [Docker](19-docker.md) | 28 |
 | 20 | [Checks that run themselves](20-automatic-checks.md) | 29 |
 | 21 | [Put it online, and watch it](21-going-live.md) | 30 |
+| 22 | [A page for your model](22-a-page-for-your-model.md) | 32 |
 
 **Like videos better, or want a second teacher?** The [free resources](../roadmap/resources.md) list good courses for each topic. They are extra, and not required.
